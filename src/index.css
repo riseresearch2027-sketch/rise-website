@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* RISE Brand Colors (sampled directly from reference mockup) */
+  --color-rise-orange: #e85404;
+  --color-rise-orange-bright: #f2620f;
+  --color-rise-orange-logo: #f0500c;
+  --color-rise-orange-hover: #cf4700;
+  --color-rise-orange-pill: #eb631e;
+  --color-rise-amber: #f4821a;
+  --color-rise-peach: #fdf8f6;
+  --color-rise-sand: #f6f0e8;
+  --color-rise-sand-deep: #eadfd1;
+
+  --color-rise-ink: #111111;
+  --color-rise-ink-soft: #2e2b29;
+  --color-rise-body: #4a4643;
+  --color-rise-muted: #6c6763;
+  --color-rise-border: #e6e2dc;
+  --color-rise-divider-warm: #e2b895;
+  --color-rise-charcoal: #242423;
+  --color-rise-charcoal-deep: #1b1b1a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #141214;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Crisp subtle transitions matching clean editorial polish */
+.rise-container {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .rise-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.rise-card-shadow {
+  box-shadow: 0 2px 10px -2px rgba(20, 18, 16, 0.05), 0 1px 3px rgba(20, 18, 16, 0.03);
+}
+
+.rise-card-shadow-hover {
+  transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.rise-card-shadow-hover:hover {
+  box-shadow: 0 12px 26px -10px rgba(20, 18, 16, 0.12), 0 4px 10px -4px rgba(232, 84, 4, 0.08);
+  border-color: #dfcab8;
+  transform: translateY(-2px);
+}
+
+/* 3D stacked report booklet realistic shadows */
+.report-book-shadow {
+  box-shadow:
+    -12px 16px 26px rgba(0, 0, 0, 0.45),
+    -2px 2px 6px rgba(0, 0, 0, 0.25),
+    inset 12px 0 18px -12px rgba(0, 0, 0, 0.18);
+}
+
+/* Telugu font tuning for balanced line heights */
+html[lang="te"] {
+  font-family: "Noto Sans Telugu", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html[lang="te"] h1,
+html[lang="te"] h2,
+html[lang="te"] h3 {
+  line-height: 1.32;
+}
+
+/* Smooth continuous ticker marquee (pauses on hover/focus) */
+@keyframes rise-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.rise-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: rise-marquee 42s linear infinite;
+}
+
+.rise-ticker-wrap:hover .rise-ticker-track,
+.rise-ticker-wrap:focus-within .rise-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-ticker-track {
+    animation: none;
+  }
+}
+
+/* Accessible High-Contrast mode toggle */
+html.rise-high-contrast body {
+  filter: contrast(1.16);
+}
+
+html.rise-high-contrast a:focus-visible,
+html.rise-high-contrast button:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 2px;
+}
+
+html.rise-high-contrast p,
+html.rise-high-contrast li {
+  color: #141214;
+}
