@@ -4,6 +4,7 @@ import { MapPin } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { LightboxModal } from '../components/Modals';
 import {
+  AWARDS_PHOTOS,
   FIELD_ACTIVITIES,
   GALLERY_PHOTOS,
   pickText,
@@ -19,6 +20,7 @@ export const MediaPage: React.FC = () => {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const extendedGallery: GalleryPhoto[] = [
+    ...AWARDS_PHOTOS,
     ...GALLERY_PHOTOS,
     {
       id: 'gal-4',
@@ -161,11 +163,19 @@ export const MediaPage: React.FC = () => {
                 onClick={() => setLightboxIdx(idx)}
                 className="group overflow-hidden rounded-xl border border-[#E6E2DC] bg-white text-left rise-card-shadow cursor-pointer"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#ECE6DE]">
+                <div
+                  className={`aspect-[4/3] w-full overflow-hidden ${
+                    photo.id === 'award-wbr-cert' ? 'bg-[#101C36]' : 'bg-[#ECE6DE]'
+                  }`}
+                >
                   <img
                     src={photo.image}
                     alt={pickText(photo.caption, lang)}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                      photo.id === 'award-wbr-cert'
+                        ? 'object-contain'
+                        : 'object-cover object-top'
+                    }`}
                   />
                 </div>
                 <div className="p-4">

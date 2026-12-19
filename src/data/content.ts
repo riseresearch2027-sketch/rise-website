@@ -238,6 +238,75 @@ export const TICKER_ITEMS: TickerItem[] = [
   },
 ];
 
+export const AWARDS_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'award-wbr-cert',
+    image: '/images/awards/world-book-records-cert-2025.jpg',
+    caption: {
+      en: 'World Book of Records (London) — Certificate, Medal & Trophy, Dubai 2025',
+      te: 'వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్ (లండన్) — ధృవపత్రం, పతకం & ట్రోఫీ, దుబాయ్ 2025',
+    },
+    location: { en: 'Dubai, UAE', te: 'దుబాయ్, యూఏఈ' },
+    date: '2025',
+    region: 'coastal-andhra',
+  },
+  {
+    id: 'award-wbr-stage',
+    image: '/images/awards/world-book-records-stage-2025.jpg',
+    caption: {
+      en: 'World Book of Records (London) award presentation on stage, Dubai 2025',
+      te: 'దుబాయ్ 2025 వేదికపై వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్ (లండన్) పురస్కార ప్రదానం',
+    },
+    location: { en: 'Dubai, UAE', te: 'దుబాయ్, యూఏఈ' },
+    date: '2025',
+    region: 'coastal-andhra',
+  },
+  {
+    id: 'award-et-stage',
+    image: '/images/awards/et-leadership-stage-2025.jpg',
+    caption: {
+      en: 'ET Leadership Excellence Awards 2025 (North) — Trophy presentation',
+      te: 'ET లీడర్‌షిప్ ఎక్సలెన్స్ అవార్డ్స్ 2025 — పురస్కార ప్రదానం',
+    },
+    location: { en: 'Hyatt Regency, Dehradun', te: 'హయత్ రీజెన్సీ, డెహ్రాడూన్' },
+    date: '21 Dec 2025',
+    region: 'coastal-andhra',
+  },
+  {
+    id: 'award-et-trophy',
+    image: '/images/awards/et-leadership-trophy-2025.jpg',
+    caption: {
+      en: 'Dr. Praveen Pullata with the ET Leadership Excellence Awards 2025 trophy',
+      te: 'ET లీడర్‌షిప్ ఎక్సలెన్స్ అవార్డ్స్ 2025 ట్రోఫీతో డా. ప్రవీణ్ పుల్లట',
+    },
+    location: { en: 'Hyatt Regency, Dehradun', te: 'హయత్ రీజెన్సీ, డెహ్రాడూన్' },
+    date: '21 Dec 2025',
+    region: 'coastal-andhra',
+  },
+  {
+    id: 'award-bharat-vibhushan',
+    image: '/images/awards/bharat-vibhushan-puraskar.jpg',
+    caption: {
+      en: 'Bharat Vibhushan Puraskar honour presented at ICSRR ceremony',
+      te: 'ICSRR వేడుకలో భారత్ విభూషణ్ పురస్కార సత్కారం',
+    },
+    location: { en: 'New Delhi, India', te: 'న్యూఢిల్లీ, భారతదేశం' },
+    date: 'Recognition',
+    region: 'coastal-andhra',
+  },
+  {
+    id: 'award-et-now',
+    image: '/images/awards/et-now-award-ceremony.jpg',
+    caption: {
+      en: 'Framed award medal & citation ceremony featured on ET NOW',
+      te: 'ET NOW వేదికపై పతకం & ప్రశంసా పత్రం ప్రదానం',
+    },
+    location: { en: 'India', te: 'భారతదేశం' },
+    date: 'Recognition',
+    region: 'coastal-andhra',
+  },
+];
+
 export const MEDIA_CLIPPINGS: MediaClipping[] = [
   {
     id: 'clip-oneindia-mla',
@@ -306,8 +375,8 @@ export const MEDIA_CLIPPINGS: MediaClipping[] = [
       en: 'Report covering Dr. Praveen Pullata’s recognition by World Book of Records, UK for election survey analytics across Karnataka, Telangana, and Andhra Pradesh.',
       te: 'కర్ణాటక, తెలంగాణ మరియు ఆంధ్రప్రదేశ్ ఎన్నికల సర్వే విశ్లేషణలకు వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్ గుర్తింపుపై కథనం.',
     },
-    image: '/images/client/praveen-pullata.jpg',
-    imageTone: 'gray',
+    image: '/images/awards/world-book-records-stage-2025.jpg',
+    imageTone: 'default',
     sourceUrl:
       'https://www.dailyexcelsior.com/dr-praveen-pullata-enters-the-world-book-of-records/',
     note: {
@@ -344,26 +413,26 @@ export const FOUNDER_PROFILE = {
       te: 'RISE సర్వేలు, సోంపేట ఉచిత మెగా క్యాన్సర్ స్క్రీనింగ్ శిబిరం వంటి ప్రజా ఆరోగ్య కార్యక్రమాలు మరియు నియోజకవర్గ స్థాయి విశ్లేషణల ద్వారా క్షేత్రస్థాయి పరిశోధనను ప్రజా భాగస్వామ్యంతో అనుసంధానిస్తున్నారు.',
     },
   ],
-  recognitions: [
+    recognitions: [
     {
-      title: { en: 'World Book of Records (UK) Listing', te: 'వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్ (UK) గుర్తింపు' },
-      source: 'Daily Excelsior · 25 Jan 2025',
+      title: { en: 'World Book of Records (London) — Dubai 2025', te: 'వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్ (లండన్) — దుబాయ్ 2025' },
+      source: 'Certificate & Daily Excelsior · 25 Jan 2025',
       url: 'https://www.dailyexcelsior.com/dr-praveen-pullata-enters-the-world-book-of-records/',
+    },
+    {
+      title: { en: 'ET Leadership Excellence Awards 2025 (North)', te: 'ET లీడర్‌షిప్ ఎక్సలెన్స్ అవార్డ్స్ 2025' },
+      source: 'Hyatt Regency, Dehradun · 21 Dec 2025',
+      url: '#awards-gallery',
+    },
+    {
+      title: { en: 'Bharat Vibhushan Puraskar & ET NOW Honour', te: 'భారత్ విభూషణ్ పురస్కారం & ET NOW సత్కారం' },
+      source: 'ICSRR & ET NOW Ceremonies',
+      url: '#awards-gallery',
     },
     {
       title: { en: 'Best Election Strategist — Indian Business Awards 2024', te: 'ఉత్తమ ఎన్నికల వ్యూహకర్త — ఇండియన్ బిజినెస్ అవార్డ్స్ 2024' },
       source: 'Founder Magazine · 10 Jul 2024',
       url: 'https://foundermagazine.in/crafting-political-success-the-rise-of-praveen-pullata/',
-    },
-    {
-      title: { en: 'Best Entrepreneur of the Year 2023', te: 'బెస్ట్ ఎంట్రప్రెన్యూర్ ఆఫ్ ది ఇయర్ 2023' },
-      source: 'AsiaConnect Magazine · 10 Jul 2024',
-      url: 'https://asiaconnectmagazine.com/mastering-political-landscapes-the-success-story-of-praveen-pullata/',
-    },
-    {
-      title: { en: 'Top Media Management Professional 2022', te: 'టాప్ మీడియా మేనేజ్‌మెంట్ ప్రొఫెషనల్ 2022' },
-      source: 'AsiaConnect Magazine · 10 Jul 2024',
-      url: 'https://asiaconnectmagazine.com/mastering-political-landscapes-the-success-story-of-praveen-pullata/',
     },
   ],
   profileLinks: [
@@ -768,7 +837,7 @@ export const NEWSROOM_ITEMS: NewsItem[] = [
         te: 'దుబాయ్‌లో పురస్కార ప్రదానం మరియు లండన్ పార్లమెంట్ కార్యక్రమానికి ఆహ్వానం అందినట్లు ఈ కథనం పేర్కొంది.',
       },
     ],
-    image: '/images/client/praveen-pullata.jpg',
+    image: '/images/awards/world-book-records-stage-2025.jpg',
     source: 'Daily Excelsior',
     sourceUrl: 'https://www.dailyexcelsior.com/dr-praveen-pullata-enters-the-world-book-of-records/',
     note: {

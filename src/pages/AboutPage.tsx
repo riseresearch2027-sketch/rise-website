@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -12,8 +12,10 @@ import {
   Users,
 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { LightboxModal } from '../components/Modals';
 import { useLanguage } from '../context/LanguageContext';
 import {
+  AWARDS_PHOTOS,
   CORPORATE_ENTITIES,
   FOUNDER_PROFILE,
   pickText,
@@ -22,6 +24,7 @@ import {
 
 export const AboutPage: React.FC = () => {
   const { lang } = useLanguage();
+  const [awardLightboxIdx, setAwardLightboxIdx] = useState<number | null>(null);
 
   const values = [
     {
@@ -130,26 +133,90 @@ export const AboutPage: React.FC = () => {
 
         {/* Verified Recognitions */}
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FOUNDER_PROFILE.recognitions.map((rec) => (
-            <a
-              key={rec.title.en}
-              href={rec.url}
-              target="_blank"
-              rel="noreferrer"
-              className="rise-card-shadow rise-card-shadow-hover group rounded-xl border border-[#E6E2DC] bg-white p-5"
-            >
-              <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#FDF0E6] text-[#E85404]">
-                <Award className="h-4 w-4" />
+          {FOUNDER_PROFILE.recognitions.map((rec) => {
+            const isInternal = rec.url.startsWith('#');
+            return (
+              <a
+                key={rec.title.en}
+                href={rec.url}
+                target={isInternal ? undefined : '_blank'}
+                rel={isInternal ? undefined : 'noreferrer'}
+                className="rise-card-shadow rise-card-shadow-hover group rounded-xl border border-[#E6E2DC] bg-white p-5"
+              >
+                <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#FDF0E6] text-[#E85404]">
+                  <Award className="h-4 w-4" />
+                </div>
+                <h3 className="mt-3 text-[14.5px] font-bold leading-snug text-[#141214] group-hover:text-[#E85404]">
+                  {pickText(rec.title, lang)}
+                </h3>
+                <p className="mt-2 inline-flex items-center gap-1 text-[11.5px] text-[#6B645E]">
+                  <span>{rec.source}</span>
+                  {!isInternal && <ExternalLink className="h-3 w-3" />}
+                </p>
+              </a>
+            );
+          })}
+        </div>
+
+        {/* Authentic Client Awards & Honours Photo Gallery */}
+        <div id="awards-gallery" className="mt-12">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <span className="h-[21px] w-[4px] rounded-[1px] bg-[#E85404]" />
+                <h3 className="text-[22px] font-extrabold tracking-[-0.02em] text-[#111111]">
+                  {lang === 'te' ? 'పురస్కారాలు & సత్కారాలు' : 'Awards & Honours'}
+                </h3>
               </div>
-              <h3 className="mt-3 text-[14.5px] font-bold leading-snug text-[#141214] group-hover:text-[#E85404]">
-                {pickText(rec.title, lang)}
-              </h3>
-              <p className="mt-2 inline-flex items-center gap-1 text-[11.5px] text-[#6B645E]">
-                <span>{rec.source}</span>
-                <ExternalLink className="h-3 w-3" />
+              <p className="mt-1.5 text-[13.5px] text-[#5C5550]">
+                {lang === 'te'
+                  ? 'డా. ప్రవీణ్ పుల్లట అందుకున్న జాతీయ, అంతర్జాతీయ పురస్కారాల అసలు చిత్రాలు (క్లిక్ చేసి పూర్తి సైజులో చూడండి).'
+                  : 'Authentic ceremony photographs from World Book of Records (Dubai 2025), ET Leadership Excellence Awards 2025, Bharat Vibhushan Puraskar, and ET NOW.'}
               </p>
-            </a>
-          ))}
+            </div>
+            <Link
+              to="/media?tab=gallery"
+              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#DF5205] hover:text-[#B84000]"
+            >
+              {lang === 'te' ? 'పూర్తి గ్యాలరీ' : 'Open full gallery'}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {AWARDS_PHOTOS.map((photo, idx) => (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => setAwardLightboxIdx(idx)}
+                className="rise-card-shadow rise-card-shadow-hover group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-[#E6E2DC] bg-white text-left"
+              >
+                <div
+                  className={`aspect-[4/3] w-full overflow-hidden ${
+                    photo.id === 'award-wbr-cert' ? 'bg-[#101C36]' : 'bg-[#1F1D1C]'
+                  }`}
+                >
+                  <img
+                    src={photo.image}
+                    alt={pickText(photo.caption, lang)}
+                    className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.04] ${
+                      photo.id === 'award-wbr-cert'
+                        ? 'object-contain'
+                        : 'object-cover object-top'
+                    }`}
+                  />
+                </div>
+                <div className="p-4">
+                  <p className="text-[13.5px] font-bold leading-snug text-[#141214] group-hover:text-[#E85404]">
+                    {pickText(photo.caption, lang)}
+                  </p>
+                  <p className="mt-1 text-[11.5px] text-[#6B645E]">
+                    {pickText(photo.location, lang)} · {photo.date}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -308,6 +375,12 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <LightboxModal
+        photos={AWARDS_PHOTOS}
+        activeIndex={awardLightboxIdx}
+        onChangeIndex={setAwardLightboxIdx}
+      />
     </div>
   );
 };

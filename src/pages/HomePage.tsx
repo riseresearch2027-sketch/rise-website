@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import {
+  AWARDS_PHOTOS,
   FIELD_ACTIVITIES,
   FOUNDER_PROFILE,
   GALLERY_PHOTOS,
@@ -921,22 +922,22 @@ export const HomePage: React.FC = () => {
             />
 
             <div className="grid grid-cols-3 gap-3.5 xl:gap-4">
-              {GALLERY_PHOTOS.map((photo, idx) => (
+              {AWARDS_PHOTOS.slice(1, 4).map((photo, idx) => (
                 <ClipReveal key={photo.id} delay={0.09 * idx} radius="10px">
                   <button
                     type="button"
                     onClick={() => setLightboxIndex(idx)}
                     aria-label={pickText(photo.caption, lang)}
-                    className="group relative block aspect-[4/3.6] w-full cursor-pointer overflow-hidden rounded-[10px] bg-[#ECE6DE] focus:outline-none focus:ring-2 focus:ring-[#E85404]"
+                    className="group relative block aspect-[4/3.6] w-full cursor-pointer overflow-hidden rounded-[10px] bg-[#201E1D] focus:outline-none focus:ring-2 focus:ring-[#E85404]"
                   >
                     <img
                       src={photo.image}
                       alt={pickText(photo.caption, lang)}
-                      className="h-full w-full object-cover transition-transform duration-600 ease-out group-hover:scale-[1.06]"
+                      className="h-full w-full object-cover object-top transition-transform duration-600 ease-out group-hover:scale-[1.06]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
-                    <span className="absolute bottom-2.5 left-3 right-3 truncate text-left text-[11.5px] font-semibold text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                      {pickText(photo.location, lang)}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/68 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+                    <span className="absolute bottom-2.5 left-3 right-3 truncate text-left text-[11px] font-semibold text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                      {pickText(photo.caption, lang)}
                     </span>
                   </button>
                 </ClipReveal>
@@ -1114,7 +1115,7 @@ export const HomePage: React.FC = () => {
       {/* Modals */}
       <ArticleModal item={selectedArticle} onClose={() => setSelectedArticle(null)} />
       <LightboxModal
-        photos={GALLERY_PHOTOS}
+        photos={[...AWARDS_PHOTOS.slice(1, 4), ...GALLERY_PHOTOS]}
         activeIndex={lightboxIndex}
         onChangeIndex={setLightboxIndex}
       />
