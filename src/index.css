@@ -37,20 +37,33 @@
   }
 }
 
-/* Crisp subtle transitions matching clean editorial polish */
+/* Full-viewport fluid container — eliminates blank side margins on wide monitors
+   while keeping balanced editorial gutters on every screen size. */
 .rise-container {
-  max-width: 1180px;
+  width: 100%;
+  max-width: none;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: clamp(1.25rem, 3vw, 3.5rem);
+  padding-right: clamp(1.25rem, 3vw, 3.5rem);
 }
 
-@media (min-width: 1024px) {
-  .rise-container {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
+/* Lenis smooth-scroll base styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 .rise-card-shadow {

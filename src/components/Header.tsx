@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Contrast, Menu, X } from 'lucide-react';
 import { RiseLogo } from './RiseLogo';
 import { LanguageToggle } from './LanguageToggle';
+import { ScrollProgressBar } from './MotionPrimitives';
 import {
   FacebookIcon,
   InstagramIcon,
@@ -353,6 +354,7 @@ export const Header: React.FC = () => {
           </div>
         )}
       </div>
+      <ScrollProgressBar />
     </header>
   );
 };
