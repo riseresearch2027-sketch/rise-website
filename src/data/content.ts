@@ -115,6 +115,29 @@ export interface HeroSlide {
   objectPosition?: string;
 }
 
+export interface FeaturedReel {
+  src: string;
+  poster?: string;
+  duration: string;
+  eyebrow: LocalizedText;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+}
+
+export const FEATURED_REEL: FeaturedReel = {
+  src: '/videos/rise-featured-reel.mp4',
+  duration: '0:56',
+  eyebrow: { en: 'RISE Reel', te: 'RISE రీల్' },
+  title: {
+    en: 'RISE in Action',
+    te: 'RISE ప్రస్థానం',
+  },
+  subtitle: {
+    en: 'Awards, surveys & outreach',
+    te: 'పురస్కారాలు, సర్వేలు & సేవలు',
+  },
+};
+
 export interface TickerItem {
   id: string;
   date: LocalizedText;

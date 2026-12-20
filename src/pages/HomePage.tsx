@@ -42,6 +42,7 @@ import { ResearchReportStack } from '../components/ResearchReportStack';
 import { AndhraPradeshMap } from '../components/AndhraPradeshMap';
 import { ArticleModal, LightboxModal } from '../components/Modals';
 import { ClippingModal } from '../components/ClippingModal';
+import { FeaturedReelCard } from '../components/FeaturedReelCard';
 import {
   ClipReveal,
   MaskReveal,
@@ -164,7 +165,7 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="bg-white">
-      {/* 1. FULL-BLEED HERO WITH DIAGONAL ORANGE RIBBON, MASK REVEAL & SCRUBBED PARALLAX */}
+      {/* 1. FULL-BLEED 3-ZONE HERO: Copy Panel | Diagonal Carousel | Compact Vertical Video Reel */}
       <section
         ref={heroRef}
         className="relative overflow-hidden border-b border-[#EFE9E2] bg-[#FDF8F6]"
@@ -173,120 +174,9 @@ export const HomePage: React.FC = () => {
         aria-roledescription="carousel"
         aria-label="RISE field highlights"
       >
-        {/* Right-side full-bleed carousel photo with crisp diagonal cut + scrubbed parallax */}
-        <div className="relative hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-[63%]">
-          <div
-            className="absolute inset-0 bg-gradient-to-b from-[#F48A18] via-[#EE630D] to-[#DF4D05]"
-            style={{ clipPath: 'polygon(16.6% 0, 100% 0, 100% 100%, 2.1% 100%)' }}
-            aria-hidden="true"
-          />
-          <div
-            className="absolute inset-0 overflow-hidden bg-gradient-to-br from-[#F7EFE6] via-[#EFE0CE] to-[#DFC8AF]"
-            style={{ clipPath: 'polygon(18.1% 0, 100% 0, 100% 100%, 3.6% 100%)' }}
-          >
-            <motion.div
-              style={{ y: heroMediaY, scale: heroMediaScale }}
-              className="relative h-full w-full will-change-transform"
-            >
-              {HERO_SLIDES.map((slide, idx) =>
-                slide.isPortrait ? (
-                  <div
-                    key={slide.id}
-                    className={`absolute inset-0 transition-opacity duration-700 ${
-                      idx === slideIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                    }`}
-                  >
-                    {slide.backdropImage && (
-                      <img
-                        src={slide.backdropImage}
-                        alt=""
-                        aria-hidden="true"
-                        className="absolute inset-0 h-full w-full scale-[1.04] object-cover object-right opacity-[0.22] blur-[2px] saturate-[0.9]"
-                      />
-                    )}
-                    <div
-                      className="absolute inset-0 bg-gradient-to-r from-[#F9F0E6]/92 via-[#F3E3D1]/65 to-[#E5C6A7]/48"
-                      aria-hidden="true"
-                    />
-                    <div
-                      className="absolute right-[16%] top-[44%] h-[360px] w-[360px] -translate-y-1/2 rounded-full bg-[#FFF7ED]/78 blur-2xl"
-                      aria-hidden="true"
-                    />
-                    <RiseWatermark
-                      stroke="#E86A1C"
-                      strokeWidth={3.5}
-                      className="pointer-events-none absolute right-[8%] top-[10%] h-[210px] w-[210px] opacity-[0.15]"
-                    />
-                    <img
-                      src={slide.image}
-                      alt={pickText(slide.alt, lang)}
-                      className="absolute bottom-0 right-[12%] h-[96%] w-auto max-w-[68%] object-contain object-bottom drop-shadow-[0_14px_30px_rgba(32,18,8,0.22)] xl:right-[15%]"
-                    />
-                    <div
-                      className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/14 to-transparent"
-                      aria-hidden="true"
-                    />
-                  </div>
-                ) : (
-                  <img
-                    key={slide.id}
-                    src={slide.image}
-                    alt={pickText(slide.alt, lang)}
-                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-                      slide.objectPosition || 'object-center'
-                    } ${idx === slideIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
-                  />
-                )
-              )}
-            </motion.div>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/22 via-transparent to-transparent" />
-          </div>
-
-          {/* Unoccluded carousel controls */}
-          <div className="absolute bottom-4 left-[14%] z-20 flex items-center gap-2 rounded-full bg-black/38 px-2.5 py-1.5 backdrop-blur-xs">
-            <button
-              type="button"
-              onClick={() => setSlideIdx((slideIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
-              aria-label="Previous slide"
-              className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-white/90 hover:bg-white/20"
-            >
-              <ChevronLeft className="h-3.5 w-3.5" />
-            </button>
-            <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose hero slide">
-              {HERO_SLIDES.map((s, idx) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === slideIdx}
-                  aria-label={`Slide ${idx + 1}`}
-                  onClick={() => setSlideIdx(idx)}
-                  className={`h-1.5 cursor-pointer rounded-full transition-all duration-200 ${
-                    idx === slideIdx ? 'w-5 bg-[#F4821A]' : 'w-1.5 bg-white/65 hover:bg-white'
-                  }`}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => setSlideIdx((slideIdx + 1) % HERO_SLIDES.length)}
-              aria-label="Next slide"
-              className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-white/90 hover:bg-white/20"
-            >
-              <ChevronRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-
-          {/* Synced live location pill */}
-          <div className="absolute bottom-4 right-5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/92 px-3.5 py-1 text-[11.5px] font-semibold text-[#1E1C1B] shadow-sm backdrop-blur-sm">
-            <MapPin className="h-3.5 w-3.5 text-[#E85404]" strokeWidth={2.2} />
-            <span>{pickText(currentSlide.location, lang)}</span>
-          </div>
-        </div>
-
-        {/* Left Cream Copy Panel (full-viewport aligned, mask-revealed editorial display type) */}
-        <div className="rise-container pointer-events-none relative z-10">
-          <div className="pointer-events-auto relative flex flex-col justify-center py-12 sm:py-14 lg:min-h-[455px] lg:w-[44%] lg:py-14 lg:pr-6 xl:min-h-[505px] 2xl:min-h-[545px]">
+        <div className="relative grid grid-cols-1 lg:min-h-[455px] lg:grid-cols-[minmax(360px,38%)_1fr_220px] xl:min-h-[500px] xl:grid-cols-[minmax(440px,37%)_1fr_248px] 2xl:min-h-[545px] 2xl:grid-cols-[minmax(520px,36%)_1fr_276px]">
+          {/* Col 1: Left Cream Copy Panel */}
+          <div className="relative z-10 flex flex-col justify-center py-10 pl-[clamp(1.25rem,3vw,3.5rem)] pr-6 sm:py-12 lg:py-12 lg:pr-4">
             <motion.div
               style={{ y: heroWatermarkY }}
               className="pointer-events-none absolute -right-10 top-[48%] hidden -translate-y-1/2 lg:block"
@@ -295,17 +185,17 @@ export const HomePage: React.FC = () => {
               <RiseWatermark
                 stroke="#E79355"
                 strokeWidth={4}
-                className="h-[180px] w-[180px] opacity-[0.16] xl:h-[210px] xl:w-[210px]"
+                className="h-[170px] w-[170px] opacity-[0.16] xl:h-[200px] xl:w-[200px]"
               />
             </motion.div>
 
             <ScrollReveal onMount y={14} delay={0.04}>
-              <p className="relative text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E0580B] sm:text-[12.5px]">
+              <p className="relative text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E0580B] sm:text-[12px]">
                 {t.hero.eyebrow}
               </p>
             </ScrollReveal>
 
-            <h1 className="relative mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#111111] sm:text-[48px] lg:text-[50px] xl:text-[56px] 2xl:text-[62px]">
+            <h1 className="relative mt-3.5 text-[38px] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#111111] sm:text-[46px] lg:text-[42px] xl:text-[50px] 2xl:text-[58px]">
               <MaskReveal onMount delay={0.1}>
                 {t.hero.titleLine1}
               </MaskReveal>
@@ -319,13 +209,13 @@ export const HomePage: React.FC = () => {
             </h1>
 
             <ScrollReveal onMount delay={0.36} y={18}>
-              <p className="relative mt-5 max-w-[460px] text-[15px] leading-[1.62] text-[#3F3A37] xl:text-[16px]">
+              <p className="relative mt-4 max-w-[440px] text-[14.5px] leading-[1.6] text-[#3F3A37] xl:text-[15.5px]">
                 {t.hero.description}
               </p>
             </ScrollReveal>
 
             <ScrollReveal onMount delay={0.44} y={16}>
-              <div className="relative mt-7 flex flex-wrap items-center gap-3">
+              <div className="relative mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   to="/work"
                   className="group/cta inline-flex items-center gap-2 rounded-[7px] bg-[#E85404] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-xs transition-all duration-200 hover:bg-[#CF4700] hover:shadow-md xl:px-6 xl:py-3 xl:text-[14px]"
@@ -342,9 +232,125 @@ export const HomePage: React.FC = () => {
               </div>
             </ScrollReveal>
           </div>
+
+          {/* Col 2: Center Diagonal Orange Slash + Carousel Slides (desktop) */}
+          <div className="relative hidden lg:block lg:-ml-10">
+            <div
+              className="absolute inset-0 bg-gradient-to-b from-[#F48A18] via-[#EE630D] to-[#DF4D05]"
+              style={{ clipPath: 'polygon(11.5% 0, 100% 0, 100% 100%, 0% 100%)' }}
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 overflow-hidden bg-gradient-to-br from-[#F7EFE6] via-[#EFE0CE] to-[#DFC8AF]"
+              style={{ clipPath: 'polygon(13.2% 0, 100% 0, 100% 100%, 1.7% 100%)' }}
+            >
+              <motion.div
+                style={{ y: heroMediaY, scale: heroMediaScale }}
+                className="relative h-full w-full will-change-transform"
+              >
+                {HERO_SLIDES.map((slide, idx) =>
+                  slide.isPortrait ? (
+                    <div
+                      key={slide.id}
+                      className={`absolute inset-0 transition-opacity duration-700 ${
+                        idx === slideIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                      }`}
+                    >
+                      {slide.backdropImage && (
+                        <img
+                          src={slide.backdropImage}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 h-full w-full scale-[1.04] object-cover object-center opacity-[0.22] blur-[2px] saturate-[0.9]"
+                        />
+                      )}
+                      <div
+                        className="absolute inset-0 bg-gradient-to-r from-[#F9F0E6]/92 via-[#F3E3D1]/65 to-[#E5C6A7]/48"
+                        aria-hidden="true"
+                      />
+                      <div
+                        className="absolute left-1/2 top-[46%] h-[340px] w-[340px] -translate-x-[40%] -translate-y-1/2 rounded-full bg-[#FFF7ED]/78 blur-2xl"
+                        aria-hidden="true"
+                      />
+                      <RiseWatermark
+                        stroke="#E86A1C"
+                        strokeWidth={3.5}
+                        className="pointer-events-none absolute right-[6%] top-[8%] h-[180px] w-[180px] opacity-[0.15]"
+                      />
+                      <img
+                        src={slide.image}
+                        alt={pickText(slide.alt, lang)}
+                        className="absolute bottom-0 left-1/2 h-[96%] w-auto max-w-[82%] -translate-x-[44%] object-contain object-bottom drop-shadow-[0_14px_30px_rgba(32,18,8,0.22)]"
+                      />
+                      <div
+                        className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/14 to-transparent"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  ) : (
+                    <img
+                      key={slide.id}
+                      src={slide.image}
+                      alt={pickText(slide.alt, lang)}
+                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                        slide.objectPosition || 'object-center'
+                      } ${idx === slideIdx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+                    />
+                  )
+                )}
+              </motion.div>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/22 via-transparent to-transparent" />
+            </div>
+
+            {/* Unoccluded carousel controls */}
+            <div className="absolute bottom-4 left-[6%] z-20 flex items-center gap-2 rounded-full bg-black/42 px-2.5 py-1.5 backdrop-blur-xs">
+              <button
+                type="button"
+                onClick={() => setSlideIdx((slideIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
+                aria-label="Previous slide"
+                className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-white/90 hover:bg-white/20"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+              </button>
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose hero slide">
+                {HERO_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === slideIdx}
+                    aria-label={`Slide ${idx + 1}`}
+                    onClick={() => setSlideIdx(idx)}
+                    className={`h-1.5 cursor-pointer rounded-full transition-all duration-200 ${
+                      idx === slideIdx ? 'w-5 bg-[#F4821A]' : 'w-1.5 bg-white/65 hover:bg-white'
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setSlideIdx((slideIdx + 1) % HERO_SLIDES.length)}
+                aria-label="Next slide"
+                className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-white/90 hover:bg-white/20"
+              >
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            {/* Synced live location pill */}
+            <div className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/92 px-3 py-1 text-[11px] font-semibold text-[#1E1C1B] shadow-sm backdrop-blur-sm xl:text-[11.5px]">
+              <MapPin className="h-3.5 w-3.5 text-[#E85404]" strokeWidth={2.2} />
+              <span className="whitespace-nowrap">{pickText(currentSlide.location, lang)}</span>
+            </div>
+          </div>
+
+          {/* Col 3: Compact Featured Video Reel Rail (desktop) */}
+          <div className="hidden lg:block">
+            <FeaturedReelCard variant="rail" />
+          </div>
         </div>
 
-        {/* Mobile / Tablet stacked hero carousel */}
+        {/* Mobile / Tablet stacked hero carousel + compact reel card */}
         <div className="relative h-[290px] w-full overflow-hidden border-t-4 border-[#E85404] bg-gradient-to-br from-[#F7EFE6] via-[#EFE0CE] to-[#DFC8AF] sm:h-[340px] lg:hidden">
           {currentSlide.isPortrait ? (
             <>
@@ -387,6 +393,9 @@ export const HomePage: React.FC = () => {
             <MapPin className="h-3.5 w-3.5 text-[#E85404]" />
             <span>{pickText(currentSlide.location, lang)}</span>
           </div>
+        </div>
+        <div className="lg:hidden">
+          <FeaturedReelCard variant="compact" />
         </div>
       </section>
 

@@ -21,3 +21,6 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
+
+# Raw duplicate client video exports (canonical copy lives at public/videos/rise-featured-reel.mp4)
+public/Images_from_client/*.mp4
