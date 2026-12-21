@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, Layers, Target } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ExternalLink, Layers, Target } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { DashboardMockup } from '../components/DashboardMockup';
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
@@ -105,6 +105,31 @@ export const CaseStudiesPage: React.FC = () => {
                             : 'Illustrative Dashboard Framework'}
                         </p>
                         <DashboardMockup />
+                      </div>
+                    )}
+
+                    {cs.sources && cs.sources.length > 0 && (
+                      <div className="mt-6 flex flex-wrap items-center gap-2 rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] px-4 py-3">
+                        <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0B1D3A]">
+                          {lang === 'te' ? 'పబ్లిక్ ఆధారాలు:' : 'Public Verification:'}
+                        </span>
+                        {cs.sources.map((src) => (
+                          <a
+                            key={src.url}
+                            href={src.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#D6C39E] bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#0B1D3A] transition-colors hover:border-[#0B1D3A] hover:bg-[#0B1D3A] hover:text-[#E5CB92]"
+                          >
+                            <span>{src.label}</span>
+                            {src.tag && (
+                              <span className="text-[10px] font-normal opacity-75">
+                                · {pick(src.tag, lang)}
+                              </span>
+                            )}
+                            <ExternalLink className="h-3 w-3 shrink-0" />
+                          </a>
+                        ))}
                       </div>
                     )}
 

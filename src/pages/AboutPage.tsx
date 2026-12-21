@@ -128,14 +128,35 @@ export const AboutPage: React.FC = () => {
           <StaggerGroup className="mt-7 grid gap-5 md:grid-cols-3" stagger={0.075}>
             {FOUNDER_DATA.riseGroupFootprint.map((item) => (
               <StaggerItem key={item.title.en}>
-                <SpotlightCard className="h-full rounded-xl border border-[#DCE1EA] bg-[#F7F6F3] p-6 rise-card-shadow-hover">
-                  <Building2 className="h-5 w-5 text-[#B8924A]" />
-                  <h3 className="mt-3 text-[16.5px] font-bold text-[#0B1D3A]">
-                    {pick(item.title, lang)}
-                  </h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-[#5D6675]">
-                    {pick(item.desc, lang)}
-                  </p>
+                <SpotlightCard className="flex h-full flex-col justify-between rounded-xl border border-[#DCE1EA] bg-[#F7F6F3] p-6 rise-card-shadow-hover">
+                  <div>
+                    <Building2 className="h-5 w-5 text-[#B8924A]" />
+                    <h3 className="mt-3 text-[16.5px] font-bold text-[#0B1D3A]">
+                      {pick(item.title, lang)}
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-relaxed text-[#5D6675]">
+                      {pick(item.desc, lang)}
+                    </p>
+                  </div>
+                  {item.sources && item.sources.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-2 border-t border-[#E2E5EC] pt-3">
+                      {item.sources.map((src) => (
+                        <a
+                          key={src.url}
+                          href={src.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
+                        >
+                          <span>{src.label}</span>
+                          {src.tag && (
+                            <span className="font-normal text-[#5D6675]">({pick(src.tag, lang)})</span>
+                          )}
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </SpotlightCard>
               </StaggerItem>
             ))}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, FileCheck2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ExternalLink, FileCheck2 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
 import {
@@ -104,12 +104,12 @@ export const TrackRecordPage: React.FC = () => {
                     <th className="px-6 py-4 font-bold">{lang === 'te' ? 'సంవత్సరం' : 'Year'}</th>
                     <th className="px-6 py-4 font-bold">{lang === 'te' ? 'ఎన్నిక / బృందం' : 'Campaign / Cohort'}</th>
                     <th className="px-6 py-4 font-bold">{lang === 'te' ? 'RISE పాత్ర' : 'Role'}</th>
-                    <th className="px-6 py-4 font-bold">{lang === 'te' ? 'ఫలితం' : 'Reported Outcome'}</th>
+                    <th className="px-6 py-4 font-bold">{lang === 'te' ? 'ఫలితం & మూలాలు' : 'Reported Outcome & Public Sources'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E2E5EC]">
                   {TRACK_RECORD_ROWS.map((row) => (
-                    <tr key={`${row.year}-${row.campaign.en}`} className="hover:bg-[#FAF8F4]">
+                    <tr key={`${row.year}-${row.campaign.en}`} className="align-top hover:bg-[#FAF8F4]">
                       <td className="px-6 py-4 font-mono text-[13px] font-bold text-[#B8924A]">
                         {row.year}
                       </td>
@@ -118,8 +118,31 @@ export const TrackRecordPage: React.FC = () => {
                       </td>
                       <td className="px-6 py-4 text-[#3C434F]">{pick(row.role, lang)}</td>
                       <td className="px-6 py-4 font-medium text-[#1C1F24]">
-                        {pick(row.outcome, lang)}
-                        <VerificationMark active={row.needsVerification} />
+                        <p>
+                          {pick(row.outcome, lang)}
+                          <VerificationMark active={row.needsVerification} />
+                        </p>
+                        {row.sources && row.sources.length > 0 && (
+                          <div className="mt-2.5 flex flex-wrap gap-1.5">
+                            {row.sources.map((src) => (
+                              <a
+                                key={src.url}
+                                href={src.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 rounded-md border border-[#DFD0B2] bg-[#F5EFE3]/70 px-2.5 py-1 text-[11px] font-semibold text-[#0B1D3A] transition-colors hover:border-[#B8924A] hover:bg-[#0B1D3A] hover:text-[#E5CB92]"
+                              >
+                                <span>{src.label}</span>
+                                {src.tag && (
+                                  <span className="text-[10px] font-normal opacity-75">
+                                    · {pick(src.tag, lang)}
+                                  </span>
+                                )}
+                                <ExternalLink className="h-3 w-3 shrink-0" />
+                              </a>
+                            ))}
+                          </div>
+                        )}
                       </td>
                     </tr>
                   ))}

@@ -312,6 +312,12 @@ export const PROCESS_STEPS: {
   },
 ];
 
+export interface SourceLink {
+  label: string;
+  url: string;
+  tag?: BiText;
+}
+
 /** Section 5.2 — Track Record Table */
 export const TRACK_RECORD_ROWS: {
   year: string;
@@ -319,6 +325,7 @@ export const TRACK_RECORD_ROWS: {
   role: BiText;
   outcome: BiText;
   needsVerification?: boolean;
+  sources?: SourceLink[];
 }[] = [
   {
     year: '2024',
@@ -326,13 +333,42 @@ export const TRACK_RECORD_ROWS: {
     role: { en: 'Strategic advisory, survey reports, booth intelligence', te: 'వ్యూహాత్మక సలహా, సర్వే నివేదికలు, బూత్ నిఘా' },
     outcome: { en: 'Early survey projections with 90% accuracy against final outcomes', te: 'తుది ఫలితాలతో 90% ఖచ్చితత్వం కలిగిన ముందస్తు సర్వే అంచనాలు' },
     needsVerification: true,
+    sources: [
+      {
+        label: 'India Herald',
+        url: 'https://www.indiaherald.com/Breaking/Read/994713121/Praveen-Pullata-Complete-Analysis-with-Creditability',
+        tag: { en: 'Coverage', te: 'కవరేజ్' },
+      },
+      {
+        label: 'Daily Excelsior',
+        url: 'https://www.dailyexcelsior.com/dr-praveen-pullata-enters-the-world-book-of-records/',
+        tag: { en: 'PNN PR', te: 'PNN ప్రెస్' },
+      },
+    ],
   },
   {
     year: '2024',
     campaign: { en: 'Gajuwaka Assembly Constituency (AP)', te: 'గాజువాక అసెంబ్లీ నియోజకవర్గం (ఆం.ప్ర.)' },
     role: { en: 'Candidate strategy and constituency intelligence', te: 'అభ్యర్థి వ్యూహం మరియు నియోజకవర్గ నిఘా' },
-    outcome: { en: '95,235-vote margin, highest MLA margin in AP 2024', te: '95,235 ఓట్ల మెజారిటీ — 2024 ఏపీ అత్యధిక ఎమ్మెల్యే మెజారిటీ' },
+    outcome: { en: '95,235-vote margin, highest MLA margin in AP 2024 (Palla Srinivasa Rao, TDP)', te: '95,235 ఓట్ల మెజారిటీ — 2024 ఏపీ అత్యధిక ఎమ్మెల్యే మెజారిటీ (పల్లా శ్రీనివాసరావు, TDP)' },
     needsVerification: true,
+    sources: [
+      {
+        label: 'ECI Official PDF',
+        url: 'https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/8-Constituency-Data-Summery-Report.pdf',
+        tag: { en: 'Official', te: 'అధికారికం' },
+      },
+      {
+        label: 'Deccan Chronicle',
+        url: 'https://www.deccanchronicle.com/news/politics/pawan-and-lokesh-in-top-10-majorities-jagan-in-20th-place-and-naidu-at-36th-slot-897877',
+        tag: { en: 'Press', te: 'ప్రెస్' },
+      },
+      {
+        label: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Palla_Srinivasa_Rao',
+        tag: { en: 'Reference', te: 'రిఫరెన్స్' },
+      },
+    ],
   },
   {
     year: '2024',
@@ -340,6 +376,18 @@ export const TRACK_RECORD_ROWS: {
     role: { en: 'Strategy development', te: 'వ్యూహాత్మక రూపకల్పన' },
     outcome: { en: '100% success rate across 62 MLAs and 8 MPs', te: '62 ఎమ్మెల్యేలు & 8 ఎంపీలలో 100% విజయ రేటు' },
     needsVerification: true,
+    sources: [
+      {
+        label: 'Daily Excelsior',
+        url: 'https://www.dailyexcelsior.com/dr-praveen-pullata-enters-the-world-book-of-records/',
+        tag: { en: 'PNN PR', te: 'PNN ప్రెస్' },
+      },
+      {
+        label: 'Founder Magazine',
+        url: 'https://foundermagazine.in/crafting-political-success-the-rise-of-praveen-pullata/',
+        tag: { en: 'Earlier: 49/6', te: 'పాతది: 49/6' },
+      },
+    ],
   },
   {
     year: '2023',
@@ -347,12 +395,31 @@ export const TRACK_RECORD_ROWS: {
     role: { en: 'Prediction modelling, regional analysis', te: 'అంచనా మోడలింగ్, ప్రాంతీయ విశ్లేషణ' },
     outcome: { en: '100% successful prediction model', te: '100% విజయవంతమైన అంచనా మోడల్' },
     needsVerification: true,
+    sources: [
+      {
+        label: 'India Herald',
+        url: 'https://www.indiaherald.com/Breaking/Read/994713121/Praveen-Pullata-Complete-Analysis-with-Creditability',
+        tag: { en: 'Coverage', te: 'కవరేజ్' },
+      },
+      {
+        label: 'Daily Excelsior',
+        url: 'https://www.dailyexcelsior.com/dr-praveen-pullata-enters-the-world-book-of-records/',
+        tag: { en: 'PNN PR', te: 'PNN ప్రెస్' },
+      },
+    ],
   },
   {
     year: '2023',
     campaign: { en: 'Karnataka Assembly Elections', te: 'కర్ణాటక అసెంబ్లీ ఎన్నికలు' },
     role: { en: 'Survey report, demographic modelling', te: 'సర్వే నివేదిక, సామాజిక మోడలింగ్' },
     outcome: { en: 'Identified anti-incumbency trends and shifting demographic loyalties', te: 'ప్రభుత్వ వ్యతిరేక ధోరణులు & మారుతున్న ఓటర్ల సమీకరణల గుర్తింపు' },
+    sources: [
+      {
+        label: 'India Herald',
+        url: 'https://www.indiaherald.com/Breaking/Read/994713121/Praveen-Pullata-Complete-Analysis-with-Creditability',
+        tag: { en: 'Coverage', te: 'కవరేజ్' },
+      },
+    ],
   },
 ];
 
@@ -435,6 +502,7 @@ export const CASE_STUDIES: {
   approach: BiText;
   outcome: BiText;
   needsVerification?: boolean;
+  sources?: SourceLink[];
 }[] = [
   {
     id: 'gajuwaka-2024',
@@ -442,7 +510,7 @@ export const CASE_STUDIES: {
     year: '2024',
     title: { en: 'Gajuwaka Assembly Constituency', te: 'గాజువాక అసెంబ్లీ నియోజకవర్గం' },
     metric: '95,235',
-    metricLabel: { en: 'Vote Margin (2024 AP)', te: 'ఓట్ల మెజారిటీ (2024 ఆం.ప్ర.)' },
+    metricLabel: { en: 'Vote Margin (2024 AP · ECI Result)', te: 'ఓట్ల మెజారిటీ (2024 ఏపీ · ECI)' },
     challenge: {
       en: 'High-stakes urban-industrial seat requiring granular alignment across diverse voter cohorts, shifting alliance expectations, and disciplined booth-level execution.',
       te: 'విభిన్న ఓటర్ల వర్గాలు ఉన్న కీలక పట్టణ-పారిశ్రామిక నియోజకవర్గంలో ఖచ్చితమైన బూత్ స్థాయి సమన్వయం మరియు ఓటర్ల ప్రాధాన్యతల విశ్లేషణ అవసరం.',
@@ -452,10 +520,27 @@ export const CASE_STUDIES: {
       te: 'సూక్ష్మ-భౌగోళిక నిఘా, సామాజిక సమీకరణ ప్రొఫైలింగ్, నిరంతర సెంటిమెంట్ పర్యవేక్షణ మరియు వ్యూహాత్మక అభ్యర్థి పొజిషనింగ్ వ్యవస్థను అమలు చేయడం.',
     },
     outcome: {
-      en: 'Documented 95,235-vote victory margin — cited in the RISE dossier as the highest MLA margin in Andhra Pradesh 2024 (subject to final ECI verification).',
-      te: '95,235 ఓట్ల భారీ మెజారిటీ — RISE డాసియర్ ప్రకారం 2024 ఏపీ అసెంబ్లీ ఎన్నికల్లో అత్యధిక ఎమ్మెల్యే మెజారిటీ (ECI తుది ధృవీకరణకు లోబడి).',
+      en: 'Election Commission of India (ECI) reports confirm Palla Srinivasa Rao (TDP) won by 95,235 votes — the highest MLA victory margin across all 175 Andhra Pradesh seats in 2024. RISE advisory-role citation awaits final client sign-off.',
+      te: 'పల్లా శ్రీనివాసరావు (TDP) 95,235 ఓట్ల మెజారిటీతో గెలిచినట్లు మరియు ఇది 2024 ఏపీలో అత్యధిక ఎమ్మెల్యే మెజారిటీ అని అధికారిక ECI గణాంకాలు నిర్ధారిస్తున్నాయి. RISE పాత్రపై తుది క్లయింట్ నిర్ధారణ పెండింగ్.',
     },
     needsVerification: true,
+    sources: [
+      {
+        label: 'ECI Official 2024 AP PDF',
+        url: 'https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/8-Constituency-Data-Summery-Report.pdf',
+        tag: { en: 'Official', te: 'అధికారికం' },
+      },
+      {
+        label: 'Deccan Chronicle',
+        url: 'https://www.deccanchronicle.com/news/politics/pawan-and-lokesh-in-top-10-majorities-jagan-in-20th-place-and-naidu-at-36th-slot-897877',
+        tag: { en: 'Press', te: 'ప్రెస్' },
+      },
+      {
+        label: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Palla_Srinivasa_Rao',
+        tag: { en: 'Reference', te: 'రిఫరెన్స్' },
+      },
+    ],
   },
   {
     id: 'srikakulam-pilot',
@@ -651,14 +736,34 @@ export const FOUNDER_DATA = {
     {
       title: { en: 'RISE Wellness (NIVAM Ayurvedic Wellness)', te: 'RISE వెల్నెస్ (నివామ్ ఆయుర్వేద వెల్నెస్)' },
       desc: { en: 'Preventive healthcare and wellness initiatives anchored in community trust.', te: 'ప్రజారోగ్య మరియు సంక్షేమ కార్యక్రమాలు.' },
+      sources: [
+        {
+          label: 'The Hans India',
+          url: 'https://www.thehansindia.com/business/nivam-ayurvedic-wellness-centre-opened-in-gachibowli-941376',
+          tag: { en: '31 Jan 2025', te: '31 జన 2025' },
+        },
+        {
+          label: 'The Tribune',
+          url: 'https://www.tribuneindia.com/news/business/national-recognition-for-dr-praveen-pullata-nivam-wellness-wins-indias-leading-ayurveda-wellness-brand-award/',
+          tag: { en: 'PR Release', te: 'PR విడుదల' },
+        },
+      ],
     },
     {
       title: { en: 'RISE Eco Village', te: 'RISE ఎకో విలేజ్' },
       desc: { en: 'Rural tourism and sustainable agriculture development initiatives.', te: 'గ్రామీణ పర్యాటకం మరియు స్థిరమైన వ్యవసాయ అభివృద్ధి.' },
+      sources: [] as SourceLink[],
     },
     {
       title: { en: 'RISE Education Initiatives (RISE Global Campus)', te: 'RISE విద్యా కార్యక్రమాలు (RISE గ్లోబల్ క్యాంపస్)' },
       desc: { en: 'Educational outreach, capacity building, and future leadership pathways.', te: 'విద్యా వ్యాప్తి మరియు నైపుణ్య అభివృద్ధి కార్యక్రమాలు.' },
+      sources: [
+        {
+          label: 'HMTV Live',
+          url: 'https://www.hmtvlive.com/telugu-news/srikakulam/minister-atchannaidu-unveils-rise-global-campus-logo-in-ichchapuram-185828',
+          tag: { en: 'Ichchapuram', te: 'ఇచ్ఛాపురం' },
+        },
+      ],
     },
   ],
 };

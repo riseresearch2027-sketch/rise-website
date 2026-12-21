@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Award, Building2, Linkedin } from 'lucide-react';
+import { ArrowUpRight, Award, Building2, ExternalLink, Linkedin } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { XSocialIcon } from '../components/BrandIcons';
 import { LightboxModal } from '../components/Modals';
@@ -201,14 +201,32 @@ export const FounderPage: React.FC = () => {
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {FOUNDER_DATA.riseGroupFootprint.map((item) => (
-              <div key={item.title.en} className="rounded-xl border border-[#DCE1EA] bg-[#F7F6F3] p-6">
-                <Building2 className="h-5 w-5 text-[#B8924A]" />
-                <h3 className="mt-3 text-[16px] font-bold text-[#0B1D3A]">
-                  {pick(item.title, lang)}
-                </h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#5D6675]">
-                  {pick(item.desc, lang)}
-                </p>
+              <div key={item.title.en} className="flex flex-col justify-between rounded-xl border border-[#DCE1EA] bg-[#F7F6F3] p-6">
+                <div>
+                  <Building2 className="h-5 w-5 text-[#B8924A]" />
+                  <h3 className="mt-3 text-[16px] font-bold text-[#0B1D3A]">
+                    {pick(item.title, lang)}
+                  </h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-[#5D6675]">
+                    {pick(item.desc, lang)}
+                  </p>
+                </div>
+                {item.sources && item.sources.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-3 border-t border-[#E2E5EC] pt-3">
+                    {item.sources.map((src) => (
+                      <a
+                        key={src.url}
+                        href={src.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
+                      >
+                        <span>{src.label}</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
