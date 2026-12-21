@@ -16,7 +16,6 @@ import {
   Target,
   UserCheck,
 } from 'lucide-react';
-import { DashboardMockup } from '../components/DashboardMockup';
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
 import { VerificationPill } from '../components/VerificationPill';
 import { RiseWatermark } from '../components/RiseLogo';
@@ -59,9 +58,8 @@ export const HomePage: React.FC = () => {
   });
   const heroCopyY = useTransform(heroProgress, [0, 1], [0, -34]);
   const heroCopyOpacity = useTransform(heroProgress, [0, 0.85], [1, 0.65]);
-  const heroDashY = useTransform(heroProgress, [0, 1], [0, -48]);
-  const heroPortraitY = useTransform(heroProgress, [0, 1], [0, 26]);
-  const heroPortraitScale = useTransform(heroProgress, [0, 1], [1, 1.035]);
+  const heroPortraitY = useTransform(heroProgress, [0, 1], [0, 22]);
+  const heroPortraitScale = useTransform(heroProgress, [0, 1], [1, 1.025]);
   const heroGlowX = useTransform(heroProgress, [0, 1], [0, -45]);
   const heroGlowY = useTransform(heroProgress, [0, 1], [0, 52]);
 
@@ -84,11 +82,11 @@ export const HomePage: React.FC = () => {
         />
 
         <div className="rise-container relative py-14 sm:py-16 lg:py-0">
-          <div className="grid items-center gap-10 lg:min-h-[590px] lg:grid-cols-12 lg:gap-8">
+          <div className="grid items-center gap-12 lg:min-h-[600px] lg:grid-cols-12 lg:gap-10">
             {/* Left Copy Plane */}
             <motion.div
               style={{ y: heroCopyY, opacity: heroCopyOpacity }}
-              className="relative z-10 will-change-transform lg:col-span-5 lg:py-14"
+              className="relative z-10 will-change-transform lg:col-span-7 lg:py-16"
             >
               <ScrollReveal onMount y={10}>
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#CFA962]/35 bg-[#CFA962]/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#E5CB92]">
@@ -160,48 +158,63 @@ export const HomePage: React.FC = () => {
               </ScrollReveal>
             </motion.div>
 
-            {/* Right Visual Column: Side-by-side GIS Dashboard + Framed Studio Portrait (clean light bg, zero cutout halo) */}
-            <div className="relative lg:col-span-7 lg:py-12">
-              <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:justify-center lg:gap-6">
-                {/* Elevated Dashboard Parallax Plane */}
-                <motion.div
-                  style={{ y: heroDashY }}
-                  className="w-full max-w-[360px] shrink-0 will-change-transform lg:w-[49%] xl:max-w-[385px]"
-                >
-                  <ScrollReveal onMount delay={0.18} y={22}>
-                    <DashboardMockup compact />
-                  </ScrollReveal>
-                </motion.div>
+            {/* Right Visual Column: Clean Executive Framed Portrait Card (zero fake grids / clutter) */}
+            <div className="relative flex justify-center lg:col-span-5 lg:justify-end lg:py-12">
+              <motion.div
+                style={{ y: heroPortraitY, scale: heroPortraitScale }}
+                className="w-full max-w-[400px] origin-center will-change-transform"
+              >
+                <ScrollReveal onMount delay={0.2} y={22}>
+                  <div className="overflow-hidden rounded-2xl border border-[#CFA962]/45 bg-[#E3E3E3] shadow-[0_28px_70px_-20px_rgba(0,0,0,0.68)]">
+                    <div className="relative aspect-[4/4.1] w-full overflow-hidden bg-[#E3E3E3]">
+                      <img
+                        src={FOUNDER_DATA.portraitSquare}
+                        alt={pick(FOUNDER_DATA.name, lang)}
+                        className="h-full w-full object-cover object-top"
+                        loading="eager"
+                      />
+                    </div>
+                    <div className="border-t border-[#CFA962]/40 bg-[#071326] px-6 py-4 text-white">
+                      <p className="text-[17px] font-bold leading-snug text-white">
+                        {pick(FOUNDER_DATA.name, lang)}
+                      </p>
+                      <p className="mt-0.5 text-[12px] font-medium text-[#E3CFA4]">
+                        {lang === 'te'
+                          ? 'వ్యవస్థాపకులు & CMD, RISE గ్రూప్'
+                          : 'Founder & CMD, RISE Group'}
+                      </p>
 
-                {/* Founder Framed Studio Portrait (uses original light studio background for crisp edges) */}
-                <motion.div
-                  style={{ y: heroPortraitY, scale: heroPortraitScale }}
-                  className="w-full max-w-[360px] shrink-0 origin-center will-change-transform lg:w-[48%] xl:max-w-[385px]"
-                >
-                  <ScrollReveal onMount delay={0.24} y={22}>
-                    <div className="overflow-hidden rounded-2xl border border-[#CFA962]/45 bg-[#E3E3E3] shadow-[0_24px_64px_-20px_rgba(0,0,0,0.65)]">
-                      <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#E3E3E3]">
-                        <img
-                          src={FOUNDER_DATA.portraitSquare}
-                          alt={pick(FOUNDER_DATA.name, lang)}
-                          className="h-full w-full object-cover object-top"
-                          loading="eager"
-                        />
-                      </div>
-                      <div className="border-t border-[#CFA962]/40 bg-[#071326] px-5 py-3.5 text-white">
-                        <p className="text-[15px] font-bold leading-snug text-white">
-                          {pick(FOUNDER_DATA.name, lang)}
-                        </p>
-                        <p className="mt-0.5 text-[11.5px] font-medium text-[#E3CFA4]">
-                          {lang === 'te'
-                            ? 'వ్యవస్థాపకులు & CMD, RISE గ్రూప్'
-                            : 'Founder & CMD, RISE Group'}
-                        </p>
+                      {/* Clean real headline proof strip */}
+                      <div className="mt-4 grid grid-cols-3 divide-x divide-white/12 border-t border-white/12 pt-3.5 text-center">
+                        <div>
+                          <p className="text-[16px] font-bold leading-none text-[#CFA962]">
+                            62+
+                          </p>
+                          <p className="mt-1 text-[10px] uppercase tracking-wider text-white/65">
+                            {lang === 'te' ? 'ఎమ్మెల్యేలు' : 'MLAs'}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[16px] font-bold leading-none text-[#CFA962]">
+                            95,235
+                          </p>
+                          <p className="mt-1 text-[10px] uppercase tracking-wider text-white/65">
+                            {lang === 'te' ? 'మెజారిటీ' : 'Top Margin'}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[16px] font-bold leading-none text-[#CFA962]">
+                            3
+                          </p>
+                          <p className="mt-1 text-[10px] uppercase tracking-wider text-white/65">
+                            {lang === 'te' ? 'రాష్ట్రాలు' : 'States'}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </ScrollReveal>
-                </motion.div>
-              </div>
+                  </div>
+                </ScrollReveal>
+              </motion.div>
             </div>
           </div>
         </div>
