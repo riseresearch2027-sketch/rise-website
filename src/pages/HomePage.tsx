@@ -69,32 +69,46 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="bg-white">
-      {/* 1. HERO — Multi-Plane Depth Parallax + Dr. Pullata Cutout + GIS Dashboard */}
+      {/* 1. HERO — Bright White Editorial Layout matching the Official RISE Logo & Intro Animation */}
       <section
         ref={heroRef}
-        className="rise-navy-grid relative overflow-hidden border-b border-[#1F3B68] bg-[#0B1D3A] text-white"
+        className="relative overflow-hidden border-b border-[#E6E9F0] bg-gradient-to-b from-white via-[#FCFBF9] to-[#F7F6F3] text-[#0B1D3A]"
       >
-        {/* Scroll-drifting ambient gold depth glow */}
+        {/* Subtle warm ambient brand glow tying the official Red/Amber logo into the hero */}
         <motion.div
           aria-hidden="true"
           style={{ x: heroGlowX, y: heroGlowY }}
-          className="pointer-events-none absolute -top-28 right-0 h-[520px] w-[520px] rounded-full bg-[#CFA962]/12 blur-[110px] will-change-transform"
+          className="pointer-events-none absolute -top-32 right-[4%] h-[460px] w-[460px] rounded-full bg-[#F78F20]/10 blur-[110px] will-change-transform"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#CFA962]/55 to-transparent"
+          className="pointer-events-none absolute -bottom-24 left-[-6%] h-[360px] w-[360px] rounded-full bg-[#EE3A21]/[0.05] blur-[100px]"
+        />
+        {/* Delicate full-width subtle dot/line architectural texture on bright white */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.38]"
+          style={{
+            backgroundImage: 'radial-gradient(#C8D0DC 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
+          }}
+        />
+        {/* Soft white radial fade keeping copy razor sharp */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_45%,white_0%,rgba(255,255,255,0.82)_48%,transparent_80%)]"
         />
 
-        <div className="rise-container relative py-14 sm:py-16 lg:py-0">
-          <div className="grid items-center gap-12 lg:min-h-[600px] lg:grid-cols-12 lg:gap-10">
-            {/* Left Copy Plane */}
+        <div className="rise-container relative py-12 sm:py-16 lg:py-18">
+          <div className="grid items-center gap-10 lg:min-h-[560px] lg:grid-cols-12 lg:gap-12">
+            {/* Left Copy Column */}
             <motion.div
               style={{ y: heroCopyY, opacity: heroCopyOpacity }}
-              className="relative z-10 will-change-transform lg:col-span-7 lg:py-16"
+              className="relative z-10 will-change-transform lg:col-span-7"
             >
               <ScrollReveal onMount y={10}>
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#CFA962]/35 bg-[#CFA962]/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E5CB92]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#CFA962]" />
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E6E9F0] bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B1D3A] shadow-[0_2px_10px_-4px_rgba(11,29,58,0.1)]">
+                  <span className="h-2 w-2 rounded-full bg-gradient-to-tr from-[#EE3A21] to-[#F78F20]" />
                   <span>
                     {lang === 'te'
                       ? 'రాజకీయ పరిశోధన & ఎన్నికల వ్యూహం'
@@ -103,17 +117,24 @@ export const HomePage: React.FC = () => {
                 </div>
               </ScrollReveal>
 
-              <h1 className="mt-5 text-[36px] font-bold leading-[1.09] tracking-[-0.028em] text-white sm:text-[48px] xl:text-[56px]">
+              <h1 className="mt-6 text-[38px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0B1D3A] sm:text-[50px] xl:text-[58px]">
                 <MaskReveal onMount delay={0.06}>
                   {lang === 'te' ? 'రాజకీయ డేటా నుండి' : 'From Political Data'}
                 </MaskReveal>
-                <MaskReveal onMount delay={0.14} className="text-[#CFA962]">
+                <MaskReveal
+                  onMount
+                  delay={0.14}
+                  className="bg-gradient-to-r from-[#EE3A21] to-[#F78F20] bg-clip-text text-transparent"
+                >
                   {lang === 'te' ? 'వ్యూహాత్మక నిర్ణయాల వరకు.' : 'to Strategic Decisions.'}
                 </MaskReveal>
               </h1>
 
+              {/* Signature brand accent rule */}
+              <div className="mt-5 h-[3px] w-16 rounded-full bg-gradient-to-r from-[#EE3A21] to-[#F78F20]" />
+
               <ScrollReveal onMount delay={0.22} y={14}>
-                <p className="mt-5 max-w-xl text-[16px] leading-[1.72] text-white/82 sm:text-[17.5px]">
+                <p className="mt-5 max-w-xl text-[16px] leading-[1.72] text-[#3C434F] sm:text-[18px]">
                   {lang === 'te'
                     ? 'రాజకీయ పార్టీలు, ఎమ్మెల్యేలు, ఎంపీలు మరియు అభ్యర్థుల కోసం క్షేత్రస్థాయి సర్వేలు, నియోజకవర్గ పరిశోధన, ప్రచార ప్రణాళిక మరియు వార్-రూమ్ మద్దతును అందిస్తాం.'
                     : 'We help political parties, MLAs, MPs, and candidates understand voters through ground surveys, constituency research, and clear campaign planning.'}
@@ -124,53 +145,63 @@ export const HomePage: React.FC = () => {
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <Link
                     to={localePath('/contact')}
-                    className="inline-flex items-center gap-2 rounded-[8px] bg-[#B8924A] px-6 py-3.5 text-[14px] font-bold text-[#081428] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#CFA962] hover:shadow-[0_14px_30px_-10px_rgba(207,169,98,0.45)]"
+                    className="inline-flex items-center gap-2 rounded-[10px] bg-[#0B1D3A] px-6 py-3.5 text-[14.5px] font-bold text-white shadow-[0_12px_28px_-10px_rgba(11,29,58,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#142C52]"
                   >
-                    <span>
-                      {lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}
-                    </span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    <span>{lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#F78F20]" />
                   </Link>
                   <Link
                     to={localePath('/services')}
-                    className="inline-flex items-center gap-2 rounded-[8px] border border-white/25 bg-white/5 px-5 py-3.5 text-[14px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CFA962] hover:bg-white/10"
+                    className="inline-flex items-center gap-2 rounded-[10px] border border-[#D5DBE6] bg-white px-6 py-3.5 text-[14.5px] font-semibold text-[#0B1D3A] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#EE3A21]/60 hover:bg-[#FFF9F6]"
                   >
                     <span>{lang === 'te' ? 'మా సేవలు' : 'Our Services'}</span>
-                    <ArrowRight className="h-4 w-4 text-[#CFA962]" />
+                    <ArrowRight className="h-4 w-4 text-[#EE3A21]" />
                   </Link>
                 </div>
               </ScrollReveal>
 
-              {/* Micro Trust Row */}
+              {/* Crisp Trust Strip */}
               <ScrollReveal onMount delay={0.36} y={10}>
-                <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/12 pt-5 text-[12.5px] text-white/75">
+                <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[#E6E9F0] pt-5 text-[13px] font-medium text-[#3C434F]">
                   <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#CFA962]" />
+                    <CheckCircle2 className="h-4 w-4 text-[#EE3A21]" />
                     {lang === 'te' ? 'సర్వేలు & ఎన్నికల వ్యూహం' : 'Surveys & Election Strategy'}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#CFA962]" />
+                    <CheckCircle2 className="h-4 w-4 text-[#F78F20]" />
                     {lang === 'te'
                       ? 'AP · TS · TN · KA · ఢిల్లీ · మహారాష్ట్ర'
                       : 'AP · TS · TN · KA · Delhi · Maharashtra'}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#CFA962]" />
+                    <CheckCircle2 className="h-4 w-4 text-[#0B1D3A]" />
                     {lang === 'te' ? 'పూర్తి గోప్యత' : 'Private & Confidential'}
                   </span>
                 </div>
               </ScrollReveal>
             </motion.div>
 
-            {/* Right Visual Column: Clean Executive Framed Portrait Card (zero fake grids / clutter) */}
-            <div className="relative flex justify-center lg:col-span-5 lg:justify-end lg:py-12">
+            {/* Right Visual Column: Soft White-Framed Editorial Portrait */}
+            <div className="relative flex justify-center lg:col-span-5 lg:justify-end">
               <motion.div
                 style={{ y: heroPortraitY, scale: heroPortraitScale }}
-                className="w-full max-w-[400px] origin-center will-change-transform"
+                className="relative w-full max-w-[420px] origin-center will-change-transform"
               >
-                <ScrollReveal onMount delay={0.2} y={22}>
-                  <div className="overflow-hidden rounded-2xl border border-[#CFA962]/45 bg-[#E3E3E3] shadow-[0_28px_70px_-20px_rgba(0,0,0,0.68)]">
-                    <div className="relative aspect-[4/4.1] w-full overflow-hidden bg-[#E3E3E3]">
+                {/* Decorative corner brand accent square echoing official RISE logo */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-4 -top-4 h-24 w-24 rounded-2xl border-2 border-[#F78F20]/45"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-4 -left-4 h-20 w-20 rounded-2xl bg-gradient-to-tr from-[#EE3A21]/14 to-[#F78F20]/10"
+                />
+
+                <ScrollReveal onMount delay={0.18} y={20}>
+                  <div className="relative overflow-hidden rounded-3xl border border-[#E2E6EE] bg-white p-2.5 shadow-[0_28px_70px_-24px_rgba(11,29,58,0.22)]">
+                    {/* Top official brand accent bar */}
+                    <div className="mb-2 h-[3px] w-full rounded-full bg-gradient-to-r from-[#EE3A21] via-[#F78F20] to-[#B8924A]" />
+                    <div className="relative aspect-[4/4.05] w-full overflow-hidden rounded-2xl bg-[#EAEAEA]">
                       <img
                         src={FOUNDER_DATA.portraitSquare}
                         alt={pick(FOUNDER_DATA.name, lang)}
@@ -178,39 +209,46 @@ export const HomePage: React.FC = () => {
                         loading="eager"
                       />
                     </div>
-                    <div className="border-t border-[#CFA962]/40 bg-[#071326] px-6 py-4 text-white">
-                      <p className="text-[17px] font-bold leading-snug text-white">
-                        {pick(FOUNDER_DATA.name, lang)}
-                      </p>
-                      <p className="mt-0.5 text-[12px] font-medium text-[#E3CFA4]">
-                        {lang === 'te'
-                          ? 'వ్యవస్థాపకులు & CMD, RISE గ్రూప్'
-                          : 'Founder & CMD, RISE Group'}
-                      </p>
 
-                      {/* Clean real headline proof strip */}
-                      <div className="mt-4 grid grid-cols-3 divide-x divide-white/12 border-t border-white/12 pt-3.5 text-center">
+                    <div className="px-3 pb-2 pt-4 text-[#0B1D3A]">
+                      <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="text-[16px] font-bold leading-none text-[#CFA962]">
+                          <p className="text-[18px] font-bold leading-snug text-[#0B1D3A]">
+                            {pick(FOUNDER_DATA.name, lang)}
+                          </p>
+                          <p className="mt-0.5 text-[12.5px] font-medium text-[#5D6675]">
+                            {lang === 'te'
+                              ? 'వ్యవస్థాపకులు & CMD, RISE గ్రూప్'
+                              : 'Founder & CMD, RISE Group'}
+                          </p>
+                        </div>
+                        <span className="shrink-0 rounded-full border border-[#F78F20]/40 bg-[#FFF7EF] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#C2410C]">
+                          {lang === 'te' ? '15+ ఏళ్లు' : 'Founder'}
+                        </span>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-3 divide-x divide-[#E6E9F0] border-t border-[#E6E9F0] pt-3.5 text-center">
+                        <div>
+                          <p className="text-[17px] font-extrabold leading-none text-[#0B1D3A]">
                             62+
                           </p>
-                          <p className="mt-1 text-[10px] uppercase tracking-wider text-white/65">
+                          <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-[#5D6675]">
                             {lang === 'te' ? 'ఎమ్మెల్యేలు' : 'MLAs'}
                           </p>
                         </div>
                         <div>
-                          <p className="text-[16px] font-bold leading-none text-[#CFA962]">
+                          <p className="text-[17px] font-extrabold leading-none text-[#EE3A21]">
                             95,235
                           </p>
-                          <p className="mt-1 text-[10px] uppercase tracking-wider text-white/65">
+                          <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-[#5D6675]">
                             {lang === 'te' ? 'మెజారిటీ' : 'Top Margin'}
                           </p>
                         </div>
                         <div>
-                          <p className="text-[16px] font-bold leading-none text-[#CFA962]">
+                          <p className="text-[17px] font-extrabold leading-none text-[#0B1D3A]">
                             6
                           </p>
-                          <p className="mt-1 text-[10px] uppercase tracking-wider text-white/65">
+                          <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-[#5D6675]">
                             {lang === 'te' ? 'రాష్ట్రాలు' : 'States'}
                           </p>
                         </div>
