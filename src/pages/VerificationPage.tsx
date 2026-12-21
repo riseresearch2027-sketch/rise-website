@@ -66,7 +66,7 @@ export const VerificationPage: React.FC = () => {
             : 'Corporate registrations, official election benchmarks, community outreach milestones, and published media coverage representing RISE’s public footprint.'
         }
         breadcrumb={lang === 'te' ? 'ప్రజా రికార్డు & ప్రభావం' : 'Public Record & Impact'}
-        ctaLabel={lang === 'te' ? 'NDA ఆధారాల ప్యాక్ కోరండి' : 'Request Evidence Pack'}
+        ctaLabel={lang === 'te' ? 'నమూనా నివేదికలు కోరండి' : 'Request Sample Reports'}
         ctaTo="/contact?scope=evidence-pack"
       />
 
@@ -400,8 +400,8 @@ export const VerificationPage: React.FC = () => {
                 </p>
                 <h3 className="mt-2 text-[21px] font-bold">
                   {lang === 'te'
-                    ? 'పూర్తి పద్ధతి & కేస్ ఆర్కైవ్ NDA కింద అందుబాటులో ఉంది'
-                    : 'Full methodology & case archive available under NDA'}
+                    ? 'పూర్తి పద్ధతి & కేస్ ఆర్కైవ్ నాన్-డిస్‌క్లోజర్ ఒప్పందం కింద అందుబాటులో ఉంది'
+                    : 'Full methodology & case archive available under a Non-Disclosure Agreement'}
                 </h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-white/78">
                   {lang === 'te'
@@ -413,7 +413,7 @@ export const VerificationPage: React.FC = () => {
                 to={localePath('/contact?scope=evidence-pack')}
                 className="inline-flex shrink-0 items-center gap-2 rounded-[8px] bg-[#B8924A] px-6 py-3.5 text-[13.5px] font-bold text-[#081428] hover:bg-[#CFA962]"
               >
-                <span>{lang === 'te' ? 'గోప్య ఆధారాల ప్యాక్ కోరండి' : 'Request NDA Evidence Pack'}</span>
+                <span>{lang === 'te' ? 'నమూనా నివేదికలు కోరండి' : 'Request Sample Reports'}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>

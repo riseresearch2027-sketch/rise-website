@@ -394,7 +394,7 @@ export const InsightsPage: React.FC = () => {
                       to={localePath('/contact?scope=evidence-pack')}
                       className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
                     >
-                      <span>{lang === 'te' ? 'NDA నివేదిక కోరండి' : 'Request dossier summary'}</span>
+                      <span>{lang === 'te' ? 'సారాంశం కోరండి' : 'Request dossier summary'}</span>
                       <ArrowRight className="h-3.5 w-3.5 text-[#B8924A]" />
                     </Link>
                   )}

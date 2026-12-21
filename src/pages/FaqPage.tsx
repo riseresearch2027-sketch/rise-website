@@ -76,7 +76,7 @@ export const FaqPage: React.FC = () => {
               <p className="mt-1 text-[14px] text-white/75">
                 {lang === 'te'
                   ? 'మా వ్యూహాత్మక బృందంతో గోప్యంగా సంప్రదించండి.'
-                  : 'Connect directly with our advisory desk for NDA-protected discussions.'}
+                  : 'Connect directly with our team for private discussions under a Non-Disclosure Agreement.'}
               </p>
             </div>
             <Link

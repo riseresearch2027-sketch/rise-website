@@ -18,6 +18,7 @@ const DEFAULT_FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgaynnyl';
 
 interface BriefingPayload {
   fullName?: string;
+  contactInfo?: string;
   designation?: string;
   roleType?: string;
   constituencyState?: string;
@@ -79,21 +80,21 @@ export default async function handler(req: VercelReq, res: VercelRes) {
   }
 
   const fullName = cleanText(raw.fullName, 140);
+  const contactInfo = cleanText(raw.contactInfo, 160);
   const designation = cleanText(raw.designation, 140);
   const roleType = cleanText(raw.roleType, 80);
   const constituencyState = cleanText(raw.constituencyState, 160);
   const electionType = cleanText(raw.electionType, 80);
   const engagementMode = cleanText(raw.engagementMode, 80);
   const scope = cleanText(raw.scope, 100);
-  const requestEvidencePack = Boolean(raw.requestEvidencePack);
   const message = cleanText(raw.message, 4000);
   const consent = Boolean(raw.consent);
   const lang = raw.lang === 'te' ? 'te' : 'en';
 
-  if (!fullName || !designation || !constituencyState || !scope || !message) {
+  if (!fullName || !constituencyState || !scope || !message) {
     return res.status(400).json({
       ok: false,
-      error: 'Please complete all required briefing fields.',
+      error: 'Please complete all required fields.',
     });
   }
 
@@ -176,22 +177,19 @@ export default async function handler(req: VercelReq, res: VercelRes) {
         body: JSON.stringify({
           from: briefingFrom,
           to: [briefingTo],
-          subject: `[RISE Confidential Briefing] ${referenceId} — ${scope}`,
+          subject: `[RISE Inquiry] ${referenceId} — ${scope}`,
           text: [
             `Reference: ${referenceId}`,
             `Submitted: ${submittedAt}`,
             `Language: ${lang}`,
             `Full Name: ${fullName}`,
-            `Enquirer Category: ${roleType || 'Not specified'}`,
-            `Designation / Role: ${designation}`,
+            `Phone / Email: ${contactInfo || 'Not provided'}`,
+            `Designation / Role: ${designation || 'Not specified'}`,
             `Constituency / State: ${constituencyState}`,
-            `Election Type: ${electionType || 'Not specified'}`,
-            `Engagement Mode: ${engagementMode || 'Not specified'}`,
-            `Scope of Interest: ${scope}`,
-            `Requested Evidence Pack (NDA): ${requestEvidencePack ? 'Yes' : 'No'}`,
+            `Service Needed: ${scope}`,
             `Consent Confirmed: Yes`,
             '',
-            'Briefing Message:',
+            'Message:',
             message,
           ].join('\n'),
         }),
@@ -216,16 +214,16 @@ export default async function handler(req: VercelReq, res: VercelRes) {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `[RISE Confidential Briefing] ${referenceId} — ${constituencyState} (${scope})`,
+          _subject: `[RISE Inquiry] ${referenceId} — ${constituencyState} (${scope})`,
           referenceId,
           fullName,
+          contactInfo,
           roleType,
           designation,
           constituencyState,
           electionType,
           engagementMode,
           scope,
-          requestEvidencePack,
           message,
           consent,
           lang,

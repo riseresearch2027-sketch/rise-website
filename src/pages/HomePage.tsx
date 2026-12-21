@@ -524,7 +524,7 @@ export const HomePage: React.FC = () => {
                     <p className="mt-1 text-[13px] leading-relaxed text-[#5D6675]">
                       {lang === 'te'
                         ? 'పార్టీలకు అతీతంగా స్వతంత్ర, గోప్యమైన సలహా.'
-                        : 'Non-partisan research safeguarded by NDA protocols.'}
+                        : 'Non-partisan research safeguarded by Non-Disclosure Agreements.'}
                     </p>
                   </SpotlightCard>
                 </StaggerItem>
@@ -651,24 +651,14 @@ export const HomePage: React.FC = () => {
               {REGIONAL_FOOTPRINT.map((item) => (
                 <div
                   key={item.code}
-                  className={`flex h-full flex-col justify-between rounded-2xl border p-5 rise-card-shadow ${
-                    item.isExpansion
-                      ? 'border-dashed border-[#B8924A]/65 bg-[#FAF7F0]'
-                      : 'border-[#DCE1EA] bg-white'
-                  }`}
+                  className="flex h-full flex-col justify-between rounded-2xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B1D3A] font-mono text-[11.5px] font-bold text-[#CFA962]">
                         {item.code}
                       </span>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                          item.isExpansion
-                            ? 'border border-[#DFD0B2] bg-white text-[#8B6A2A]'
-                            : 'bg-[#F5EFE3] text-[#0B1D3A]'
-                        }`}
-                      >
+                      <span className="rounded-full bg-[#F5EFE3] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0B1D3A]">
                         {pick(item.statusTag, lang)}
                       </span>
                     </div>

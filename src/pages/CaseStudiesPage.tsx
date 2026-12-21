@@ -119,7 +119,7 @@ export const CaseStudiesPage: React.FC = () => {
                           <span className="text-[12.5px] text-[#5D6675]">
                             {lang === 'te'
                               ? 'వివరణాత్మక పత్రాలు గోప్య బ్రీఫింగ్‌లో భాగంగా మాత్రమే అందించబడతాయి.'
-                              : 'Detailed constituency dossiers are shared strictly during NDA-protected briefings.'}
+                              : 'Detailed constituency dossiers are shared strictly under a Non-Disclosure Agreement.'}
                           </span>
                           <Link
                             to={localePath('/contact?scope=evidence-pack')}

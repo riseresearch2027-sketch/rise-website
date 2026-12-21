@@ -55,7 +55,7 @@ export const KEY_METRICS: {
   },
 ];
 
-/** Evidence-backed Regional Footprint (AP, TS, KA from client PDFs + TN advisory expansion) */
+/** Regional Footprint (AP, TS, KA, TN, DL, MH) */
 export interface RegionalFootprintItem {
   code: string;
   state: BiText;
@@ -116,24 +116,23 @@ export const REGIONAL_FOOTPRINT: RegionalFootprintItem[] = [
   {
     code: 'TN',
     state: { en: 'Tamil Nadu', te: 'తమిళనాడు' },
-    statusTag: { en: 'Expansion · Advisory Coverage', te: 'విస్తరణ · సలహా సేవలు' },
-    headlineMetric: { en: 'Active Scoping & Surveys', te: 'ప్రత్యేక సర్వేలు & వ్యూహం' },
+    statusTag: { en: 'South India', te: 'దక్షిణ భారతదేశం' },
+    headlineMetric: { en: 'Surveys & Strategy', te: 'సర్వేలు & వ్యూహం' },
     summary: {
-      en: 'Extending RISE’s constituency intelligence, multilingual NLP sentiment, and survey framework to Tamil Nadu mandates.',
-      te: 'తమిళనాడు నియోజకవర్గాల కోసం RISE నిఘా, బహుభాషా NLP మరియు సర్వే విధానాలను అందుబాటులోకి తెస్తున్నాం.',
+      en: 'Constituency research, ground surveys, and voter sentiment tracking across Tamil Nadu.',
+      te: 'తమిళనాడులో నియోజకవర్గ పరిశోధన, క్షేత్రస్థాయి సర్వేలు మరియు ఓటర్ల అభిప్రాయ సేకరణ.',
     },
     highlights: [
-      { en: 'Constituency diagnostics & opinion studies', te: 'నియోజకవర్గ డయాగ్నస్టిక్స్ & ప్రజాభిప్రాయ సర్వేలు' },
-      { en: 'Available for upcoming election mandates', te: 'రాబోయే ఎన్నికల వ్యూహాత్మక ఒప్పందాలకు అందుబాటులో' },
+      { en: 'Constituency profiling & opinion studies', te: 'నియోజకవర్గ ప్రొఫైలింగ్ & ప్రజాభిప్రాయ సర్వేలు' },
+      { en: 'Available for upcoming election mandates', te: 'రాబోయే ఎన్నికల అవసరాలకు అందుబాటులో' },
     ],
     queryState: 'Tamil Nadu',
-    isExpansion: true,
   },
   {
     code: 'DL',
     state: { en: 'Delhi', te: 'ఢిల్లీ' },
-    statusTag: { en: 'Expansion · Advisory Coverage', te: 'విస్తరణ · సలహా సేవలు' },
-    headlineMetric: { en: 'Research & Strategy Advisory', te: 'పరిశోధన & వ్యూహాత్మక సలహా' },
+    statusTag: { en: 'North India', te: 'ఉత్తర భారతదేశం' },
+    headlineMetric: { en: 'Research & Strategy', te: 'పరిశోధన & వ్యూహం' },
     summary: {
       en: 'Available for constituency research, public opinion surveys, and election strategy assignments in Delhi.',
       te: 'ఢిల్లీలో నియోజకవర్గ పరిశోధన, ప్రజాభిప్రాయ సర్వేలు మరియు ఎన్నికల వ్యూహ సేవలకు అందుబాటులో ఉన్నాం.',
@@ -143,13 +142,12 @@ export const REGIONAL_FOOTPRINT: RegionalFootprintItem[] = [
       { en: 'Campaign planning & monitoring support', te: 'ప్రచార ప్రణాళిక & పర్యవేక్షణ మద్దతు' },
     ],
     queryState: 'Delhi',
-    isExpansion: true,
   },
   {
     code: 'MH',
     state: { en: 'Maharashtra', te: 'మహారాష్ట్ర' },
-    statusTag: { en: 'Expansion · Advisory Coverage', te: 'విస్తరణ · సలహా సేవలు' },
-    headlineMetric: { en: 'Research & Strategy Advisory', te: 'పరిశోధన & వ్యూహాత్మక సలహా' },
+    statusTag: { en: 'West India', te: 'పశ్చిమ భారతదేశం' },
+    headlineMetric: { en: 'Research & Strategy', te: 'పరిశోధన & వ్యూహం' },
     summary: {
       en: 'Available for constituency profiling, ground surveys, and campaign management mandates across Maharashtra.',
       te: 'మహారాష్ట్రలో నియోజకవర్గ ప్రొఫైలింగ్, క్షేత్రస్థాయి సర్వేలు మరియు ప్రచార నిర్వహణ సేవలకు అందుబాటులో ఉన్నాం.',
@@ -159,7 +157,6 @@ export const REGIONAL_FOOTPRINT: RegionalFootprintItem[] = [
       { en: 'War-room setup & field coordination', te: 'వార్-రూమ్ ఏర్పాటు & క్షేత్ర సమన్వయం' },
     ],
     queryState: 'Maharashtra',
-    isExpansion: true,
   },
 ];
 
@@ -2323,7 +2320,7 @@ export const REPORT_CRITERIA_TABS: ReportCriteriaTab[] = [
   },
 ];
 
-/** Phase 3 — Evidence Pack Annexures (A–H) Shared Under NDA (from RISE Dossier p.11) */
+/** Sample Report Annexures (A–H) Shared Under Non-Disclosure Agreement */
 export const EVIDENCE_PACK_ANNEXURES: {
   code: string;
   title: BiText;
