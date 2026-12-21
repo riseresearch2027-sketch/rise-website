@@ -7,7 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   MapPin,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 import { pick, type BiText } from '../data/blueprintData';
@@ -113,45 +112,24 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               <div className="my-5 h-px w-full bg-[#E2E5EC]" />
 
               {photo.description && (
-                <p className="text-[14.5px] leading-[1.72] text-[#3C434F]">
+                <p className="text-[15px] leading-[1.75] text-[#3C434F]">
                   {pick(photo.description, lang)}
                 </p>
               )}
-
-              <div className="mt-5 rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] p-4">
-                <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0B1D3A]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#B8924A]" />
-                  {lang === 'te' ? 'RISE ఆర్కైవ్ ధృవీకరణ' : 'Official Archive Context'}
-                </p>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#3C434F]">
-                  {lang === 'te'
-                    ? 'ఈ వేడుక ఫోటో డా. ప్రవీణ్ పుల్లట మరియు RISE బృందం అందించిన అధికారిక పురస్కార ఆర్కైవ్‌లో భాగం. అదనపు పత్రాలను NDA బ్రీఫింగ్‌లో సమీక్షించవచ్చు.'
-                    : 'Part of RISE’s official recognition archive documenting Dr. Praveen Pullata’s work in electoral analytics, constituency intelligence, and strategic advisory. Full citations are included in Annexure G of the NDA Evidence Pack.'}
-                </p>
-              </div>
             </div>
 
-            {/* Bottom Navigation + Direct Link Button */}
+            {/* Bottom Navigation + Single Direct Action Button */}
             <div className="mt-6 space-y-3 border-t border-[#E2E5EC] pt-5">
-              <div className="flex flex-wrap gap-2.5">
-                <Link
-                  to={localePath('/verification')}
-                  onClick={() => onChangeIndex(null)}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0B1D3A] px-4 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-[#142C52]"
-                >
-                  <span>
-                    {lang === 'te' ? 'ప్రజా రికార్డు & ప్రభావం చూడండి' : 'View Public Record & Impact'}
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#CFA962]" />
-                </Link>
-                <Link
-                  to={localePath('/contact?scope=evidence-pack')}
-                  onClick={() => onChangeIndex(null)}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#B8924A] bg-[#FAF7F0] px-4 py-2.5 text-[13px] font-bold text-[#0B1D3A] transition-colors hover:bg-[#F5EFE3]"
-                >
-                  <span>{lang === 'te' ? 'NDA ప్యాక్' : 'Evidence Pack'}</span>
-                </Link>
-              </div>
+              <Link
+                to={localePath('/contact')}
+                onClick={() => onChangeIndex(null)}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B1D3A] px-5 py-3 text-[13.5px] font-bold text-white transition-colors hover:bg-[#142C52]"
+              >
+                <span>
+                  {lang === 'te' ? 'వ్యూహాత్మక బ్రీఫింగ్ కోరండి' : 'Request Strategic Briefing'}
+                </span>
+                <ArrowRight className="h-4 w-4 text-[#CFA962]" />
+              </Link>
 
               {photos.length > 1 && (
                 <div className="flex items-center justify-between pt-1">
