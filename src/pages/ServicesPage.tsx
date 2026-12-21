@@ -110,42 +110,60 @@ export const ServicesPage: React.FC = () => {
                     className="scroll-mt-44 overflow-hidden"
                   >
                   <div className="grid lg:grid-cols-12">
-                    {/* Navy Header Column */}
-                    <div className="rise-navy-grid flex flex-col justify-between bg-[#0B1D3A] p-7 text-white lg:col-span-4 lg:p-8">
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#CFA962]/40 bg-[#CFA962]/15 text-[#E5CB92]">
-                            <Icon className="h-6 w-6" />
-                          </span>
-                          <span className="font-mono text-[14px] font-bold text-[#CFA962]">
-                            MODULE {mod.code}
-                          </span>
-                        </div>
-                        <h2 className="mt-5 text-[23px] font-bold leading-snug text-white">
-                          {pick(mod.title, lang)}
-                        </h2>
-                        <p className="mt-3 text-[14px] leading-relaxed text-white/75">
-                          {pick(mod.shortDesc, lang)}
-                        </p>
+                    {/* Navy Photo + Title Column */}
+                    <div className="rise-navy-grid flex flex-col justify-between overflow-hidden bg-[#0B1D3A] text-white lg:col-span-5">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#CFA962]/25 bg-[#071326]">
+                        <img
+                          src={mod.image}
+                          alt={pick(mod.title, lang)}
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1D3A] via-[#0B1D3A]/20 to-transparent"
+                        />
+                        <span className="absolute left-5 top-4 rounded-md border border-[#CFA962]/45 bg-[#071326]/88 px-2.5 py-1 font-mono text-[11px] font-bold text-[#E5CB92] backdrop-blur-xs">
+                          MODULE {mod.code}
+                        </span>
                       </div>
 
-                      <div className="mt-8">
-                        <Link
-                          to={localePath(`/contact?scope=${mod.id}`)}
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-[#B8924A] px-5 py-3 text-[13.5px] font-bold text-[#081428] transition-colors hover:bg-[#CFA962]"
-                        >
-                          <span>
-                            {lang === 'te'
-                              ? 'ఈ మాడ్యూల్‌పై బ్రీఫింగ్ కోరండి'
-                              : 'Request Briefing on This Module'}
-                          </span>
-                          <ArrowUpRight className="h-4 w-4" />
-                        </Link>
+                      <div className="flex flex-1 flex-col justify-between p-7 lg:p-8">
+                        <div>
+                          <div className="flex items-center gap-3">
+                            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#CFA962]/40 bg-[#CFA962]/15 text-[#E5CB92]">
+                              <Icon className="h-5 w-5" />
+                            </span>
+                            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#CFA962]">
+                              {lang === 'te' ? `సేవా విభాగం ${mod.code}` : `Advisory Module ${mod.code}`}
+                            </span>
+                          </div>
+                          <h2 className="mt-4 text-[22px] font-bold leading-snug text-white sm:text-[24px]">
+                            {pick(mod.title, lang)}
+                          </h2>
+                          <p className="mt-2.5 text-[14px] leading-relaxed text-white/80">
+                            {pick(mod.shortDesc, lang)}
+                          </p>
+                        </div>
+
+                        <div className="mt-7">
+                          <Link
+                            to={localePath(`/contact?scope=${mod.id}`)}
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-[#B8924A] px-5 py-3 text-[13.5px] font-bold text-[#081428] transition-colors hover:bg-[#CFA962]"
+                          >
+                            <span>
+                              {lang === 'te'
+                                ? 'ఈ మాడ్యూల్‌పై బ్రీఫింగ్ కోరండి'
+                                : 'Request Briefing on This Module'}
+                            </span>
+                            <ArrowUpRight className="h-4 w-4" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
 
                     {/* Right Detailed Specs Column */}
-                    <div className="grid gap-6 p-7 sm:grid-cols-2 lg:col-span-8 lg:p-9">
+                    <div className="grid gap-6 p-7 sm:grid-cols-2 lg:col-span-7 lg:p-9">
                       <div className="sm:col-span-2">
                         <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
                           {lang === 'te' ? 'ఇది ఏమిటి' : 'What It Is'}

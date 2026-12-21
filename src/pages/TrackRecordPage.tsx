@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, FileCheck2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, FileCheck2 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { LightboxModal } from '../components/Modals';
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
 import { VerificationPill } from '../components/VerificationPill';
 import {
   AnimatedMetric,
+  ClipReveal,
   MaskReveal,
   ScrollRuleDraw,
   ScrollScaleFrame,
@@ -15,6 +17,7 @@ import {
   StaggerItem,
 } from '../components/MotionPrimitives';
 import {
+  AWARDS_GALLERY,
   KEY_METRICS,
   SURVEY_TOP_10_MLAS,
   TRACK_RECORD_ROWS,
@@ -24,6 +27,7 @@ import { useLanguage } from '../context/LanguageContext';
 
 export const TrackRecordPage: React.FC = () => {
   const { lang, localePath } = useLanguage();
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   return (
     <div className="bg-white">
@@ -65,6 +69,77 @@ export const TrackRecordPage: React.FC = () => {
             ))}
           </StaggerGroup>
           <VerificationFootnote className="mt-5" />
+        </div>
+      </section>
+
+      {/* Visual Proof Gallery — Authentic Award Ceremonies & Verified Recognition */}
+      <section className="border-b border-[#E2E5EC] bg-white py-14 lg:py-18">
+        <div className="rise-container">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <SectionRule />
+                <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+                  {lang === 'te' ? 'అధికారిక ఫోటో ఆర్కైవ్' : 'Visual Recognition Archive'}
+                </span>
+              </div>
+              <h2 className="mt-3 text-[26px] font-bold tracking-tight text-[#0B1D3A] sm:text-[32px]">
+                <MaskReveal>
+                  {lang === 'te'
+                    ? 'జాతీయ & అంతర్జాతీయ పురస్కారాలు'
+                    : 'Honours & Ceremony Highlights'}
+                </MaskReveal>
+              </h2>
+            </div>
+            <Link
+              to={localePath('/media')}
+              className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
+            >
+              <span>{lang === 'te' ? 'మీడియా & ప్రకటనలు' : 'All Press & Awards'}</span>
+              <ArrowRight className="h-4 w-4 text-[#B8924A]" />
+            </Link>
+          </div>
+
+          <ScrollRuleDraw className="mt-6" tone="gold" />
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {AWARDS_GALLERY.map((photo, idx) => (
+              <ClipReveal key={photo.id} delay={idx * 0.06}>
+                <SpotlightCard className="h-full overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow rise-card-shadow-hover">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIdx(idx)}
+                    className="group flex h-full w-full cursor-pointer flex-col text-left"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B1D3A]">
+                      <img
+                        src={photo.image}
+                        alt={pick(photo.caption, lang)}
+                        className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                          photo.contain ? 'object-contain p-3' : 'object-cover object-top'
+                        }`}
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-4">
+                      <div>
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B8924A]">
+                          <Award className="h-3.5 w-3.5" />
+                          {photo.date}
+                        </span>
+                        <p className="mt-1.5 text-[14px] font-semibold leading-snug text-[#0B1D3A]">
+                          {pick(photo.caption, lang)}
+                        </p>
+                      </div>
+                      <p className="mt-2 text-[12px] text-[#5D6675]">
+                        {pick(photo.location, lang)}
+                      </p>
+                    </div>
+                  </button>
+                </SpotlightCard>
+              </ClipReveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -222,6 +297,11 @@ export const TrackRecordPage: React.FC = () => {
           </StaggerGroup>
         </div>
       </section>
+      <LightboxModal
+        photos={AWARDS_GALLERY}
+        activeIndex={lightboxIdx}
+        onChangeIndex={setLightboxIdx}
+      />
     </div>
   );
 };

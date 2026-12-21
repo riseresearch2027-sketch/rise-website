@@ -56,6 +56,7 @@ export const KEY_METRICS: {
 export interface ServiceModule {
   id: string;
   code: string;
+  image: string;
   title: BiText;
   shortDesc: BiText;
   whatItIs: BiText;
@@ -67,6 +68,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
   {
     id: 'constituency-intelligence',
     code: '01',
+    image: '/images/services/constituency-gis.jpg',
     title: {
       en: 'Constituency Intelligence & Spatial Mapping',
       te: 'నియోజకవర్గ నిఘా & GIS స్పేషియల్ మ్యాపింగ్',
@@ -93,6 +95,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
   {
     id: 'public-opinion',
     code: '02',
+    image: '/images/services/public-opinion.jpg',
     title: {
       en: 'Public Opinion & Psephological Research',
       te: 'ప్రజాభిప్రాయ & ఎన్నికల పరిశోధన',
@@ -119,6 +122,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
   {
     id: 'leadership-audits',
     code: '03',
+    image: '/images/services/leadership-audit.jpg',
     title: {
       en: 'Leadership & Performance Audits',
       te: 'నాయకత్వ & పనితీరు ఆడిట్‌లు',
@@ -144,6 +148,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
   {
     id: 'opposition-intelligence',
     code: '04',
+    image: '/images/services/opposition-intel.jpg',
     title: {
       en: 'Political & Opposition Intelligence',
       te: 'రాజకీయ & ప్రతిపక్ష విశ్లేషణ',
@@ -170,6 +175,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
   {
     id: 'strategic-comms',
     code: '05',
+    image: '/images/services/strategic-comms.jpg',
     title: {
       en: 'Strategic Communications & Narrative Intelligence',
       te: 'వ్యూహాత్మక కమ్యూనికేషన్ & కథన నిఘా',
@@ -196,6 +202,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
   {
     id: 'war-room',
     code: '06',
+    image: '/images/services/war-room.jpg',
     title: {
       en: 'Election Command Centre & War Room',
       te: 'ఎన్నికల కమాండ్ సెంటర్ & వార్ రూమ్',

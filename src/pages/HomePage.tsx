@@ -454,35 +454,49 @@ export const HomePage: React.FC = () => {
 
           <ScrollRuleDraw className="mt-7" tone="gold" />
 
-          <StaggerGroup className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.075}>
+          <StaggerGroup className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.075}>
             {SERVICE_MODULES.map((mod, idx) => {
               const Icon = SERVICE_ICONS[idx] ?? Layers;
               return (
                 <StaggerItem key={mod.id}>
-                  <SpotlightCard className="h-full rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow rise-card-shadow-hover">
+                  <SpotlightCard className="h-full overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow rise-card-shadow-hover">
                     <Link
                       to={localePath(`/services#${mod.id}`)}
-                      className="group flex h-full flex-col justify-between p-6"
+                      className="group flex h-full flex-col"
                     >
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#DFD0B2] bg-[#F5EFE3]/70 text-[#0B1D3A] transition-all duration-300 group-hover:scale-105 group-hover:border-[#0B1D3A] group-hover:bg-[#0B1D3A] group-hover:text-[#CFA962]">
-                            <Icon className="h-5 w-5" />
-                          </span>
-                          <span className="font-mono text-[12px] font-bold text-[#B8924A]">
-                            {mod.code}
-                          </span>
-                        </div>
-                        <h3 className="mt-5 text-[18px] font-bold leading-snug text-[#0B1D3A] transition-colors group-hover:text-[#142C52]">
-                          {pick(mod.title, lang)}
-                        </h3>
-                        <p className="mt-2.5 text-[14px] leading-[1.65] text-[#5D6675]">
-                          {pick(mod.shortDesc, lang)}
-                        </p>
+                      {/* Bespoke Executive Service Photography */}
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1D3A]">
+                        <img
+                          src={mod.image}
+                          alt={pick(mod.title, lang)}
+                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1D3A]/85 via-[#0B1D3A]/20 to-transparent"
+                        />
+                        <span className="absolute left-3.5 top-3.5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#CFA962]/45 bg-[#0B1D3A]/85 text-[#E5CB92] backdrop-blur-xs transition-colors group-hover:bg-[#B8924A] group-hover:text-[#081428]">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span className="absolute right-3.5 top-3.5 rounded-md border border-[#CFA962]/40 bg-[#071326]/85 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#E5CB92] backdrop-blur-xs">
+                          {mod.code}
+                        </span>
                       </div>
-                      <div className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0B1D3A] group-hover:text-[#B8924A]">
-                        <span>{lang === 'te' ? 'వివరాలు & డెలివరబుల్స్' : 'View deliverables'}</span>
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1.5" />
+
+                      <div className="flex flex-1 flex-col justify-between p-6">
+                        <div>
+                          <h3 className="text-[18px] font-bold leading-snug text-[#0B1D3A] transition-colors group-hover:text-[#142C52]">
+                            {pick(mod.title, lang)}
+                          </h3>
+                          <p className="mt-2 text-[14px] leading-[1.65] text-[#5D6675]">
+                            {pick(mod.shortDesc, lang)}
+                          </p>
+                        </div>
+                        <div className="mt-5 inline-flex items-center gap-1.5 border-t border-[#E2E5EC] pt-4 text-[13px] font-semibold text-[#0B1D3A] group-hover:text-[#B8924A]">
+                          <span>{lang === 'te' ? 'వివరాలు & డెలివరబుల్స్' : 'View deliverables'}</span>
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1.5" />
+                        </div>
                       </div>
                     </Link>
                   </SpotlightCard>

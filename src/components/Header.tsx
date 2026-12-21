@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Contrast, Linkedin, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Contrast, Linkedin, Menu, X } from 'lucide-react';
 import { RiseLogo } from './RiseLogo';
 import { LanguageToggle } from './LanguageToggle';
 import { FacebookIcon, InstagramIcon, XSocialIcon, YouTubeIcon } from './BrandIcons';
@@ -253,9 +253,21 @@ export const Header: React.FC = () => {
               )}
             </div>
 
-            <Link to={localePath('/services')} className={navLinkCls(isActive('/services'))}>
-              {t.nav.services}
-              {isActive('/services') && (
+            <Link
+              to={localePath('/services')}
+              className={`relative inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-[13.5px] font-bold transition-colors whitespace-nowrap ${
+                isActive('/services')
+                  ? 'border-[#0B1D3A] bg-[#0B1D3A] text-white'
+                  : 'border-[#DFD0B2] bg-[#FAF7F0] text-[#0B1D3A] hover:border-[#B8924A] hover:bg-[#F5EFE3]'
+              }`}
+            >
+              <span className={`h-1.5 w-1.5 rounded-full ${isActive('/services') ? 'bg-[#CFA962]' : 'bg-[#B8924A]'}`} />
+              <span>{t.nav.services}</span>
+            </Link>
+
+            <Link to={localePath('/track-record')} className={navLinkCls(isActive('/track-record'))}>
+              {t.nav.trackRecord}
+              {isActive('/track-record') && (
                 <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
               )}
             </Link>
@@ -341,11 +353,11 @@ export const Header: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Drawer (scrollable with safe iOS Safari bottom clearance) */}
         {mobileOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="border-t border-[#E2E5EC] bg-white px-5 pb-6 pt-4 shadow-lg lg:hidden"
+            className="max-h-[calc(100dvh-104px)] overflow-y-auto border-t border-[#E2E5EC] bg-white px-5 pb-28 pt-4 shadow-lg lg:hidden"
           >
             <div className="space-y-1">
               <Link
@@ -373,9 +385,16 @@ export const Header: React.FC = () => {
               </p>
               <Link
                 to={localePath('/services')}
-                className="block rounded-lg px-3 py-2 text-[14px] font-medium text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]"
+                className="flex items-center justify-between rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] px-3.5 py-3 text-[14.5px] font-bold text-[#0B1D3A] shadow-xs hover:border-[#B8924A]"
               >
-                {t.nav.services}
+                <span className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-[#B8924A]" />
+                  {t.nav.services}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#0B1D3A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#E5CB92]">
+                  06
+                  <ArrowRight className="h-3 w-3" />
+                </span>
               </Link>
               <Link
                 to={localePath('/process')}
@@ -393,17 +412,34 @@ export const Header: React.FC = () => {
               <p className="px-3 pt-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
                 {t.nav.proof}
               </p>
-              {proofItems.map((item) => (
-                <Link
-                  key={item.to}
-                  to={localePath(item.to)}
-                  className="block rounded-lg px-3 py-2 text-[14px] font-medium text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {proofItems.map((item) =>
+                item.to === '/track-record' ? (
+                  <Link
+                    key={item.to}
+                    to={localePath(item.to)}
+                    className="flex items-center justify-between rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] px-3.5 py-3 text-[14.5px] font-bold text-[#0B1D3A] shadow-xs hover:border-[#B8924A]"
+                  >
+                    <span className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-[#B8924A]" />
+                      {item.label}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#0B1D3A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#E5CB92]">
+                      2023–24
+                      <ArrowRight className="h-3 w-3" />
+                    </span>
+                  </Link>
+                ) : (
+                  <Link
+                    key={item.to}
+                    to={localePath(item.to)}
+                    className="block rounded-lg px-3 py-2 text-[14px] font-medium text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]"
+                  >
+                    {item.label}
+                  </Link>
+                )
+              )}
 
-              <div className="pt-3">
+              <div className="pt-4">
                 <Link
                   to={localePath('/contact')}
                   className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B1D3A] px-4 py-3 text-[14px] font-semibold text-white"
