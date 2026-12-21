@@ -160,43 +160,46 @@ export const HomePage: React.FC = () => {
               </ScrollReveal>
             </motion.div>
 
-            {/* Right Visual Column: Side-by-side GIS Dashboard + Dr. Pullata Executive Cutout (zero overlap) */}
-            <div className="relative lg:col-span-7 lg:self-end">
-              <div className="flex flex-col items-center gap-6 md:flex-row md:items-end md:justify-center lg:gap-5 lg:pt-8">
+            {/* Right Visual Column: Side-by-side GIS Dashboard + Framed Studio Portrait (clean light bg, zero cutout halo) */}
+            <div className="relative lg:col-span-7 lg:py-12">
+              <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:justify-center lg:gap-6">
                 {/* Elevated Dashboard Parallax Plane */}
                 <motion.div
                   style={{ y: heroDashY }}
-                  className="w-full max-w-[360px] shrink-0 will-change-transform md:mb-10 lg:w-[48%] xl:max-w-[390px]"
+                  className="w-full max-w-[360px] shrink-0 will-change-transform lg:w-[49%] xl:max-w-[385px]"
                 >
                   <ScrollReveal onMount delay={0.18} y={22}>
                     <DashboardMockup compact />
                   </ScrollReveal>
                 </motion.div>
 
-                {/* Founder Executive Cutout Parallax Plane */}
+                {/* Founder Framed Studio Portrait (uses original light studio background for crisp edges) */}
                 <motion.div
                   style={{ y: heroPortraitY, scale: heroPortraitScale }}
-                  className="relative flex w-full flex-1 origin-bottom justify-center will-change-transform md:justify-end"
+                  className="w-full max-w-[360px] shrink-0 origin-center will-change-transform lg:w-[48%] xl:max-w-[385px]"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-4 bottom-0 h-[72%] rounded-t-full bg-gradient-to-t from-[#18345E]/70 via-[#12284C]/30 to-transparent"
-                  />
-                  <img
-                    src={FOUNDER_DATA.portraitCutout}
-                    alt={pick(FOUNDER_DATA.name, lang)}
-                    className="relative h-[360px] w-auto max-w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.55)] sm:h-[420px] lg:h-[470px] xl:h-[520px]"
-                    loading="eager"
-                  />
-                  {/* Subtle Nameplate */}
-                  <div className="absolute bottom-4 right-2 rounded-lg border border-[#CFA962]/40 bg-[#071326]/92 px-3.5 py-2 text-right shadow-xl backdrop-blur-md">
-                    <p className="text-[12.5px] font-bold text-white">
-                      {pick(FOUNDER_DATA.name, lang)}
-                    </p>
-                    <p className="text-[10px] font-medium text-[#E3CFA4]">
-                      {lang === 'te' ? 'వ్యవస్థాపకులు & CMD, RISE గ్రూప్' : 'Founder & CMD, RISE Group'}
-                    </p>
-                  </div>
+                  <ScrollReveal onMount delay={0.24} y={22}>
+                    <div className="overflow-hidden rounded-2xl border border-[#CFA962]/45 bg-[#E3E3E3] shadow-[0_24px_64px_-20px_rgba(0,0,0,0.65)]">
+                      <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#E3E3E3]">
+                        <img
+                          src={FOUNDER_DATA.portraitSquare}
+                          alt={pick(FOUNDER_DATA.name, lang)}
+                          className="h-full w-full object-cover object-top"
+                          loading="eager"
+                        />
+                      </div>
+                      <div className="border-t border-[#CFA962]/40 bg-[#071326] px-5 py-3.5 text-white">
+                        <p className="text-[15px] font-bold leading-snug text-white">
+                          {pick(FOUNDER_DATA.name, lang)}
+                        </p>
+                        <p className="mt-0.5 text-[11.5px] font-medium text-[#E3CFA4]">
+                          {lang === 'te'
+                            ? 'వ్యవస్థాపకులు & CMD, RISE గ్రూప్'
+                            : 'Founder & CMD, RISE Group'}
+                        </p>
+                      </div>
+                    </div>
+                  </ScrollReveal>
                 </motion.div>
               </div>
             </div>
