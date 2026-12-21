@@ -83,6 +83,22 @@ export const AboutPage: React.FC = () => {
                     ? 'ప్రతి క్లయింట్ పరిశోధన, ఓటర్ డేటా మరియు వ్యూహాత్మక నివేదిక కఠిన గోప్యతా ఒప్పందం కింద క్లయింట్‌కే చెందుతుంది.'
                     : 'Every constituency dataset, acceptability index, and strategic memo belongs exclusively to the commissioning client under strict confidentiality protocols.'}
                 </p>
+                <div className="mt-5 flex flex-wrap gap-3 border-t border-[#DFD0B2] pt-4 text-[12.5px] font-bold">
+                  <Link
+                    to={localePath('/why-rise#governance')}
+                    className="inline-flex items-center gap-1 text-[#0B1D3A] hover:text-[#B8924A]"
+                  >
+                    <span>{lang === 'te' ? 'నైతికత & DPDP చట్టం' : 'Ethics & DPDP Compliance'}</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#B8924A]" />
+                  </Link>
+                  <Link
+                    to={localePath('/process#methodology')}
+                    className="inline-flex items-center gap-1 text-[#0B1D3A] hover:text-[#B8924A]"
+                  >
+                    <span>{lang === 'te' ? 'డేటా నాణ్యత పద్ధతి' : 'Methodology & QA'}</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#B8924A]" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

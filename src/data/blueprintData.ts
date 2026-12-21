@@ -1785,3 +1785,238 @@ export const CAMPAIGN_DESIGN_PILLARS: {
     },
   },
 ];
+
+/** Phase 2 — 5-Step Field Quality Assurance Pipeline (plain-English QA flow) */
+export const FIELD_QA_STEPS: {
+  step: string;
+  title: BiText;
+  detail: BiText;
+}[] = [
+  {
+    step: '01',
+    title: { en: 'Random Sampling', te: 'యాదృచ్ఛిక నమూనా ఎంపిక' },
+    detail: {
+      en: 'Mathematically balanced wards & households—zero convenience bias.',
+      te: 'గణాంక సమతుల్య వార్డులు & గృహాలు — ఎటువంటి పక్షపాతం లేకుండా.',
+    },
+  },
+  {
+    step: '02',
+    title: { en: 'Digital CAPI Capture', te: 'డిజిటల్ CAPI సేకరణ' },
+    detail: {
+      en: 'App-based interviews replace error-prone paper sheets (PAPI).',
+      te: 'పేపర్ సర్వేల స్థానంలో ఖచ్చితమైన యాప్ ఆధారిత ఇంటర్వ్యూలు.',
+    },
+  },
+  {
+    step: '03',
+    title: { en: 'Live Paradata Audit', te: 'లైవ్ పారాడేటా ఆడిట్' },
+    detail: {
+      en: 'GPS pins, timestamps, duration & audio checks discard fake entries.',
+      te: 'GPS లొకేషన్, సమయం & ఆడియో తనిఖీలతో నకిలీ ఎంట్రీల తొలగింపు.',
+    },
+  },
+  {
+    step: '04',
+    title: { en: 'Statistical Modelling', te: 'గణాంక మోడలింగ్' },
+    detail: {
+      en: 'MRP & Ecological Inference refine seat and booth-cluster estimates.',
+      te: 'MRP & EI విధానాలతో బూత్ క్లస్టర్ స్థాయిలో ఖచ్చితమైన అంచనాలు.',
+    },
+  },
+  {
+    step: '05',
+    title: { en: 'Independent Review', te: 'స్వతంత్ర సమీక్ష' },
+    detail: {
+      en: 'Senior analysts verify findings before leadership briefings.',
+      te: 'నాయకత్వ బ్రీఫింగ్‌కు ముందు సీనియర్ విశ్లేషకుల తుది ధృవీకరణ.',
+    },
+  },
+];
+
+/** Phase 2 — Scientific Survey & Analytics Stack (from RISE Political Consultancy Brochure) */
+export const METHODOLOGY_PILLARS: {
+  id: string;
+  tag: string;
+  title: BiText;
+  whyItMatters: BiText;
+  howItWorks: BiText;
+}[] = [
+  {
+    id: 'capi-paradata',
+    tag: 'CAPI · GPS · AUDIO',
+    title: {
+      en: 'CAPI & Real-Time Paradata Auditing',
+      te: 'CAPI & రియల్-టైమ్ పారాడేటా ఆడిట్',
+    },
+    whyItMatters: {
+      en: 'Prevents fabricated or rushed "table-top" survey forms so leadership trusts every number.',
+      te: 'నకిలీ లేదా తొందరపాటు సర్వే ఫారాలను నిరోధించి ప్రతి సంఖ్యపై పూర్తి నమ్మకాన్ని ఇస్తుంది.',
+    },
+    howItWorks: {
+      en: 'Computer-Assisted Personal Interviewing captures GPS coordinates, question-level timestamps, interview duration, and randomized audio audits to flag and discard curbstoning immediately.',
+      te: 'ప్రతి ఇంటర్వ్యూకు GPS కోఆర్డినేట్లు, ప్రశ్నల సమయం, వ్యవధి మరియు ఆడియో ఆడిట్ తనిఖీల ద్వారా లోపాలు ఉన్న ఎంట్రీలను తక్షణమే గుర్తించి తొలగిస్తాం.',
+    },
+  },
+  {
+    id: 'probability-kish',
+    tag: 'PROBABILITY · KISH GRID',
+    title: {
+      en: 'Probability Sampling & Kish Grid',
+      te: 'ప్రాబబిలిటీ శాంప్లింగ్ & కిష్ గ్రిడ్',
+    },
+    whyItMatters: {
+      en: 'Stops surveys from only hearing loud or easily reachable voters—capturing women, youth & silent blocs.',
+      te: 'మహిళలు, యువత మరియు మౌనంగా ఉండే ఓటర్ల అభిప్రాయాలను సమానంగా సేకరించేలా చేస్తుంది.',
+    },
+    howItWorks: {
+      en: 'Intra-household mathematical selection eliminates convenience bias (like over-sampling only male heads of household), producing demographically faithful voter reads across rural and urban wards.',
+      te: 'ఇంటిలోని సభ్యులను గణాంక యాదృచ్ఛిక పద్ధతిలో ఎంచుకుని గ్రామీణ మరియు పట్టణ ప్రాంతాలలో సమతుల్యమైన ప్రజాభిప్రాయాన్ని నమోదు చేస్తాం.',
+    },
+  },
+  {
+    id: 'mrp-forecasting',
+    tag: 'MRP · SMALL-AREA',
+    title: {
+      en: 'MRP Small-Area Forecasting',
+      te: 'MRP చిన్న-ప్రాంత అంచనా మోడలింగ్',
+    },
+    whyItMatters: {
+      en: 'Delivers dependable ward, mandal & seat-level estimates without blowing up survey budgets.',
+      te: 'అధిక ఖర్చు లేకుండా వార్డు, మండలం మరియు నియోజకవర్గ స్థాయిలో ఖచ్చితమైన అంచనాలను ఇస్తుంది.',
+    },
+    howItWorks: {
+      en: 'Multilevel Regression with Poststratification aligns sample responses against census and electoral-roll demographics to stabilize estimates even in thinly sampled booth clusters.',
+      te: 'సర్వే నమూనాలను జనాభా మరియు ఓటర్ల జాబితా వివరాలతో సమతుల్యం చేసి తక్కువ నమూనా ఉన్న బూత్‌లలో కూడా స్థిరమైన అంచనాలను రూపొందిస్తాం.',
+    },
+  },
+  {
+    id: 'ecological-inference',
+    tag: 'BAYESIAN EI',
+    title: {
+      en: 'Ecological Inference (Voter Transitions)',
+      te: 'ఎకలాజికల్ ఇన్‌ఫరెన్స్ (ఓట్ల మార్పిడి)',
+    },
+    whyItMatters: {
+      en: 'Reveals how voter blocs shifted between parties or alliances—while fully protecting ballot secrecy.',
+      te: 'బ్యాలెట్ గోప్యతను కాపాడుతూనే పార్టీలు లేదా కూటముల మధ్య ఓట్ల మార్పులను స్పష్టంగా చూపిస్తుంది.',
+    },
+    howItWorks: {
+      en: 'Hierarchical Bayesian modelling converts aggregate booth-level historical results into voter transition matrices, identifying loyal bases, swing segments, and alliance transfer rates.',
+      te: 'గత బూత్-స్థాయి ఫలితాల ఆధారంగా ఓటర్లు ఏ పార్టీ నుండి ఏ పార్టీకి మారారో అంచనా వేసి స్వింగ్ వర్గాలను మరియు పొత్తుల ప్రభావాన్ని కొలుస్తాం.',
+    },
+  },
+  {
+    id: 'multilingual-nlp',
+    tag: 'INDICBERT · MBART · XLM-R',
+    title: {
+      en: 'Multilingual NLP Sentiment Tracking',
+      te: 'బహుభాషా NLP సెంటిమెంట్ విశ్లేషణ',
+    },
+    whyItMatters: {
+      en: 'Understands real Telugu–English code-mixed talk, sarcasm & local slogans—not just English keywords.',
+      te: 'తెలుగు–ఇంగ్లీష్ కలగలిపిన మాటలు, వ్యంగ్యం & స్థానిక నినాదాలను ఖచ్చితంగా అర్థం చేసుకుంటుంది.',
+    },
+    howItWorks: {
+      en: 'Fine-tuned IndicBERT, mBART, and XLM-RoBERTa models analyze regional discourse, transliterated text, and digital feedback across polarity and discrete emotions (trust, anger, fear, anticipation).',
+      te: 'IndicBERT, mBART మరియు XLM-RoBERTa మోడళ్లతో ప్రాంతీయ చర్చలలోని భావోద్వేగాలను (విశ్వాసం, ఆగ్రహం, ఆందోళన, అంచనా) నిరంతరం ట్రాక్ చేస్తాం.',
+    },
+  },
+];
+
+/** Phase 2 — Ethics, Legal Compliance & Data Sovereignty (from RISE Brochure) */
+export const GOVERNANCE_PILLARS: {
+  id: string;
+  badge: BiText;
+  title: BiText;
+  desc: BiText;
+}[] = [
+  {
+    id: 'aapc-ethics',
+    badge: { en: 'Professional Ethics', te: 'వృత్తిపరమైన నైతికత' },
+    title: {
+      en: 'AAPC Code of Ethics Alignment',
+      te: 'AAPC నైతిక ప్రమాణాల అనుసరణ',
+    },
+    desc: {
+      en: 'Guided by “reality, not comfort”—we deliver objective, non-defamatory research and keep every mandate under strict confidentiality.',
+      te: '“సౌకర్యం కాదు, వాస్తవం” అనే సూత్రంతో నిష్పాక్షిక, వాస్తవిక పరిశోధనను అందిస్తూ ప్రతి క్లయింట్ వివరాలను పూర్తిగా గోప్యంగా ఉంచుతాం.',
+    },
+  },
+  {
+    id: 'dpdp-compliance',
+    badge: { en: 'Data Protection', te: 'డేటా రక్షణ చట్టం' },
+    title: {
+      en: 'DPDP Act (2023) & GDPR-Aligned Protocols',
+      te: 'DPDP చట్టం (2023) & GDPR ప్రమాణాలు',
+    },
+    desc: {
+      en: 'Verifiable and revocable affirmative consent (no pre-ticked boxes), strict purpose limitation, data minimization, and clear client ownership.',
+      te: 'ధృవీకరించదగిన మరియు రద్దు చేసుకునే సమ్మతి, ఉద్దేశ్య పరిమితి, కనిష్ట డేటా సేకరణ మరియు పూర్తి క్లయింట్ యాజమాన్యం.',
+    },
+  },
+  {
+    id: 'differential-privacy',
+    badge: { en: 'Ballot Secrecy', te: 'ఓటర్ గోప్యత' },
+    title: {
+      en: 'Differential Privacy & Anonymization',
+      te: 'డిఫరెన్షియల్ ప్రైవసీ & అజ్ఞాత డేటా',
+    },
+    desc: {
+      en: 'Strategic insights are delivered strictly as aggregated booth and demographic patterns—individual respondents can never be reverse-engineered.',
+      te: 'వ్యూహాత్మక నివేదికలు పూర్తిగా సమీకృత బూత్ మరియు వర్గ ధోరణులుగా మాత్రమే ఇస్తాం — వ్యక్తిగత ఓటర్లను ఎవరూ గుర్తించలేరు.',
+    },
+  },
+  {
+    id: 'ad-transparency',
+    badge: { en: 'ECI-Safe Comms', te: 'పారదర్శక ప్రచారం' },
+    title: {
+      en: 'No Dark Patterns & Ad Transparency',
+      te: 'డార్క్ ప్యాటర్న్స్ నిషేధం & ప్రకటన పారదర్శకత',
+    },
+    desc: {
+      en: 'Zero covert shadow campaigning. Digital advisory follows public Meta Ad Library transparency to protect candidates from legal and regulatory risk.',
+      te: 'రహస్య లేదా చట్టవిరుద్ధ ప్రచారాలకు దూరంగా ఉంటూ, Meta Ad Library పారదర్శకతతో అభ్యర్థులను చట్టపరమైన రిస్క్ నుండి రక్షిస్తాం.',
+    },
+  },
+];
+
+/** Phase 2 — Four Strategic Outcomes (from RISE Political Consultancy Brochure) */
+export const STRATEGIC_OUTCOMES_DATA: {
+  code: string;
+  title: BiText;
+  desc: BiText;
+}[] = [
+  {
+    code: '01',
+    title: { en: 'Systemic Risk Mitigation', te: 'వ్యూహాత్మక రిస్క్ నివారణ' },
+    desc: {
+      en: 'Spot anti-incumbency triggers and swing-booth erosion months before polling.',
+      te: 'పోలింగ్‌కు నెలల ముందే ప్రభుత్వ వ్యతిరేకత మరియు బూత్ స్థాయి నష్టాలను గుర్తించడం.',
+    },
+  },
+  {
+    code: '02',
+    title: { en: 'Resource Optimization', te: 'వనరుల సమర్థ వినియోగం' },
+    desc: {
+      en: 'Focus funds, time & leadership tours strictly on persuadable high-impact clusters.',
+      te: 'నిధులు, సమయం మరియు పర్యటనలను ఫలితాన్ని మార్చే కీలక ప్రాంతాలపైనే కేంద్రీకరించడం.',
+    },
+  },
+  {
+    code: '03',
+    title: { en: 'Empirical Narrative Control', te: 'ఆధారిత కథన నియంత్రణ' },
+    desc: {
+      en: 'Lead public debate with verified voter priorities rather than reactive talking points.',
+      te: 'ప్రతిస్పందించే వ్యాఖ్యలకు బదులుగా వాస్తవ ప్రజా సమస్యలతో కథనాన్ని నడిపించడం.',
+    },
+  },
+  {
+    code: '04',
+    title: { en: 'Operational Superiority', te: 'కార్యాచరణ ఆధిక్యం' },
+    desc: {
+      en: 'Align research, field teams & war-room execution on one daily source of truth.',
+      te: 'పరిశోధన, క్షేత్ర బృందాలు & వార్-రూమ్‌ను ఒకే రోజువారీ వాస్తవ డేటాపై నడపడం.',
+    },
+  },
+];

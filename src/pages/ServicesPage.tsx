@@ -276,6 +276,21 @@ export const ServicesPage: React.FC = () => {
                               ))}
                             </div>
                           </div>
+
+                          <Link
+                            to={localePath('/process#methodology')}
+                            className="group flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] px-4 py-3 text-[13px] font-bold text-[#0B1D3A] transition-colors hover:border-[#B8924A]"
+                          >
+                            <span>
+                              {lang === 'te'
+                                ? 'సర్వే ఖచ్చితత్వం & నాణ్యత హామీ: CAPI, కిష్ గ్రిడ్, MRP & తెలుగు-ఇంగ్లీష్ NLP'
+                                : 'How we guarantee accuracy: CAPI Auditing, Kish Grid, MRP & Telugu–English NLP'}
+                            </span>
+                            <span className="inline-flex items-center gap-1 text-[#8B6A2A]">
+                              <span>{lang === 'te' ? 'పద్ధతి చూడండి' : 'View Methodology'}</span>
+                              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                            </span>
+                          </Link>
                         </div>
                       )}
 

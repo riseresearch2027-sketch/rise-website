@@ -1,6 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, MinusCircle } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Eye,
+  Lock,
+  MinusCircle,
+  Scale,
+  ShieldCheck,
+} from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import {
   MaskReveal,
@@ -8,8 +17,17 @@ import {
   ScrollScaleFrame,
   SectionRule,
   SpotlightCard,
+  StaggerGroup,
+  StaggerItem,
 } from '../components/MotionPrimitives';
-import { COMPARISON_ROWS, pick } from '../data/blueprintData';
+import {
+  COMPARISON_ROWS,
+  GOVERNANCE_PILLARS,
+  STRATEGIC_OUTCOMES_DATA,
+  pick,
+} from '../data/blueprintData';
+
+const GOV_ICONS = [Scale, ShieldCheck, Lock, Eye];
 import { useLanguage } from '../context/LanguageContext';
 
 export const WhyRisePage: React.FC = () => {
@@ -118,20 +136,131 @@ export const WhyRisePage: React.FC = () => {
                   : 'Walk through sampling rigor, GIS architecture, and daily command protocols with our advisory leadership.'}
               </p>
             </div>
-            <Link
-              to={localePath('/contact?scope=evidence-pack')}
-              className="inline-flex shrink-0 items-center gap-2 rounded-[8px] bg-[#B8924A] px-6 py-3.5 text-[14px] font-bold text-[#081428] hover:bg-[#CFA962]"
-            >
-              <span>
-                {lang === 'te'
-                  ? 'పద్ధతి ఆడిట్ కోరండి'
-                  : 'Schedule a Comparative Methodology Audit'}
-              </span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
+              <Link
+                to={localePath('/contact?scope=evidence-pack')}
+                className="inline-flex shrink-0 items-center gap-2 rounded-[8px] bg-[#B8924A] px-6 py-3.5 text-[14px] font-bold text-[#081428] hover:bg-[#CFA962]"
+              >
+                <span>
+                  {lang === 'te'
+                    ? 'పద్ధతి ఆడిట్ కోరండి'
+                    : 'Schedule a Comparative Methodology Audit'}
+                </span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
               </div>
             </SpotlightCard>
           </ScrollScaleFrame>
+        </div>
+      </section>
+
+      {/* Four Strategic Outcomes */}
+      <section className="border-t border-[#E2E5EC] bg-[#F7F6F3] py-14 lg:py-16">
+        <div className="rise-container">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <SectionRule />
+                <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+                  {lang === 'te' ? 'వ్యూహాత్మక ఫలితాలు' : 'Client Outcomes'}
+                </span>
+              </div>
+              <h2 className="mt-2.5 text-[24px] font-bold tracking-tight text-[#0B1D3A] sm:text-[30px]">
+                {lang === 'te'
+                  ? 'నాయకత్వం పొందే నాలుగు కీలక ప్రయోజనాలు'
+                  : 'Four strategic advantages delivered to leadership'}
+              </h2>
+            </div>
+            <Link
+              to={localePath('/process#methodology')}
+              className="group inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
+            >
+              <span>{lang === 'te' ? 'శాస్త్రీయ పద్ధతి చూడండి' : 'Explore methodology'}</span>
+              <ArrowRight className="h-4 w-4 text-[#B8924A] transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+
+          <StaggerGroup className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
+            {STRATEGIC_OUTCOMES_DATA.map((out) => (
+              <StaggerItem key={out.code}>
+                <SpotlightCard className="h-full rounded-2xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow">
+                  <span className="font-mono text-[12px] font-bold text-[#B8924A]">{out.code}</span>
+                  <h3 className="mt-2.5 text-[16.5px] font-bold leading-snug text-[#0B1D3A]">
+                    {pick(out.title, lang)}
+                  </h3>
+                  <p className="mt-2 text-[13.5px] leading-[1.62] text-[#5D6675]">
+                    {pick(out.desc, lang)}
+                  </p>
+                </SpotlightCard>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
+      </section>
+
+      {/* Ethics, Compliance & Data Sovereignty (#governance) */}
+      <section
+        id="governance"
+        className="rise-navy-grid scroll-mt-28 border-t border-[#1F3B68] bg-[#0B1D3A] py-16 text-white lg:py-20"
+      >
+        <div className="rise-container">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                {lang === 'te' ? 'నైతికత & చట్టపరమైన భద్రత' : 'Governance & Compliance'}
+              </span>
+              <h2 className="mt-3 text-[28px] font-bold tracking-tight text-white sm:text-[34px]">
+                <MaskReveal>
+                  {lang === 'te'
+                    ? 'నైతిక పరిశోధన, DPDP చట్టం (2023) & డేటా గోప్యత'
+                    : 'Built for legal safety, ethics & data sovereignty'}
+                </MaskReveal>
+              </h2>
+              <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/78">
+                {lang === 'te'
+                  ? 'రాజకీయ పార్టీలు మరియు ప్రజాప్రతినిధుల ప్రతిష్టను కాపాడేలా ప్రతి RISE ప్రాజెక్ట్ కఠిన నైతిక మరియు చట్టపరమైన ప్రమాణాలను అనుసరిస్తుంది.'
+                  : 'Every mandate is designed to protect leadership reputation—combining professional research ethics, India’s DPDP Act (2023), ballot secrecy, and transparent communications.'}
+              </p>
+            </div>
+            <Link
+              to={localePath('/privacy')}
+              className="group inline-flex shrink-0 items-center gap-1.5 text-[13.5px] font-semibold text-[#E5CB92] hover:text-white"
+            >
+              <span>{lang === 'te' ? 'గోప్యతా విధానం చదవండి' : 'Read Privacy Policy'}</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+
+          <StaggerGroup className="mt-9 grid gap-5 md:grid-cols-2" stagger={0.08}>
+            {GOVERNANCE_PILLARS.map((gov, idx) => {
+              const Icon = GOV_ICONS[idx] ?? ShieldCheck;
+              return (
+                <StaggerItem key={gov.id}>
+                  <SpotlightCard
+                    tone="dark"
+                    className="h-full rounded-2xl border border-[#CFA962]/28 bg-[#071326]/88 p-6 transition-colors hover:border-[#CFA962]/60"
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#CFA962]/40 bg-[#CFA962]/15 text-[#E5CB92]">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#CFA962]">
+                          {pick(gov.badge, lang)}
+                        </span>
+                        <h3 className="mt-1 text-[18.5px] font-bold leading-snug text-white">
+                          {pick(gov.title, lang)}
+                        </h3>
+                        <p className="mt-2 text-[14px] leading-[1.68] text-white/78">
+                          {pick(gov.desc, lang)}
+                        </p>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
         </div>
       </section>
     </div>
