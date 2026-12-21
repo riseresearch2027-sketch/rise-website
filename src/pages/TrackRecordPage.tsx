@@ -73,7 +73,7 @@ export const TrackRecordPage: React.FC = () => {
           <VerificationFootnote className="mt-5" />
 
           {/* State-by-State Footprint Cards */}
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {REGIONAL_FOOTPRINT.map((item) => (
               <div
                 key={item.code}

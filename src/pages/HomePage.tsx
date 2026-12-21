@@ -93,12 +93,12 @@ export const HomePage: React.FC = () => {
               className="relative z-10 will-change-transform lg:col-span-7 lg:py-16"
             >
               <ScrollReveal onMount y={10}>
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#CFA962]/35 bg-[#CFA962]/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#E5CB92]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#CFA962]/35 bg-[#CFA962]/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E5CB92]">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#CFA962]" />
                   <span>
                     {lang === 'te'
-                      ? 'స్వతంత్ర & పక్షపాతరహిత వ్యూహాత్మక సలహా సంస్థ'
-                      : 'Independent · Non-Partisan Political Intelligence'}
+                      ? 'రాజకీయ పరిశోధన & ఎన్నికల వ్యూహం'
+                      : 'Political Research & Election Strategy'}
                   </span>
                 </div>
               </ScrollReveal>
@@ -115,8 +115,8 @@ export const HomePage: React.FC = () => {
               <ScrollReveal onMount delay={0.22} y={14}>
                 <p className="mt-5 max-w-xl text-[16px] leading-[1.72] text-white/82 sm:text-[17.5px]">
                   {lang === 'te'
-                    ? 'రాజకీయ పార్టీలు, సిట్టింగ్ ఎమ్మెల్యేలు/ఎంపీలు మరియు ఆశావహుల కోసం RISE — రాజకీయ నిఘా, ప్రజాభిప్రాయ సర్వేలు, పరిశోధన, ప్రచార రూపకల్పన మరియు వార్-రూమ్ నిర్వహణను ఒకే గోప్యమైన వ్యవస్థగా అందిస్తుంది.'
-                    : 'Built for political parties, sitting MLAs/MPs, and aspiring candidates—RISE delivers political intelligence, opinion surveys, ground research, campaign design, and war-room execution in one confidential system.'}
+                    ? 'రాజకీయ పార్టీలు, ఎమ్మెల్యేలు, ఎంపీలు మరియు అభ్యర్థుల కోసం క్షేత్రస్థాయి సర్వేలు, నియోజకవర్గ పరిశోధన, ప్రచార ప్రణాళిక మరియు వార్-రూమ్ మద్దతును అందిస్తాం.'
+                    : 'We help political parties, MLAs, MPs, and candidates understand voters through ground surveys, constituency research, and clear campaign planning.'}
                 </p>
               </ScrollReveal>
 
@@ -127,9 +127,7 @@ export const HomePage: React.FC = () => {
                     className="inline-flex items-center gap-2 rounded-[8px] bg-[#B8924A] px-6 py-3.5 text-[14px] font-bold text-[#081428] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#CFA962] hover:shadow-[0_14px_30px_-10px_rgba(207,169,98,0.45)]"
                   >
                     <span>
-                      {lang === 'te'
-                        ? 'గోప్యమైన వ్యూహాత్మక బ్రీఫింగ్ కోరండి'
-                        : 'Request Confidential Strategic Briefing'}
+                      {lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}
                     </span>
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
@@ -137,7 +135,7 @@ export const HomePage: React.FC = () => {
                     to={localePath('/services')}
                     className="inline-flex items-center gap-2 rounded-[8px] border border-white/25 bg-white/5 px-5 py-3.5 text-[14px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CFA962] hover:bg-white/10"
                   >
-                    <span>{lang === 'te' ? 'సేవలను చూడండి' : 'Explore Our Services'}</span>
+                    <span>{lang === 'te' ? 'మా సేవలు' : 'Our Services'}</span>
                     <ArrowRight className="h-4 w-4 text-[#CFA962]" />
                   </Link>
                 </div>
@@ -145,18 +143,20 @@ export const HomePage: React.FC = () => {
 
               {/* Micro Trust Row */}
               <ScrollReveal onMount delay={0.36} y={10}>
-                <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/12 pt-5 text-[12.5px] text-white/70">
+                <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/12 pt-5 text-[12.5px] text-white/75">
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4 text-[#CFA962]" />
-                    {lang === 'te' ? '5-స్థాయి నిఘా నిర్మాణం' : '5-Tier Intelligence Stack'}
+                    {lang === 'te' ? 'సర్వేలు & ఎన్నికల వ్యూహం' : 'Surveys & Election Strategy'}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4 text-[#CFA962]" />
-                    {lang === 'te' ? 'AP · TS · TN · KA క్షేత్ర నెట్‌వర్క్' : 'AP · TS · TN · KA Ground Footprint'}
+                    {lang === 'te'
+                      ? 'AP · TS · TN · KA · ఢిల్లీ · మహారాష్ట్ర'
+                      : 'AP · TS · TN · KA · Delhi · Maharashtra'}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4 text-[#CFA962]" />
-                    {lang === 'te' ? 'NDA గోప్యత నిబద్ధత' : 'Strict Client Confidentiality'}
+                    {lang === 'te' ? 'పూర్తి గోప్యత' : 'Private & Confidential'}
                   </span>
                 </div>
               </ScrollReveal>
@@ -208,7 +208,7 @@ export const HomePage: React.FC = () => {
                         </div>
                         <div>
                           <p className="text-[16px] font-bold leading-none text-[#CFA962]">
-                            4
+                            6
                           </p>
                           <p className="mt-1 text-[10px] uppercase tracking-wider text-white/65">
                             {lang === 'te' ? 'రాష్ట్రాలు' : 'States'}
@@ -232,21 +232,21 @@ export const HomePage: React.FC = () => {
               <div className="flex items-center gap-2.5">
                 <SectionRule />
                 <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
-                  {lang === 'te' ? 'మేము ఎవరితో పనిచేస్తాము' : 'Who We Serve'}
+                  {lang === 'te' ? 'మేము ఎవరితో పనిచేస్తాము' : 'Who We Work With'}
                 </span>
               </div>
               <h2 className="mt-3 text-[26px] font-bold tracking-[-0.02em] text-[#0B1D3A] sm:text-[32px]">
                 <MaskReveal>
                   {lang === 'te'
-                    ? 'రాజకీయ పార్టీలు & ప్రజాప్రతినిధుల కోసం రూపొందించబడింది'
-                    : 'Tailored support for parties, representatives & aspirants'}
+                    ? 'రాజకీయ పార్టీలు, ఎమ్మెల్యేలు, ఎంపీలు & అభ్యర్థుల కోసం మా సేవలు'
+                    : 'Clear support for political parties and leaders'}
                 </MaskReveal>
               </h2>
             </div>
             <p className="max-w-sm text-[13.5px] leading-relaxed text-[#5D6675]">
               {lang === 'te'
-                ? 'మీ ప్రస్తుత స్థితిని అంచనా వేసి, స్పష్టమైన గెలుపు ప్రణాళికతో ముందుకు సాగండి.'
-                : 'Select your mandate below to start a confidential, non-partisan conversation with RISE.'}
+                ? 'సర్వేలు, నియోజకవర్గ పరిశోధన మరియు ప్రచార ప్రణాళిక — మేము అందించే స్పష్టమైన పనులు.'
+                : 'Simple, focused work—from surveys and research to campaign planning.'}
             </p>
           </div>
 
@@ -461,22 +461,22 @@ export const HomePage: React.FC = () => {
 
           <VerificationFootnote className="mt-5" />
 
-          {/* 4-State Regional Footprint (AP, TS, KA from PDFs + TN advisory expansion) */}
+          {/* 6-State Regional Footprint (AP, TS, KA core + TN, Delhi & Maharashtra advisory) */}
           <div className="mt-8">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <p className="text-[11.5px] font-bold uppercase tracking-[0.15em] text-[#B8924A]">
                 {lang === 'te'
-                  ? 'దక్షిణ భారత క్షేత్ర ఉనికి (AP · TS · KA · TN)'
-                  : 'South India State Footprint (AP · TS · KA · TN)'}
+                  ? 'రాష్ట్రాల వారీ సేవలు (AP · TS · KA · TN · ఢిల్లీ · మహారాష్ట్ర)'
+                  : 'Regional Footprint (AP · TS · KA · TN · Delhi · Maharashtra)'}
               </p>
               <span className="text-[12px] text-[#5D6675]">
                 {lang === 'te'
-                  ? '3 ప్రధాన ట్రాక్-రికార్డ్ రాష్ట్రాలు + తమిళనాడు విస్తరణ'
-                  : '3 documented election states + Tamil Nadu advisory expansion'}
+                  ? '3 ప్రధాన ట్రాక్-రికార్డ్ రాష్ట్రాలు + తమిళనాడు, ఢిల్లీ & మహారాష్ట్ర విస్తరణ'
+                  : '3 documented election states + TN, Delhi & Maharashtra coverage'}
               </span>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {REGIONAL_FOOTPRINT.map((item) => (
                 <div
                   key={item.code}

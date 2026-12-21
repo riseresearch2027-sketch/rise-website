@@ -24,17 +24,17 @@ export const SITE_CONFIG = {
     te: 'రాజకీయ డేటా నుండి వ్యూహాత్మక నిర్ణయాల వరకు.',
   },
   siteUrl: 'https://rise-rho-two.vercel.app',
-  /** Official RISE contact channels */
+  /** Official RISE contact channels (7095058999 is primary WhatsApp) */
   contact: {
     email: 'risepolitical@gmail.com',
     emailDisplay: 'risepolitical@gmail.com',
     phones: [
-      { display: '+91 91218 56555', href: 'tel:+919121856555' },
       { display: '+91 70950 58999', href: 'tel:+917095058999' },
+      { display: '+91 91218 56555', href: 'tel:+919121856555' },
     ],
-    phoneDisplay: '+91 91218 56555 / +91 70950 58999',
+    phoneDisplay: '+91 70950 58999 / +91 91218 56555',
     whatsappHref:
-      'https://wa.me/919121856555?text=Hello%20RISE%20Team%2C%20I%20would%20like%20to%20request%20a%20confidential%20strategic%20briefing.',
+      'https://wa.me/917095058999?text=Hello%20RISE%20Team%2C%20I%20would%20like%20to%20get%20in%20touch.',
     officeMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Divi+Homes,+New+Postal+Colony,+Vijayawada+520010,+Andhra+Pradesh',
     officeAddress: {

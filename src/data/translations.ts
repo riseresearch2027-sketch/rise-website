@@ -44,7 +44,7 @@ export interface Translations {
 
 export const translations: Record<Lang, Translations> = {
   en: {
-    topBarTagline: 'Independent, Non-Partisan Political Intelligence & Strategic Advisory',
+    topBarTagline: 'Political Research, Surveys & Election Strategy',
     nav: {
       home: 'Home',
       about: 'About',
@@ -61,8 +61,8 @@ export const translations: Record<Lang, Translations> = {
       media: 'Media & Awards',
       team: 'Team',
       contact: 'Contact',
-      requestBriefing: 'Request Briefing',
-      requestBriefingFull: 'Request Confidential Strategic Briefing',
+      requestBriefing: 'Contact Us',
+      requestBriefingFull: 'Contact Us',
     },
     footer: {
       bio: 'RISE (Research | Consulting | Management) is a research-led political intelligence and strategic advisory firm serving leaders, candidates, and political organisations.',
@@ -80,12 +80,12 @@ export const translations: Record<Lang, Translations> = {
       readMore: 'Explore details',
       close: 'Close',
       backToHome: 'Back to Home',
-      requestBriefing: 'Request Confidential Strategic Briefing',
+      requestBriefing: 'Contact Us',
       verificationNote: 'Figures reproduced from RISE dossier pending final client verification against official records prior to public release.',
     },
   },
   te: {
-    topBarTagline: 'స్వతంత్ర, పక్షపాతరహిత రాజకీయ నిఘా & వ్యూహాత్మక సలహా సంస్థ',
+    topBarTagline: 'రాజకీయ పరిశోధన, సర్వేలు & ఎన్నికల వ్యూహం',
     nav: {
       home: 'హోమ్',
       about: 'మా గురించి',
@@ -102,8 +102,8 @@ export const translations: Record<Lang, Translations> = {
       media: 'మీడియా & పురస్కారాలు',
       team: 'బృందం',
       contact: 'సంప్రదించండి',
-      requestBriefing: 'బ్రీఫింగ్ కోరండి',
-      requestBriefingFull: 'గోప్యమైన వ్యూహాత్మక బ్రీఫింగ్ కోరండి',
+      requestBriefing: 'సంప్రదించండి',
+      requestBriefingFull: 'సంప్రదించండి',
     },
     footer: {
       bio: 'RISE (పరిశోధన | కన్సల్టింగ్ | నిర్వహణ) రాజకీయ నాయకులు, అభ్యర్థులు మరియు సంస్థల కోసం పనిచేసే పరిశోధన ఆధారిత వ్యూహాత్మక సలహా సంస్థ.',
@@ -121,7 +121,7 @@ export const translations: Record<Lang, Translations> = {
       readMore: 'వివరాలు చూడండి',
       close: 'మూసివేయండి',
       backToHome: 'హోమ్‌కి తిరిగి వెళ్లండి',
-      requestBriefing: 'గోప్యమైన వ్యూహాత్మక బ్రీఫింగ్ కోరండి',
+      requestBriefing: 'సంప్రదించండి',
       verificationNote: 'ఈ గణాంకాలు RISE బ్రోచర్ నుండి తీసుకున్నవి; తుది ప్రచురణకు ముందు అధికారిక రికార్డులతో క్లయింట్ ధృవీకరణ అవసరం.',
     },
   },
