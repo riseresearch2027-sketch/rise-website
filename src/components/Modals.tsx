@@ -140,7 +140,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0B1D3A] px-4 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-[#142C52]"
                 >
                   <span>
-                    {lang === 'te' ? 'ధృవీకరణ & ఆధారాలు చూడండి' : 'View Verification Ledger'}
+                    {lang === 'te' ? 'ప్రజా రికార్డు & ప్రభావం చూడండి' : 'View Public Record & Impact'}
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#CFA962]" />
                 </Link>

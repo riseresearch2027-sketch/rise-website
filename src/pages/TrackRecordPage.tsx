@@ -223,7 +223,7 @@ export const TrackRecordPage: React.FC = () => {
               to={localePath('/verification')}
               className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
             >
-              <span>{lang === 'te' ? 'ధృవీకరణ కేంద్రం' : 'Verification Ledger'}</span>
+              <span>{lang === 'te' ? 'ప్రజా రికార్డు & ప్రభావం' : 'Public Record & Impact'}</span>
               <ArrowRight className="h-4 w-4 text-[#B8924A]" />
             </Link>
             <Link

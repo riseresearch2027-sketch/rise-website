@@ -575,7 +575,7 @@ export const HomePage: React.FC = () => {
               to={localePath('/verification')}
               className="group inline-flex shrink-0 items-center gap-1 text-[12.5px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
             >
-              <span>{lang === 'te' ? 'పూర్తి ధృవీకరణ కేంద్రం' : 'Full Ledger'}</span>
+              <span>{lang === 'te' ? 'ప్రజా రికార్డు' : 'Public Record'}</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#B8924A] transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>

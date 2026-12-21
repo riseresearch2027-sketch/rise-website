@@ -100,7 +100,7 @@ export const CaseStudiesPage: React.FC = () => {
                       {cs.sources && cs.sources.length > 0 && (
                         <div className="mt-6 flex flex-wrap items-center gap-2 rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] px-4 py-3">
                           <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0B1D3A]">
-                            {lang === 'te' ? 'పబ్లిక్ ఆధారాలు:' : 'Public Verification:'}
+                            {lang === 'te' ? 'పబ్లిక్ మూలాలు:' : 'Public Sources:'}
                           </span>
                           {cs.sources.map((src) => (
                             <VerificationPill
