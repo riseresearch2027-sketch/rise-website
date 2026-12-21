@@ -483,6 +483,7 @@ export const InsightsPage: React.FC = () => {
       {selectedProduct &&
         createPortal(
           <div
+            data-lenis-prevent
             className="fixed inset-0 z-[1200] flex items-center justify-center overflow-y-auto bg-[#071326]/88 p-4 backdrop-blur-sm sm:p-6"
             onClick={() => setSelectedProduct(null)}
             role="dialog"

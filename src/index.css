@@ -107,8 +107,9 @@ html[lang="te"] h3 {
   line-height: 1.32;
 }
 
-/* Accessible High-Contrast mode (safe for both light ivory and deep navy surfaces) */
-html.rise-high-contrast body {
+/* Accessible High-Contrast mode — scoped to content blocks so body/#root NEVER trap position:fixed modals/headers */
+html.rise-high-contrast main,
+html.rise-high-contrast footer {
   filter: contrast(1.14) saturate(1.06);
 }
 

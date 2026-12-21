@@ -58,6 +58,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
   return createPortal(
     <div
+      data-lenis-prevent
       className="fixed inset-0 z-[1200] flex items-center justify-center overflow-y-auto bg-[#071326]/90 p-4 backdrop-blur-sm sm:p-6"
       onClick={() => onChangeIndex(null)}
       role="dialog"

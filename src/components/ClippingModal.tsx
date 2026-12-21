@@ -51,7 +51,8 @@ export const ClippingModal: React.FC<ClippingModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[999] flex items-center justify-center bg-[#071326]/85 p-4 backdrop-blur-sm"
+      data-lenis-prevent
+      className="fixed inset-0 z-[1200] flex items-center justify-center overflow-y-auto bg-[#071326]/88 p-4 backdrop-blur-sm"
       onClick={() => onChangeIndex(null)}
       role="dialog"
       aria-modal="true"
