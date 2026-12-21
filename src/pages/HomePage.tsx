@@ -19,6 +19,7 @@ import {
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
 import { VerificationPill } from '../components/VerificationPill';
 import { RiseWatermark } from '../components/RiseLogo';
+import { HeroImageSlider } from '../components/HeroImageSlider';
 import {
   AnimatedMetric,
   ClipReveal,
@@ -99,12 +100,12 @@ export const HomePage: React.FC = () => {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_22%_40%,white_0%,rgba(255,255,255,0.88)_45%,transparent_82%)]"
         />
 
-        <div className="rise-container relative pb-10 pt-10 sm:pb-12 sm:pt-14 lg:pb-12 lg:pt-14">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="rise-container relative pb-10 pt-8 sm:pb-12 sm:pt-12 lg:pb-12 lg:pt-10">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy Column — Bold Survey Authority */}
             <motion.div
               style={{ y: heroCopyY, opacity: heroCopyOpacity }}
-              className="relative z-10 will-change-transform lg:col-span-6"
+              className="relative z-10 will-change-transform lg:col-span-5"
             >
               <ScrollReveal onMount y={10}>
                 <div className="inline-flex items-center gap-2.5 rounded-full border border-[#F78F20]/35 bg-[#FFF8F1] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#B43B0E] shadow-xs">
@@ -176,67 +177,14 @@ export const HomePage: React.FC = () => {
               </ScrollReveal>
             </motion.div>
 
-            {/* Right Visual Column — ONE Clean Real Photo + Real Track Record Bar (Zero Clutter) */}
-            <div className="relative lg:col-span-6">
+            {/* Right Visual Column — Larger Auto-Scrolling 6-Image Story Slider */}
+            <div className="relative lg:col-span-7">
               <motion.div
                 style={{ y: heroPortraitY, scale: heroPortraitScale }}
                 className="relative origin-center will-change-transform"
               >
-                <ScrollReveal onMount delay={0.16} y={18}>
-                  <div className="overflow-hidden rounded-3xl border border-[#E2E6EE] bg-white shadow-[0_28px_64px_-24px_rgba(11,29,58,0.22)]">
-                    {/* Official brand hairline */}
-                    <div className="h-[3px] w-full bg-gradient-to-r from-[#EE3A21] via-[#F78F20] to-[#0B1D3A]" />
-
-                    {/* Single clean documentary photo of Telugu field research */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1D3A]">
-                      <img
-                        src="/images/services/public-opinion.jpg"
-                        alt={
-                          lang === 'te'
-                            ? 'RISE క్షేత్రస్థాయి సర్వేలు మరియు రాజకీయ పరిశోధన బృందం'
-                            : 'RISE ground survey and political research team in action'
-                        }
-                        className="h-full w-full object-cover object-center"
-                        loading="eager"
-                      />
-                    </div>
-
-                    {/* Real Headline Numbers — Directly Visible Above the Fold */}
-                    <div className="grid grid-cols-4 divide-x divide-white/12 bg-[#0B1D3A] px-2 py-4 text-center text-white">
-                      <div>
-                        <p className="text-[18px] font-extrabold leading-none text-[#F78F20] sm:text-[21px]">
-                          62+
-                        </p>
-                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/75">
-                          {lang === 'te' ? 'ఎమ్మెల్యేలు' : 'MLAs'}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-[18px] font-extrabold leading-none text-white sm:text-[21px]">
-                          8+
-                        </p>
-                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/75">
-                          {lang === 'te' ? 'ఎంపీలు' : 'MPs'}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-[18px] font-extrabold leading-none text-[#F78F20] sm:text-[21px]">
-                          95,235
-                        </p>
-                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/75">
-                          {lang === 'te' ? 'మెజారిటీ' : 'Top Margin'}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-[18px] font-extrabold leading-none text-white sm:text-[21px]">
-                          6
-                        </p>
-                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/75">
-                          {lang === 'te' ? 'రాష్ట్రాలు' : 'States'}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                <ScrollReveal onMount delay={0.14} y={16}>
+                  <HeroImageSlider />
                 </ScrollReveal>
               </motion.div>
             </div>
