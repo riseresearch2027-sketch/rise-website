@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
-const INTRO_STORAGE_KEY = 'rise-intro-seen-v1';
+const INTRO_STORAGE_KEY = 'rise-intro-seen-v2';
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /**
- * Keka-inspired opening brand reveal for RISE.
- * 1) Dual corner-touching squares assemble at center.
- * 2) Mark slides gently left as "RISE" + tagline wipe cleanly out from its side.
- * 3) Deep Navy curtain glides smoothly upward to unveil the Hero.
- * Plays once per browser session, respects reduced-motion, and supports Skip.
+ * Clean, minimal Keka-style opening reveal using the EXACT official RISE logo:
+ *  - Pure white uncluttered canvas (zero grids, zero glows).
+ *  - Step 1: Exact official tilted dual nested squares (#EE3A21 red & #F78F20 amber)
+ *            assemble smoothly at the center.
+ *  - Step 2: The wordmark "RISE" + "RESEARCH | CONSULTING | MANAGEMENT" glides cleanly
+ *            open beside the official mark in its exact header lockup position.
+ *  - Step 3: Clean white veil fades & lifts effortlessly into the homepage.
  */
 export const IntroSplash: React.FC = () => {
   const reduced = useReducedMotion();
@@ -39,7 +41,7 @@ export const IntroSplash: React.FC = () => {
       return;
     }
 
-    const expandTimer = window.setTimeout(() => setExpanded(true), 480);
+    const expandTimer = window.setTimeout(() => setExpanded(true), 460);
     const exitTimer = window.setTimeout(() => dismiss(), 2050);
 
     return () => {
@@ -52,120 +54,109 @@ export const IntroSplash: React.FC = () => {
     <AnimatePresence>
       {visible && (
         <motion.div
-          key="rise-intro-splash"
-          initial={{ y: '0%' }}
-          exit={{ y: '-100%' }}
-          transition={{ duration: 0.72, ease: EASE_OUT_EXPO }}
-          className="fixed inset-0 z-[2000] flex flex-col items-center justify-center overflow-hidden bg-[#0B1D3A] text-white"
+          key="rise-intro-splash-clean"
+          initial={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -28 }}
+          transition={{ duration: 0.62, ease: EASE_OUT_EXPO }}
+          className="fixed inset-0 z-[2000] flex flex-col items-center justify-center bg-white"
           role="dialog"
           aria-label="RISE brand opening animation"
         >
-          {/* Subtle architectural navy grid & ambient gold glow */}
-          <div
-            aria-hidden="true"
-            className="rise-navy-grid pointer-events-none absolute inset-0 opacity-70"
-          />
-          <motion.div
-            aria-hidden="true"
-            initial={{ opacity: 0, scale: 0.75 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, ease: EASE_OUT_EXPO }}
-            className="pointer-events-none absolute h-[420px] w-[420px] rounded-full bg-[#CFA962]/12 blur-[110px]"
-          />
-
-          {/* Centered Logo Lockup: squares assemble -> wordmark reveals from the side */}
+          {/* Official RISE Logo Lockup — pure, uncluttered center stage */}
           <motion.div
             layout
-            transition={{ duration: 0.62, ease: EASE_OUT_EXPO }}
-            className="relative flex items-center gap-4 px-6 sm:gap-5"
+            transition={{ duration: 0.58, ease: EASE_OUT_EXPO }}
+            className="flex flex-col items-center px-6"
           >
-            {/* Official Dual Corner-Touching Squares Mark */}
-            <motion.svg
-              layout
-              viewBox="0 0 64 64"
-              fill="none"
-              className="h-14 w-14 shrink-0 sm:h-16 sm:w-16"
-              aria-hidden="true"
-            >
-              <motion.rect
-                x="11"
-                y="31"
-                width="20"
-                height="20"
-                rx="2.5"
-                stroke="#B8924A"
-                strokeWidth="5.5"
-                initial={{ scale: 0.35, opacity: 0, rotate: -18 }}
-                animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                transition={{ duration: 0.48, ease: EASE_OUT_EXPO }}
-                style={{ transformOrigin: '21px 41px' }}
-              />
-              <motion.rect
-                x="33"
-                y="11"
-                width="20"
-                height="20"
-                rx="2.5"
-                stroke="#E5CB92"
-                strokeWidth="5.5"
-                initial={{ scale: 0.35, opacity: 0, rotate: 18 }}
-                animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                transition={{ duration: 0.48, delay: 0.1, ease: EASE_OUT_EXPO }}
-                style={{ transformOrigin: '43px 21px' }}
-              />
-            </motion.svg>
-
-            {/* Horizontal Wipe Wordmark Reveal (Keka-style side opening) */}
-            <AnimatePresence>
-              {expanded && (
-                <motion.div
-                  key="rise-wordmark"
-                  initial={{ width: 0, opacity: 0 }}
-                  animate={{ width: 'auto', opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.58, ease: EASE_OUT_EXPO }}
-                  className="overflow-hidden whitespace-nowrap"
-                >
+            <div className="flex items-start">
+              {/* Wordmark opens cleanly beside the official mark (exact left-to-right lockup) */}
+              <AnimatePresence>
+                {expanded && (
                   <motion.div
-                    initial={{ x: -24, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO }}
-                    className="pr-1"
+                    key="rise-official-wordmark"
+                    initial={{ width: 0, opacity: 0 }}
+                    animate={{ width: 'auto', opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.56, ease: EASE_OUT_EXPO }}
+                    className="overflow-hidden whitespace-nowrap"
                   >
-                    <p className="text-[40px] font-extrabold leading-none tracking-[0.06em] text-white sm:text-[52px]">
+                    <motion.span
+                      initial={{ x: 18, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ duration: 0.5, delay: 0.06, ease: EASE_OUT_EXPO }}
+                      className="block pr-1 text-[58px] font-bold leading-[0.86] tracking-[-0.025em] text-[#0B1D3A] select-none sm:text-[78px]"
+                    >
                       RISE
-                    </p>
-                    <motion.div
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: 0.55, delay: 0.22, ease: EASE_OUT_EXPO }}
-                      style={{ transformOrigin: '0% 50%' }}
-                      className="mt-2 h-[2px] w-full bg-gradient-to-r from-[#CFA962] via-[#E5CB92] to-transparent"
-                    />
-                    <p className="mt-2 text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#E3CFA4] sm:text-[11.5px]">
-                      Research · Consulting · Management
-                    </p>
+                    </motion.span>
                   </motion.div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                )}
+              </AnimatePresence>
+
+              {/* Exact Official Client Dual Corner-Touching Nested Squares Mark */}
+              <motion.svg
+                layout
+                viewBox="0 0 68 58"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className={`shrink-0 transition-[margin] duration-500 ${
+                  expanded
+                    ? '-mt-3 ml-[2px] h-14 w-16 sm:-mt-4 sm:h-16 sm:w-20'
+                    : 'h-20 w-24 sm:h-24 sm:w-28'
+                }`}
+                aria-hidden="true"
+              >
+                <g transform="rotate(-6 34 29)">
+                  {/* Lower-left official Red nested square (#EE3A21) */}
+                  <motion.g
+                    initial={{ scale: 0.4, opacity: 0, y: 10 }}
+                    animate={{ scale: 1, opacity: 1, y: 0 }}
+                    transition={{ duration: 0.46, ease: EASE_OUT_EXPO }}
+                    style={{ transformOrigin: '19px 41px' }}
+                  >
+                    <rect x="6" y="28" width="26" height="26" fill="#EE3A21" />
+                    <rect x="11.2" y="33.2" width="15.6" height="15.6" fill="#FFFFFF" />
+                    <rect x="14.9" y="36.9" width="8.2" height="8.2" fill="#EE3A21" />
+                  </motion.g>
+
+                  {/* Upper-right official Amber nested square (#F78F20) */}
+                  <motion.g
+                    initial={{ scale: 0.4, opacity: 0, y: -10 }}
+                    animate={{ scale: 1, opacity: 1, y: 0 }}
+                    transition={{ duration: 0.46, delay: 0.1, ease: EASE_OUT_EXPO }}
+                    style={{ transformOrigin: '45px 15px' }}
+                  >
+                    <rect x="32" y="2" width="26" height="26" fill="#F78F20" />
+                    <rect x="37.2" y="7.2" width="15.6" height="15.6" fill="#FFFFFF" />
+                    <rect x="40.9" y="10.9" width="8.2" height="8.2" fill="#F78F20" />
+                  </motion.g>
+                </g>
+              </motion.svg>
+            </div>
+
+            {/* Official Subtitle — rises cleanly beneath the lockup */}
+            <div className="mt-2 h-5 overflow-hidden">
+              <AnimatePresence>
+                {expanded && (
+                  <motion.p
+                    key="rise-official-tagline"
+                    initial={{ y: 14, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.44, delay: 0.22, ease: EASE_OUT_EXPO }}
+                    className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3C434F] select-none sm:text-[13px]"
+                  >
+                    Research | Consulting | Management
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
           </motion.div>
 
-          {/* Subtle motto underneath */}
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: expanded ? 0.72 : 0, y: expanded ? 0 : 8 }}
-            transition={{ duration: 0.45, delay: 0.28, ease: EASE_OUT_EXPO }}
-            className="mt-6 text-[12px] font-medium tracking-[0.12em] text-white/75"
-          >
-            From Political Data to Strategic Decisions.
-          </motion.p>
-
-          {/* Clean Skip button */}
+          {/* Subtle clean Skip control */}
           <button
             type="button"
             onClick={dismiss}
-            className="absolute bottom-7 right-7 cursor-pointer rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-[11.5px] font-semibold tracking-wider text-white/75 transition-colors hover:border-[#CFA962] hover:text-[#E5CB92]"
+            className="absolute bottom-7 right-7 cursor-pointer rounded-full border border-[#E2E5EC] bg-white px-4 py-1.5 text-[11.5px] font-semibold tracking-wider text-[#5D6675] transition-colors hover:border-[#0B1D3A] hover:text-[#0B1D3A]"
           >
             Skip →
           </button>
