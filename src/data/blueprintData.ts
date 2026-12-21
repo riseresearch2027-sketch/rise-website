@@ -181,26 +181,26 @@ export const SERVICE_MODULES: ServiceModule[] = [
     code: '01',
     image: '/images/services/constituency-gis.jpg',
     title: {
-      en: 'Constituency Intelligence & Spatial Mapping',
-      te: 'నియోజకవర్గ నిఘా & GIS స్పేషియల్ మ్యాపింగ్',
+      en: 'Constituency Profiling & Analysis',
+      te: 'నియోజకవర్గ ప్రొఫైలింగ్ & విశ్లేషణ',
     },
     shortDesc: {
-      en: 'GIS booth-cluster profiling, turnout history, and socio-demographic coalitions.',
-      te: 'GIS బూత్-క్లస్టర్ ప్రొఫైలింగ్, పోలింగ్ చరిత్ర మరియు సామాజిక సమీకరణలు.',
+      en: 'Mandal-wise and booth-level research, turnout history, and margin analysis.',
+      te: 'మండలం & బూత్ స్థాయి పరిశోధన, పోలింగ్ చరిత్ర మరియు మెజారిటీ విశ్లేషణ.',
     },
     whatItIs: {
-      en: 'Micro-geographic profiling at state, parliamentary constituency, assembly constituency, mandal/ward and booth levels, using GIS to map booth clusters, voter density, turnout, historical margins and socio-demographic coalitions.',
-      te: 'రాష్ట్రం, పార్లమెంట్, అసెంబ్లీ, మండలం/వార్డు మరియు బూత్ స్థాయిలో GIS సాంకేతికతతో బూత్ క్లస్టర్లు, ఓటర్ల సాంద్రత, పోలింగ్ శాతం, గత మెజారిటీలు మరియు సామాజిక సమీకరణలను మ్యాపింగ్ చేసే సూక్ష్మ-భౌగోళిక విశ్లేషణ.',
+      en: 'Detailed research at state, parliamentary constituency, assembly constituency, mandal, and booth levels—covering demographics, historical election results, voting patterns, turnout, and margins.',
+      te: 'రాష్ట్రం, పార్లమెంట్, అసెంబ్లీ, మండలం మరియు బూత్ స్థాయిలో జనసంఖ్య వివరాలు, గత ఎన్నికల ఫలితాలు, ఓటింగ్ ధోరణులు, పోలింగ్ శాతం మరియు మెజారిటీ విశ్లేషణ.',
     },
     whoItIsFor: {
-      en: 'Contesting candidates, sitting incumbents, and central campaign strategy teams.',
-      te: 'పోటీ చేసే అభ్యర్థులు, సిట్టింగ్ ప్రజాప్రతినిధులు మరియు ప్రచార వ్యూహ బృందాలు.',
+      en: 'Contesting candidates, sitting MLAs/MPs, and party campaign teams.',
+      te: 'పోటీ చేసే అభ్యర్థులు, సిట్టింగ్ ఎమ్మెల్యేలు/ఎంపీలు మరియు ప్రచార బృందాలు.',
     },
     deliverables: [
-      { en: 'Constituency Intelligence Reports', te: 'నియోజకవర్గ నిఘా నివేదికలు' },
-      { en: 'GIS booth-cluster & turnout maps', te: 'GIS బూత్-క్లస్టర్ & పోలింగ్ మ్యాప్‌లు' },
-      { en: 'Demographic coalition profiles', te: 'సామాజిక-జనసంఖ్యా ప్రొఫైల్స్' },
-      { en: 'Local vulnerability assessments', te: 'స్థానిక బలహీనతల అంచనాలు' },
+      { en: 'Constituency Election Reports', te: 'నియోజకవర్గ ఎన్నికల నివేదికలు' },
+      { en: 'Mandal-wise & booth-level analysis', te: 'మండలం & బూత్ స్థాయి విశ్లేషణ' },
+      { en: 'Historical results & margin analysis', te: 'గత ఫలితాలు & మెజారిటీ విశ్లేషణ' },
+      { en: 'Constituency strengths & weaknesses', te: 'నియోజకవర్గ బలాలు & బలహీనతలు' },
     ],
   },
   {
@@ -208,26 +208,26 @@ export const SERVICE_MODULES: ServiceModule[] = [
     code: '02',
     image: '/images/services/public-opinion.jpg',
     title: {
-      en: 'Public Opinion & Psephological Research',
-      te: 'ప్రజాభిప్రాయ & ఎన్నికల పరిశోధన',
+      en: 'Surveys & Public Opinion Research',
+      te: 'సర్వేలు & ప్రజాభిప్రాయ పరిశోధన',
     },
     shortDesc: {
-      en: 'Opinion, pre-poll, exit, post-poll & local body surveys with MRP voter modelling.',
-      te: 'ఒపీనియన్, ప్రీ-పోల్, ఎగ్జిట్, పోస్ట్-పోల్ & స్థానిక సంస్థల సర్వేలు మరియు MRP మోడలింగ్.',
+      en: 'IVRS surveys, opinion polls, ground surveys, and voter sentiment tracking.',
+      te: 'IVRS సర్వేలు, ఒపీనియన్ పోల్స్, క్షేత్రస్థాయి సర్వేలు & ఓటర్ల అభిప్రాయ ట్రాకింగ్.',
     },
     whatItIs: {
-      en: 'Structured voter opinion studies across opinion polls, pre-poll baselines, exit polls, post-poll reviews, local body elections and by-elections—combining IVRS, face-to-face field interviews and focus groups with MRP hyper-local estimation.',
-      te: 'ఒపీనియన్ పోల్స్, ప్రీ-పోల్, ఎగ్జిట్ పోల్స్, పోస్ట్-పోల్ విశ్లేషణలు, స్థానిక సంస్థల మరియు ఉప ఎన్నికల కోసం IVRS, ముఖాముఖి ఇంటర్వ్యూలు, ఫోకస్ గ్రూపులు మరియు MRP మోడలింగ్ ద్వారా స్థానిక స్థాయి ఓటర్ల మనోభావాలను ఖచ్చితంగా అంచనా వేసే సర్వే విధానం.',
+      en: 'IVRS surveys, opinion surveys, ground surveys, and structured public-issue studies to understand what voters think, what issues matter most, and how public sentiment is changing.',
+      te: 'ఓటర్లు ఏమి ఆలోచిస్తున్నారు, ఏ సమస్యలు ముఖ్యమైనవి మరియు ప్రజాభిప్రాయం ఎలా మారుతుందో తెలుసుకునేందుకు IVRS సర్వేలు, ఒపీనియన్ పోల్స్ మరియు క్షేత్రస్థాయి సర్వేలు.',
     },
     whoItIsFor: {
-      en: 'Party leadership testing issue messaging and tracking real-time sentiment shifts.',
-      te: 'అంశాల వారీగా ప్రజా స్పందనను పరీక్షించే నాయకత్వం మరియు ప్రచార విభాగాలు.',
+      en: 'Political parties, MLAs, MPs, and candidates tracking voter mood.',
+      te: 'ఓటర్ల మనోభావాన్ని తెలుసుకోవాలనుకునే పార్టీలు, ఎమ్మెల్యేలు, ఎంపీలు & అభ్యర్థులు.',
     },
     deliverables: [
-      { en: 'Public Opinion Studies', te: 'ప్రజాభిప్రాయ అధ్యయనాలు' },
-      { en: 'Issue priority rankings', te: 'సమస్యల ప్రాధాన్యత ర్యాంకింగ్స్' },
-      { en: 'Government satisfaction scores', te: 'ప్రభుత్వ పనితీరు సంతృప్తి సూచీలు' },
-      { en: 'Candidate acceptability indices', te: 'అభ్యర్థి ఆమోదయోగ్యత సూచీలు' },
+      { en: 'IVRS & ground survey reports', te: 'IVRS & క్షేత్రస్థాయి సర్వే నివేదికలు' },
+      { en: 'Public-issue mapping', te: 'ప్రజా సమస్యల గుర్తింపు' },
+      { en: 'Government satisfaction tracking', te: 'ప్రభుత్వ పనితీరు సంతృప్తి ట్రాకింగ్' },
+      { en: 'Political sentiment tracking', te: 'రాజకీయ సెంటిమెంట్ ట్రాకింగ్' },
     ],
   },
   {
@@ -235,25 +235,25 @@ export const SERVICE_MODULES: ServiceModule[] = [
     code: '03',
     image: '/images/services/leadership-audit.jpg',
     title: {
-      en: 'Leadership & Performance Audits',
-      te: 'నాయకత్వ & పనితీరు ఆడిట్‌లు',
+      en: 'Candidate & Leadership Assessment',
+      te: 'అభ్యర్థి & నాయకత్వ మూల్యాంకనం',
     },
     shortDesc: {
-      en: 'Objective scorecards evaluating MLAs, MPs, and prospective nominees.',
-      te: 'ఎమ్మెల్యేలు, ఎంపీలు మరియు అభ్యర్థులపై సమగ్ర పనితీరు మూల్యాంకనం.',
+      en: 'MLA and MP performance reports and leadership perception studies.',
+      te: 'ఎమ్మెల్యే & ఎంపీ పనితీరు నివేదికలు మరియు నాయకత్వ అభిప్రాయ అధ్యయనాలు.',
     },
     whatItIs: {
-      en: 'Systematic evaluation of sitting MLAs, MPs and prospective candidates on accessibility, scheme delivery, legislative performance, constituency presence and organizational reach.',
-      te: 'ప్రజా అందుబాటు, పథకాల అమలు, చట్టసభ పనితీరు, నియోజకవర్గ పర్యటనలు మరియు సంస్థాగత పట్టు ఆధారంగా సిట్టింగ్ ఎమ్మెల్యేలు, ఎంపీలు మరియు ఆశావహుల నిష్పాక్షిక మూల్యాంకనం.',
+      en: 'Practical evaluation of sitting MLAs, MPs, and candidates on constituency development, public accessibility, responsiveness to public issues, legislative performance, and organizational strength.',
+      te: 'నియోజకవర్గ అభివృద్ధి, ప్రజా అందుబాటు, సమస్యల పరిష్కారం, చట్టసభ పనితీరు మరియు సంస్థాగత బలం ఆధారంగా ఎమ్మెల్యేలు, ఎంపీలు మరియు అభ్యర్థుల మూల్యాంకనం.',
     },
     whoItIsFor: {
-      en: 'Party leadership, nomination committees, and incumbents assessing anti-incumbency risk.',
-      te: 'పార్టీ అధిష్టానం, టికెట్ ఎంపిక కమిటీలు మరియు ప్రభుత్వ వ్యతిరేకతను అంచనా వేసే నేతలు.',
+      en: 'Political parties, sitting MLAs/MPs, and contesting candidates.',
+      te: 'రాజకీయ పార్టీలు, సిట్టింగ్ ఎమ్మెల్యేలు/ఎంపీలు మరియు పోటీ అభ్యర్థులు.',
     },
     deliverables: [
-      { en: 'MLA / MP Performance Reports', te: 'ఎమ్మెల్యే / ఎంపీ పనితీరు నివేదికలు' },
-      { en: 'Candidate Positioning Matrix', te: 'అభ్యర్థి స్థానం (Positioning) మ్యాట్రిక్స్' },
-      { en: 'Acceptability & anti-incumbency scorecards', te: 'ఆమోదయోగ్యత & రిస్క్ స్కోర్‌కార్డులు' },
+      { en: 'MLA Performance Reports', te: 'ఎమ్మెల్యే పనితీరు నివేదికలు' },
+      { en: 'MP Performance Reports', te: 'ఎంపీ పనితీరు నివేదికలు' },
+      { en: 'Leadership perception studies', te: 'నాయకత్వ అభిప్రాయ అధ్యయనాలు' },
     ],
   },
   {
@@ -261,26 +261,26 @@ export const SERVICE_MODULES: ServiceModule[] = [
     code: '04',
     image: '/images/services/opposition-intel.jpg',
     title: {
-      en: 'Political & Opposition Intelligence',
-      te: 'రాజకీయ & ప్రతిపక్ష విశ్లేషణ',
+      en: 'Opposition Analysis & Political Research',
+      te: 'ప్రతిపక్ష విశ్లేషణ & రాజకీయ పరిశోధన',
     },
     shortDesc: {
-      en: 'Competitive landscape dossiers, alliance dynamics & counter-scenario plans.',
-      te: 'పోటీ సమీకరణాలు, పొత్తుల ప్రభావం మరియు ప్రతివ్యూహ ప్రణాళికలు.',
+      en: 'Opposition activity, local competition, strengths, and weaknesses.',
+      te: 'ప్రతిపక్ష కార్యకలాపాలు, స్థానిక పోటీ, బలాలు మరియు బలహీనతల విశ్లేషణ.',
     },
     whatItIs: {
-      en: 'Continuous mapping of the competitive landscape, party dynamics, alliance shifts, factionalism, opposition vulnerabilities and issue ownership.',
-      te: 'రాజకీయ పోటీ వాతావరణం, పార్టీ అంతర్గత సమీకరణాలు, పొత్తుల మార్పులు, వర్గపోరు, ప్రతిపక్ష బలహీనతలు మరియు సమస్యలపై పట్టును నిరంతరం విశ్లేషించడం.',
+      en: 'Clear analysis of local political competition, opposition activity, party strengths and weaknesses, and voter perception trends to support better campaign decisions.',
+      te: 'స్థానిక రాజకీయ పోటీ, ప్రతిపక్ష కార్యకలాపాలు, బలాలు మరియు బలహీనతలు, ఓటర్ల అభిప్రాయ ధోరణులపై స్పష్టమైన విశ్లేషణ.',
     },
     whoItIsFor: {
-      en: 'Campaign managers, chief strategists, and senior leadership.',
-      te: 'ప్రచార నిర్వాహకులు, ముఖ్య వ్యూహకర్తలు మరియు సీనియర్ నాయకత్వం.',
+      en: 'Campaign teams, candidates, and senior party leaders.',
+      te: 'ప్రచార బృందాలు, అభ్యర్థులు మరియు సీనియర్ పార్టీ నాయకులు.',
     },
     deliverables: [
-      { en: 'Opposition Landscape Dossier', te: 'ప్రతిపక్ష విశ్లేషణ డాసియర్' },
-      { en: 'Vulnerability matrix', te: 'బలహీనతల మ్యాట్రిక్స్' },
-      { en: 'Alliance impact studies', te: 'పొత్తుల ప్రభావ అధ్యయనాలు' },
-      { en: 'Counter-scenario contingency plans', te: 'ప్రతివ్యూహ & ప్రత్యామ్నాయ ప్రణాళికలు' },
+      { en: 'Opposition activity analysis', te: 'ప్రతిపక్ష కార్యకలాపాల విశ్లేషణ' },
+      { en: 'Strengths & weaknesses summary', te: 'బలాలు & బలహీనతల సారాంశం' },
+      { en: 'Local political competition reports', te: 'స్థానిక రాజకీయ పోటీ నివేదికలు' },
+      { en: 'Strategic recommendations', te: 'వ్యూహాత్మక సూచనలు' },
     ],
   },
   {
@@ -288,26 +288,26 @@ export const SERVICE_MODULES: ServiceModule[] = [
     code: '05',
     image: '/images/services/strategic-comms.jpg',
     title: {
-      en: 'Strategic Communications & Narrative Intelligence',
-      te: 'వ్యూహాత్మక కమ్యూనికేషన్ & కథన నిఘా',
+      en: 'Public Issues & Messaging Strategy',
+      te: 'ప్రజా సమస్యలు & సందేశ వ్యూహం',
     },
     shortDesc: {
-      en: 'Issue heat trackers, media sentiment alerts & hyper-local messaging roadmaps.',
-      te: 'సమస్యల తీవ్రత ట్రాకర్లు, మీడియా విశ్లేషణ & స్థానిక సందేశ ప్రణాళికలు.',
+      en: 'Constituency-specific messaging, media sentiment, and issue-based campaigns.',
+      te: 'నియోజకవర్గ ఆధారిత సందేశాలు, మీడియా విశ్లేషణ మరియు సమస్య-ఆధారిత ప్రచారాలు.',
     },
     whatItIs: {
-      en: 'Identification of high-impact public issues, media and social sentiment monitoring, and constituency-specific messaging inputs grounded in verified voter concerns.',
-      te: 'ప్రజలపై అధిక ప్రభావం చూపే అంశాలను గుర్తించడం, మీడియా మరియు సోషల్ మీడియా ధోరణులను పర్యవేక్షించడం మరియు నియోజకవర్గ ఆధారిత కమ్యూనికేషన్ మార్గదర్శకత్వం.',
+      en: 'Identifying public issues that affect citizens directly, tracking media and social-media trends, and preparing constituency-specific messaging and issue-based campaign inputs.',
+      te: 'ప్రజలను ప్రభావితం చేసే సమస్యలను గుర్తించడం, మీడియా మరియు సోషల్ మీడియా ధోరణులను ట్రాక్ చేయడం, మరియు నియోజకవర్గ ఆధారిత సందేశాలు రూపొందించడం.',
     },
     whoItIsFor: {
-      en: 'Spokespersons, digital media teams, and executive speechwriters.',
-      te: 'అధికార ప్రతినిధులు, డిజిటల్ మీడియా బృందాలు మరియు ప్రసంగ రచయితలు.',
+      en: 'Spokespersons, digital campaign teams, and candidate offices.',
+      te: 'అధికార ప్రతినిధులు, డిజిటల్ ప్రచార బృందాలు మరియు అభ్యర్థుల కార్యాలయాలు.',
     },
     deliverables: [
-      { en: 'Issue Heat Trackers', te: 'సమస్యల తీవ్రత (Issue Heat) ట్రాకర్లు' },
-      { en: 'Constituency messaging roadmaps', te: 'నియోజకవర్గ సందేశ రోడ్‌మ్యాప్‌లు' },
-      { en: 'Media & social sentiment alerts', te: 'మీడియా & సోషల్ సెంటిమెంట్ అలర్ట్‌లు' },
-      { en: 'Strategic Action Memos', te: 'వ్యూహాత్మక కార్యాచరణ మెమోలు' },
+      { en: 'Public-issue mapping reports', te: 'ప్రజా సమస్యల గుర్తింపు నివేదికలు' },
+      { en: 'Constituency-specific messaging', te: 'నియోజకవర్గ ఆధారిత సందేశాలు' },
+      { en: 'Media & social-media trend updates', te: 'మీడియా & సోషల్ మీడియా ధోరణులు' },
+      { en: 'Digital campaign strategy inputs', te: 'డిజిటల్ ప్రచార వ్యూహ సూచనలు' },
     ],
   },
   {
@@ -315,26 +315,26 @@ export const SERVICE_MODULES: ServiceModule[] = [
     code: '06',
     image: '/images/services/war-room.jpg',
     title: {
-      en: 'Campaign Design, Command Centre & War Room',
-      te: 'ప్రచార రూపకల్పన, కమాండ్ సెంటర్ & వార్ రూమ్',
+      en: 'Campaign Management & Election War Room',
+      te: 'ప్రచార నిర్వహణ & ఎన్నికల వార్ రూమ్',
     },
     shortDesc: {
-      en: 'End-to-end campaign design, field coordination, daily briefings & war-room oversight.',
-      te: 'పూర్తి స్థాయి ప్రచార రూపకల్పన, క్షేత్ర సమన్వయం, రోజువారీ బ్రీఫింగ్స్ & వార్ రూమ్.',
+      en: 'War-room design, field-team coordination, volunteer planning & daily monitoring.',
+      te: 'వార్-రూమ్ రూపకల్పన, క్షేత్ర సమన్వయం, వాలంటీర్ ప్రణాళిక & రోజువారీ పర్యవేక్షణ.',
     },
     whatItIs: {
-      en: 'Integrated campaign design and daily, weekly and monthly command architecture—uniting war-room design, field-team and volunteer coordination, digital and issue-based campaigns, rapid escalation and disciplined execution tracking.',
-      te: 'వార్-రూమ్ రూపకల్పన, క్షేత్ర మరియు వాలంటీర్ బృందాల సమన్వయం, డిజిటల్ మరియు సమస్య-ఆధారిత ప్రచారాలు, రియల్-టైమ్ పర్యవేక్షణ మరియు తక్షణ స్పందనను ఏకం చేసే పూర్తి స్థాయి ప్రచార నిర్వహణ వ్యవస్థ.',
+      en: 'Practical election war-room design turning field feedback into daily, weekly, and monthly updates—covering field-team coordination, volunteer network planning, and campaign performance monitoring.',
+      te: 'క్షేత్ర సమాచారాన్ని రోజువారీ, వారపు మరియు నెలవారీ నివేదికలుగా మార్చే వార్-రూమ్ రూపకల్పన, క్షేత్ర బృంద సమన్వయం, వాలంటీర్ ప్రణాళిక మరియు ప్రచార పర్యవేక్షణ.',
     },
     whoItIsFor: {
-      en: 'Senior leadership and central election campaign command teams.',
-      te: 'సీనియర్ నాయకత్వం మరియు కేంద్ర ఎన్నికల కమాండ్ బృందాలు.',
+      en: 'Political leaders, candidates, and election campaign teams.',
+      te: 'రాజకీయ నాయకులు, అభ్యర్థులు మరియు ఎన్నికల ప్రచార బృందాలు.',
     },
     deliverables: [
-      { en: 'Daily political briefings', te: 'రోజువారీ రాజకీయ బ్రీఫింగ్స్' },
+      { en: 'Daily political & ground updates', te: 'రోజువారీ రాజకీయ & క్షేత్ర అప్‌డేట్లు' },
       { en: 'Weekly campaign effectiveness reports', te: 'వారపు ప్రచార ప్రభావ నివేదికలు' },
-      { en: 'Monthly strategic recalibrations', te: 'నెలవారీ వ్యూహాత్మక సవరణలు' },
-      { en: 'Live war-room dashboards', te: 'లైవ్ వార్-రూమ్ డ్యాష్‌బోర్డ్‌లు' },
+      { en: 'Monthly trend & issue reports', te: 'నెలవారీ ధోరణి & సమస్యల నివేదికలు' },
+      { en: 'Feedback & monitoring systems', te: 'ఫీడ్‌బ్యాక్ & పర్యవేక్షణ వ్యవస్థలు' },
     ],
   },
 ];
@@ -375,12 +375,12 @@ export const PROCESS_LOOP_DETAILS: {
     step: 2,
     verb: { en: 'Analyse', te: 'విశ్లేషణ' },
     headline: {
-      en: 'GIS spatial mapping & MRP statistical modelling',
-      te: 'GIS స్పేషియల్ మ్యాపింగ్ & MRP గణాంక మోడలింగ్',
+      en: 'Booth-level mapping & election data analysis',
+      te: 'బూత్ స్థాయి మ్యాపింగ్ & ఎన్నికల డేటా విశ్లేషణ',
     },
     desc: {
-      en: 'Raw field responses are converted into hyper-local constituency intelligence across all 5 tiers—State, PC, AC, Mandal/Booth, and Voter Sentiment—using GIS heat-maps and MRP modelling.',
-      te: 'సేకరించిన డేటాను GIS హీట్-మ్యాప్‌లు మరియు MRP మోడలింగ్ ద్వారా రాష్ట్రం నుండి బూత్ స్థాయి వరకు 5-స్థాయి నియోజకవర్గ నిఘాగా మారుస్తాం.',
+      en: 'Raw field responses are turned into clear constituency reports across all 5 levels—State, Parliamentary, Assembly, Booth, and Voter Sentiment.',
+      te: 'సేకరించిన డేటాను రాష్ట్రం, పార్లమెంట్, అసెంబ్లీ, బూత్ మరియు ఓటర్ల మనోభావాల 5 స్థాయిలలో స్పష్టమైన నివేదికలుగా మారుస్తాం.',
     },
     output: { en: '5-Tier Intelligence & GIS Layers', te: '5-స్థాయి నిఘా & GIS లేయర్లు' },
   },
@@ -473,8 +473,8 @@ export const PROCESS_STEPS: {
     step: 2,
     name: { en: 'Spatial & Micro-Targeting', te: 'స్పేషియల్ & మైక్రో-టార్గెటింగ్' },
     whatHappens: {
-      en: 'Mandal and booth research, GIS voter mapping, demographic coalition analysis, MRP modelling.',
-      te: 'మండల మరియు బూత్ స్థాయి పరిశోధన, GIS ఓటర్ మ్యాపింగ్, సామాజిక సమీకరణ విశ్లేషణ, MRP మోడలింగ్.',
+      en: 'Mandal-wise and booth-level research, voting-pattern analysis, historical margin review.',
+      te: 'మండల మరియు బూత్ స్థాయి పరిశోధన, ఓటింగ్ సరళి విశ్లేషణ, గత మెజారిటీ సమీక్ష.',
     },
     clientReceives: {
       en: 'Booth intelligence database, micro-target profiles, turnout maps.',
@@ -701,8 +701,8 @@ export const FIVE_LENSES: {
     num: '05',
     title: { en: 'Polling', te: 'పోలింగ్' },
     desc: {
-      en: 'Structured IVRS, face-to-face sampling, focus groups, and MRP modelling converting signals into projections.',
-      te: 'IVRS, ముఖాముఖి సర్వేలు, ఫోకస్ గ్రూపులు మరియు MRP మోడలింగ్ ద్వారా ఖచ్చితమైన అంచనాలు.',
+      en: 'IVRS surveys, ground opinion surveys, focus groups, and sentiment tracking to read voter mood clearly.',
+      te: 'IVRS సర్వేలు, క్షేత్ర స్థాయి అభిప్రాయ సేకరణ, ఫోకస్ గ్రూపులు మరియు సెంటిమెంట్ ట్రాకింగ్.',
     },
   },
 ];
@@ -716,7 +716,7 @@ export const INTELLIGENCE_TIERS: {
   { tier: 'T1', title: { en: 'State Level', te: 'రాష్ట్ర స్థాయి' }, detail: { en: 'Macro swings, alliances & statewide wave tracking', te: 'రాష్ట్రవ్యాప్త ధోరణులు & పొత్తుల సమీకరణ' } },
   { tier: 'T2', title: { en: 'Parliamentary Constituency (PC)', te: 'పార్లమెంట్ నియోజకవర్గం (PC)' }, detail: { en: 'Cross-segment vote transfer & regional sentiment', te: 'అసెంబ్లీ విభాగాల మధ్య ఓటు బదిలీ & ప్రాంతీయ అభిప్రాయం' } },
   { tier: 'T3', title: { en: 'Assembly Constituency (AC)', te: 'అసెంబ్లీ నియోజకవర్గం (AC)' }, detail: { en: 'Candidate acceptability, MLA audit & anti-incumbency', te: 'అభ్యర్థి ఆమోదయోగ్యత & ఎమ్మెల్యే పనితీరు ఆడిట్' } },
-  { tier: 'T4', title: { en: 'Mandal / Ward & Booth', te: 'మండలం / వార్డు & బూత్' }, detail: { en: 'GIS booth clusters, turnout elasticity & risk zones', te: 'GIS బూత్ క్లస్టర్లు, పోలింగ్ సాంద్రత & రిస్క్ జోన్‌లు' } },
+  { tier: 'T4', title: { en: 'Mandal / Ward & Booth', te: 'మండలం / వార్డు & బూత్' }, detail: { en: 'Booth-level trends, turnout analysis & key pockets', te: 'బూత్ స్థాయి ధోరణులు, పోలింగ్ విశ్లేషణ & కీలక ప్రాంతాలు' } },
   { tier: 'T5', title: { en: 'Voter Sentiment', te: 'ఓటర్ల మనోభావాలు' }, detail: { en: 'Hyper-local issue heat & household grievance signals', te: 'స్థానిక సమస్యల తీవ్రత & కుటుంబ స్థాయి అభిప్రాయాలు' } },
 ];
 
@@ -833,8 +833,8 @@ export const DECISION_PRODUCTS: DecisionProductItem[] = [
     title: { en: 'Constituency Intelligence Reports', te: 'నియోజకవర్గ నిఘా నివేదికలు' },
     cadence: { en: 'Baseline & Quarterly', te: 'బేస్‌లైన్ & త్రైమాసికం' },
     desc: {
-      en: 'Booth-level spatial profiles, turnout elasticity, historical margin trajectories, and coalition diagnostics built for strategy leads.',
-      te: 'వ్యూహకర్తల కోసం బూత్ స్థాయి GIS ప్రొఫైల్స్, పోలింగ్ విశ్లేషణ మరియు గత మెజారిటీ ధోరణులు.',
+      en: 'Booth-level profiles, turnout analysis, historical vote margins, and voter-group findings prepared for campaign planning.',
+      te: 'ప్రచార ప్రణాళిక కోసం బూత్ స్థాయి వివరాలు, పోలింగ్ విశ్లేషణ, గత మెజారిటీలు మరియు ఓటర్ల సమూహాల నివేదికలు.',
     },
     whoUses: {
       en: 'Contesting candidates, sitting MLAs/MPs & central strategy rooms',
@@ -885,8 +885,8 @@ export const DECISION_PRODUCTS: DecisionProductItem[] = [
     title: { en: 'Candidate Positioning Matrices', te: 'అభ్యర్థి పొజిషనింగ్ మ్యాట్రిక్స్' },
     cadence: { en: 'Pre-Selection & Campaign', te: 'ఎంపిక & ప్రచార దశ' },
     desc: {
-      en: 'Comparative quadrant analysis measuring candidate acceptability, coalition reach, and local narrative resonance against competing profiles.',
-      te: 'ఆమోదయోగ్యత, కూటమి మద్దతు మరియు స్థానిక కథన బలం ఆధారంగా తులనాత్మక క్వాడ్రంట్ విశ్లేషణ.',
+      en: 'Side-by-side comparison measuring candidate acceptability, voter reach, and local image against rival candidates.',
+      te: 'ప్రత్యర్థి అభ్యర్థులతో పోల్చి అభ్యర్థి ఆమోదయోగ్యత, ప్రజా మద్దతు మరియు స్థానిక ఇమేజ్ తులనాత్మక విశ్లేషణ.',
     },
     whoUses: {
       en: 'Ticket screening panels, aspirants & campaign directors',
@@ -959,74 +959,74 @@ export const DECISION_PRODUCTS: DecisionProductItem[] = [
   },
 ];
 
-/** Page 9 — Comparison Table: Static Polling vs RISE Continuous Intelligence */
+/** Comparison Table: One-Time Surveys vs RISE Ongoing Support */
 export const COMPARISON_ROWS: {
   dimension: BiText;
   staticPolling: BiText;
   riseAdvantage: BiText;
 }[] = [
   {
-    dimension: { en: 'Intelligence Cadence', te: 'విశ్లేషణ విధానం' },
-    staticPolling: { en: 'One-time point-in-time snapshot that ages rapidly', te: 'త్వరగా పాతబడే ఒకేసారి చేసే సర్వే నివేదిక' },
-    riseAdvantage: { en: 'Living continuous dashboard updated through Election Day', te: 'ఎన్నికల రోజు వరకు నిరంతరం అప్‌డేట్ అయ్యే లైవ్ డ్యాష్‌బోర్డ్' },
+    dimension: { en: 'Updates', te: 'అప్‌డేట్లు' },
+    staticPolling: { en: 'One-time survey report before elections', te: 'ఎన్నికల ముందు ఒకేసారి చేసే సర్వే నివేదిక' },
+    riseAdvantage: { en: 'Regular daily, weekly, and monthly tracking', te: 'రోజువారీ, వారపు మరియు నెలవారీ నిరంతర ట్రాకింగ్' },
   },
   {
-    dimension: { en: 'Statistical Modelling', te: 'గణాంక మోడలింగ్' },
-    staticPolling: { en: 'Raw aggregate percentages with broad margins of error', te: 'సాధారణ సగటు శాతాలు (అధిక లోపం అవకాశం)' },
-    riseAdvantage: { en: 'MRP (Multilevel Regression with Poststratification) hyper-local estimates', te: 'MRP మోడలింగ్ ద్వారా సూక్ష్మ స్థానిక ఓటింగ్ అంచనాలు' },
+    dimension: { en: 'Research Depth', te: 'పరిశోధన లోతు' },
+    staticPolling: { en: 'General state or district summaries', te: 'సాధారణ రాష్ట్ర లేదా జిల్లా సారాంశాలు' },
+    riseAdvantage: { en: 'Assembly, mandal, and booth-level analysis', te: 'అసెంబ్లీ, మండలం మరియు బూత్ స్థాయి విశ్లేషణ' },
   },
   {
-    dimension: { en: 'Geographic Granularity', te: 'భౌగోళిక లోతు' },
-    staticPolling: { en: 'District or state-level summaries hiding booth pockets', te: 'బూత్ స్థాయిని దాచే జిల్లా/రాష్ట్ర స్థాయి సారాంశాలు' },
-    riseAdvantage: { en: '5-tier GIS spatial mapping down to individual booth clusters', te: 'బూత్ క్లస్టర్ల వరకు 5-స్థాయి GIS స్పేషియల్ మ్యాపింగ్' },
+    dimension: { en: 'Issue Focus', te: 'సమస్యల గుర్తింపు' },
+    staticPolling: { en: 'Broad percentages without local detail', te: 'స్థానిక వివరాలు లేని సాధారణ శాతాలు' },
+    riseAdvantage: { en: 'Public-issue mapping based on ground feedback', te: 'క్షేత్రస్థాయి ఫీడ్‌బ్యాక్ ఆధారిత ప్రజా సమస్యల గుర్తింపు' },
   },
   {
-    dimension: { en: 'Field Footprint', te: 'క్షేత్రస్థాయి ఉనికి' },
-    staticPolling: { en: 'Short-term outsourced enumerators without local context', te: 'స్థానిక అవగాహన లేని తాత్కాలిక సిబ్బంది' },
-    riseAdvantage: { en: 'Deep Andhra Pradesh, Telangana, Tamil Nadu & Karnataka ground network', te: 'ఆంధ్రప్రదేశ్, తెలంగాణ, తమిళనాడు & కర్ణాటకలో బలమైన క్షేత్ర నెట్‌వర్క్' },
+    dimension: { en: 'Campaign Support', te: 'ప్రచార మద్దతు' },
+    staticPolling: { en: 'Only survey numbers, no follow-up plan', te: 'కేవలం సర్వే సంఖ్యలు మాత్రమే' },
+    riseAdvantage: { en: 'Campaign planning, war-room design & monitoring', te: 'ప్రచార ప్రణాళిక, వార్-రూమ్ రూపకల్పన & పర్యవేక్షణ' },
   },
   {
-    dimension: { en: 'Independence', te: 'నిష్పాక్షికత' },
-    staticPolling: { en: 'Often bundled with publicity or partisan PR agencies', te: 'చాలాసార్లు PR / ప్రచార ఏజెన్సీలతో ముడిపడి ఉంటుంది' },
-    riseAdvantage: { en: 'Strictly independent, non-partisan advisory with NDA confidentiality', te: 'పూర్తిగా స్వతంత్ర, పక్షపాతరహిత మరియు కఠిన గోప్యతా నిబద్ధత' },
+    dimension: { en: 'Privacy', te: 'గోప్యత' },
+    staticPolling: { en: 'Reports often shared publicly or broadly', te: 'నివేదికలు చాలాసార్లు బహిరంగంగా పంచుకుంటారు' },
+    riseAdvantage: { en: 'Private and confidential client discussions', te: 'పూర్తిగా గోప్యమైన క్లయింట్ చర్చలు & నివేదికలు' },
   },
 ];
 
-/** Page 9-10 — Official 5 PDF FAQs */
+/** Official FAQs */
 export const OFFICIAL_FAQS: { q: BiText; a: BiText }[] = [
   {
-    q: { en: 'Is RISE affiliated with any political party?', te: 'RISE ఏదైనా రాజకీయ పార్టీకి అనుబంధంగా ఉందా?' },
+    q: { en: 'What kind of work does RISE do?', te: 'RISE ఏ రకమైన పనులు చేస్తుంది?' },
     a: {
-      en: 'No. RISE is an independent, non-partisan advisory firm providing research and decision support across party lines.',
-      te: 'కాదు. RISE పూర్తిగా స్వతంత్ర, పక్షపాతరహిత సలహా సంస్థ; పార్టీ భేదాలు లేకుండా పరిశోధన మరియు నిర్ణయ మద్దతు అందిస్తుంది.',
+      en: 'Political research, IVRS and ground surveys, constituency profiling, MLA/MP performance reports, opposition analysis, campaign planning, and election war-room management.',
+      te: 'రాజకీయ పరిశోధన, IVRS & క్షేత్రస్థాయి సర్వేలు, నియోజకవర్గ ప్రొఫైలింగ్, ఎమ్మెల్యే/ఎంపీ పనితీరు నివేదికలు, ప్రతిపక్ష విశ్లేషణ, ప్రచార ప్రణాళిక మరియు వార్-రూమ్ నిర్వహణ.',
     },
   },
   {
-    q: { en: 'How does RISE differ from traditional survey agencies?', te: 'సాధారణ సర్వే ఏజెన్సీల కంటే RISE ఎలా భిన్నంగా ఉంటుంది?' },
+    q: { en: 'How is RISE different from regular survey agencies?', te: 'సాధారణ సర్వే ఏజెన్సీల కంటే RISE ఎలా భిన్నంగా ఉంటుంది?' },
     a: {
-      en: 'Traditional agencies deliver point-in-time poll data that ages quickly. RISE runs a continuous intelligence layer combining GIS mapping, MRP modelling and daily war-room monitoring.',
-      te: 'సాధారణ సంస్థలు త్వరగా పాతబడే ఒకేసారి నివేదికలను ఇస్తాయి. RISE GIS మ్యాపింగ్, MRP మోడలింగ్ మరియు రోజువారీ వార్-రూమ్ పర్యవేక్షణతో నిరంతర నిఘా వ్యవస్థను అందిస్తుంది.',
+      en: 'Instead of relying only on one-time pre-election surveys, RISE combines historical election data, ground feedback, public-issue mapping, and regular monitoring.',
+      te: 'ఎన్నికల ముందు ఒకేసారి చేసే సర్వేలకే పరిమితం కాకుండా, గత ఎన్నికల డేటా, క్షేత్రస్థాయి ఫీడ్‌బ్యాక్, ప్రజా సమస్యల గుర్తింపు మరియు నిరంతర పర్యవేక్షణను అందిస్తుంది.',
     },
   },
   {
-    q: { en: 'What geographic levels does RISE cover?', te: 'RISE ఏ భౌగోళిక స్థాయిలలో విశ్లేషణ చేస్తుంది?' },
+    q: { en: 'What levels do you study?', te: 'మీరు ఏ స్థాయిలలో విశ్లేషణ చేస్తారు?' },
     a: {
-      en: 'Five tiers: State, Parliamentary Constituency, Assembly Constituency, Mandal/Ward and Booth, down to voter sentiment indexing.',
-      te: 'ఐదు స్థాయిలు: రాష్ట్రం, పార్లమెంట్ నియోజకవర్గం, అసెంబ్లీ నియోజకవర్గం, మండలం/వార్డు మరియు బూత్ స్థాయి వరకు.',
+      en: 'Five levels: State, Parliamentary Constituency, Assembly Constituency, Booth, and Voter Sentiment.',
+      te: 'ఐదు స్థాయిలు: రాష్ట్రం, పార్లమెంట్ నియోజకవర్గం, అసెంబ్లీ నియోజకవర్గం, బూత్ మరియు ఓటర్ల అభిప్రాయం.',
     },
   },
   {
-    q: { en: 'What is the typical scope of an engagement?', te: 'సాధారణంగా RISE సేవల పరిధి ఎలా ఉంటుంది?' },
+    q: { en: 'Which states do you work in?', te: 'మీరు ఏ రాష్ట్రాలలో సేవలు అందిస్తారు?' },
     a: {
-      en: 'Options range from focused Diagnostic Baseline Studies to recurring Continuous Intelligence Retainers and full Election Cycle Command Centre management.',
-      te: 'బేస్‌లైన్ డయాగ్నస్టిక్ అధ్యయనాల నుండి నిరంతర నిఘా రిటైనర్లు మరియు పూర్తి ఎన్నికల కమాండ్ సెంటర్ నిర్వహణ వరకు.',
+      en: 'Our documented election research covers Andhra Pradesh, Telangana, and Karnataka, and we also welcome inquiries for Tamil Nadu, Delhi, and Maharashtra.',
+      te: 'మా ఎన్నికల పరిశోధన అనుభవం ఆంధ్రప్రదేశ్, తెలంగాణ మరియు కర్ణాటకలలో ఉంది; తమిళనాడు, ఢిల్లీ మరియు మహారాష్ట్రలలో కూడా సేవలకు అందుబాటులో ఉన్నాం.',
     },
   },
   {
-    q: { en: 'How is data confidentiality handled?', te: 'డేటా గోప్యతను ఎలా కాపాడుతారు?' },
+    q: { en: 'Is our discussion kept private?', te: 'మా చర్చలు గోప్యంగా ఉంచబడతాయా?' },
     a: {
-      en: 'All constituency research, voter data, candidate assessments and strategic memos belong to the client and are covered by strict confidentiality protocols.',
-      te: 'అన్ని నియోజకవర్గ పరిశోధనలు, ఓటర్ డేటా, అభ్యర్థి మూల్యాంకనాలు మరియు వ్యూహాత్మక మెమోలు క్లయింట్ సొంతం మరియు కఠిన గోప్యతా నియమాల కింద రక్షించబడతాయి.',
+      en: 'Yes. All constituency research, reports, and leadership discussions are handled privately and confidentially.',
+      te: 'అవును. అన్ని నియోజకవర్గ పరిశోధనలు, నివేదికలు మరియు నాయకత్వ చర్చలు పూర్తిగా గోప్యంగా ఉంచబడతాయి.',
     },
   },
 ];
@@ -2010,47 +2010,47 @@ export const FIELD_QA_STEPS: {
 }[] = [
   {
     step: '01',
-    title: { en: 'Random Sampling', te: 'యాదృచ్ఛిక నమూనా ఎంపిక' },
+    title: { en: 'Structured Survey Plan', te: 'క్రమబద్ధమైన సర్వే ప్రణాళిక' },
     detail: {
-      en: 'Mathematically balanced wards & households—zero convenience bias.',
-      te: 'గణాంక సమతుల్య వార్డులు & గృహాలు — ఎటువంటి పక్షపాతం లేకుండా.',
+      en: 'Balanced ward and village coverage across the constituency.',
+      te: 'నియోజకవర్గంలోని వార్డులు & గ్రామాల సమతుల్య కవరేజ్.',
     },
   },
   {
     step: '02',
-    title: { en: 'Digital CAPI Capture', te: 'డిజిటల్ CAPI సేకరణ' },
+    title: { en: 'Ground Interviews', te: 'క్షేత్రస్థాయి ఇంటర్వ్యూలు' },
     detail: {
-      en: 'App-based interviews replace error-prone paper sheets (PAPI).',
-      te: 'పేపర్ సర్వేల స్థానంలో ఖచ్చితమైన యాప్ ఆధారిత ఇంటర్వ్యూలు.',
+      en: 'Direct IVRS and face-to-face surveys with voters on the ground.',
+      te: 'ఓటర్లతో నేరుగా IVRS మరియు ముఖాముఖి సర్వేలు.',
     },
   },
   {
     step: '03',
-    title: { en: 'Live Paradata Audit', te: 'లైవ్ పారాడేటా ఆడిట్' },
+    title: { en: 'Supervisor Checks', te: 'పర్యవేక్షకుల తనిఖీలు' },
     detail: {
-      en: 'GPS pins, timestamps, duration & audio checks discard fake entries.',
-      te: 'GPS లొకేషన్, సమయం & ఆడియో తనిఖీలతో నకిలీ ఎంట్రీల తొలగింపు.',
+      en: 'Field coordinators review completed surveys for accuracy and completeness.',
+      te: 'పూర్తయిన సర్వేల ఖచ్చితత్వం కోసం క్షేత్ర సమన్వయకర్తల తనిఖీలు.',
     },
   },
   {
     step: '04',
-    title: { en: 'Statistical Modelling', te: 'గణాంక మోడలింగ్' },
+    title: { en: 'Data Analysis', te: 'డేటా విశ్లేషణ' },
     detail: {
-      en: 'MRP & Ecological Inference refine seat and booth-cluster estimates.',
-      te: 'MRP & EI విధానాలతో బూత్ క్లస్టర్ స్థాయిలో ఖచ్చితమైన అంచనాలు.',
+      en: 'Responses are checked against past voting patterns and turnout figures.',
+      te: 'గత ఓటింగ్ సరళి మరియు పోలింగ్ గణాంకాలతో ఫలితాల పోలిక.',
     },
   },
   {
     step: '05',
-    title: { en: 'Independent Review', te: 'స్వతంత్ర సమీక్ష' },
+    title: { en: 'Senior Review', te: 'సీనియర్ సమీక్ష' },
     detail: {
-      en: 'Senior analysts verify findings before leadership briefings.',
-      te: 'నాయకత్వ బ్రీఫింగ్‌కు ముందు సీనియర్ విశ్లేషకుల తుది ధృవీకరణ.',
+      en: 'Leadership reviews the findings before sharing the final report.',
+      te: 'తుది నివేదికకు ముందు సీనియర్ బృందం సమీక్ష.',
     },
   },
 ];
 
-/** Phase 2 — Scientific Survey & Analytics Stack (from RISE Political Consultancy Brochure) */
+/** Core Research & Quality Principles (aligned strictly to dossier) */
 export const METHODOLOGY_PILLARS: {
   id: string;
   tag: string;
@@ -2059,88 +2059,56 @@ export const METHODOLOGY_PILLARS: {
   howItWorks: BiText;
 }[] = [
   {
-    id: 'capi-paradata',
-    tag: 'CAPI · GPS · AUDIO',
+    id: 'ground-first',
+    tag: 'FIELD SURVEYS',
     title: {
-      en: 'CAPI & Real-Time Paradata Auditing',
-      te: 'CAPI & రియల్-టైమ్ పారాడేటా ఆడిట్',
+      en: 'Ground & Opinion Surveys',
+      te: 'క్షేత్ర & అభిప్రాయ సర్వేలు',
     },
     whyItMatters: {
-      en: 'Prevents fabricated or rushed "table-top" survey forms so leadership trusts every number.',
-      te: 'నకిలీ లేదా తొందరపాటు సర్వే ఫారాలను నిరోధించి ప్రతి సంఖ్యపై పూర్తి నమ్మకాన్ని ఇస్తుంది.',
+      en: 'Captures honest voter feedback directly from villages, wards, and booths.',
+      te: 'గ్రామాలు, వార్డులు & బూత్‌ల నుండి నేరుగా వాస్తవ ప్రజాభిప్రాయాన్ని సేకరిస్తుంది.',
     },
     howItWorks: {
-      en: 'Computer-Assisted Personal Interviewing captures GPS coordinates, question-level timestamps, interview duration, and randomized audio audits to flag and discard curbstoning immediately.',
-      te: 'ప్రతి ఇంటర్వ్యూకు GPS కోఆర్డినేట్లు, ప్రశ్నల సమయం, వ్యవధి మరియు ఆడియో ఆడిట్ తనిఖీల ద్వారా లోపాలు ఉన్న ఎంట్రీలను తక్షణమే గుర్తించి తొలగిస్తాం.',
+      en: 'Trained field teams conduct face-to-face interviews across urban and rural pockets so leadership sees real ground mood before taking decisions.',
+      te: 'శిక్షణ పొందిన క్షేత్ర బృందాలు పట్టణ మరియు గ్రామీణ ప్రాంతాలలో ముఖాముఖి సర్వేలు నిర్వహిస్తాయి.',
     },
   },
   {
-    id: 'probability-kish',
-    tag: 'PROBABILITY · KISH GRID',
+    id: 'ivrs-tracking',
+    tag: 'IVRS · FEEDBACK',
     title: {
-      en: 'Probability Sampling & Kish Grid',
-      te: 'ప్రాబబిలిటీ శాంప్లింగ్ & కిష్ గ్రిడ్',
+      en: 'IVRS & Sentiment Tracking',
+      te: 'IVRS & ప్రజాభిప్రాయ ట్రాకింగ్',
     },
     whyItMatters: {
-      en: 'Stops surveys from only hearing loud or easily reachable voters—capturing women, youth & silent blocs.',
-      te: 'మహిళలు, యువత మరియు మౌనంగా ఉండే ఓటర్ల అభిప్రాయాలను సమానంగా సేకరించేలా చేస్తుంది.',
+      en: 'Helps measure mood shifts quickly across an entire constituency.',
+      te: 'నియోజకవర్గవ్యాప్తంగా ప్రజల ఆలోచనల్లో మార్పులను వేగంగా గుర్తిస్తుంది.',
     },
     howItWorks: {
-      en: 'Intra-household mathematical selection eliminates convenience bias (like over-sampling only male heads of household), producing demographically faithful voter reads across rural and urban wards.',
-      te: 'ఇంటిలోని సభ్యులను గణాంక యాదృచ్ఛిక పద్ధతిలో ఎంచుకుని గ్రామీణ మరియు పట్టణ ప్రాంతాలలో సమతుల్యమైన ప్రజాభిప్రాయాన్ని నమోదు చేస్తాం.',
+      en: 'Structured IVRS surveys track public opinion on local issues, leaders, and campaign messages at regular intervals.',
+      te: 'స్థానిక సమస్యలు, నాయకులు మరియు ప్రచార సందేశాలపై నిర్ణీత వ్యవధిలో IVRS సర్వేలు నిర్వహిస్తాం.',
     },
   },
   {
-    id: 'mrp-forecasting',
-    tag: 'MRP · SMALL-AREA',
+    id: 'booth-history',
+    tag: 'PSEPHOLOGY',
     title: {
-      en: 'MRP Small-Area Forecasting',
-      te: 'MRP చిన్న-ప్రాంత అంచనా మోడలింగ్',
+      en: 'Historical Election & Margin Analysis',
+      te: 'గత ఎన్నికల & మెజారిటీ విశ్లేషణ',
     },
     whyItMatters: {
-      en: 'Delivers dependable ward, mandal & seat-level estimates without blowing up survey budgets.',
-      te: 'అధిక ఖర్చు లేకుండా వార్డు, మండలం మరియు నియోజకవర్గ స్థాయిలో ఖచ్చితమైన అంచనాలను ఇస్తుంది.',
+      en: 'Shows where votes were won or lost in previous elections.',
+      te: 'గత ఎన్నికలలో ఎక్కడ ఓట్లు వచ్చాయో, ఎక్కడ తగ్గాయో స్పష్టంగా చూపిస్తుంది.',
     },
     howItWorks: {
-      en: 'Multilevel Regression with Poststratification aligns sample responses against census and electoral-roll demographics to stabilize estimates even in thinly sampled booth clusters.',
-      te: 'సర్వే నమూనాలను జనాభా మరియు ఓటర్ల జాబితా వివరాలతో సమతుల్యం చేసి తక్కువ నమూనా ఉన్న బూత్‌లలో కూడా స్థిరమైన అంచనాలను రూపొందిస్తాం.',
-    },
-  },
-  {
-    id: 'ecological-inference',
-    tag: 'BAYESIAN EI',
-    title: {
-      en: 'Ecological Inference (Voter Transitions)',
-      te: 'ఎకలాజికల్ ఇన్‌ఫరెన్స్ (ఓట్ల మార్పిడి)',
-    },
-    whyItMatters: {
-      en: 'Reveals how voter blocs shifted between parties or alliances—while fully protecting ballot secrecy.',
-      te: 'బ్యాలెట్ గోప్యతను కాపాడుతూనే పార్టీలు లేదా కూటముల మధ్య ఓట్ల మార్పులను స్పష్టంగా చూపిస్తుంది.',
-    },
-    howItWorks: {
-      en: 'Hierarchical Bayesian modelling converts aggregate booth-level historical results into voter transition matrices, identifying loyal bases, swing segments, and alliance transfer rates.',
-      te: 'గత బూత్-స్థాయి ఫలితాల ఆధారంగా ఓటర్లు ఏ పార్టీ నుండి ఏ పార్టీకి మారారో అంచనా వేసి స్వింగ్ వర్గాలను మరియు పొత్తుల ప్రభావాన్ని కొలుస్తాం.',
-    },
-  },
-  {
-    id: 'multilingual-nlp',
-    tag: 'INDICBERT · MBART · XLM-R',
-    title: {
-      en: 'Multilingual NLP Sentiment Tracking',
-      te: 'బహుభాషా NLP సెంటిమెంట్ విశ్లేషణ',
-    },
-    whyItMatters: {
-      en: 'Understands real Telugu–English code-mixed talk, sarcasm & local slogans—not just English keywords.',
-      te: 'తెలుగు–ఇంగ్లీష్ కలగలిపిన మాటలు, వ్యంగ్యం & స్థానిక నినాదాలను ఖచ్చితంగా అర్థం చేసుకుంటుంది.',
-    },
-    howItWorks: {
-      en: 'Fine-tuned IndicBERT, mBART, and XLM-RoBERTa models analyze regional discourse, transliterated text, and digital feedback across polarity and discrete emotions (trust, anger, fear, anticipation).',
-      te: 'IndicBERT, mBART మరియు XLM-RoBERTa మోడళ్లతో ప్రాంతీయ చర్చలలోని భావోద్వేగాలను (విశ్వాసం, ఆగ్రహం, ఆందోళన, అంచనా) నిరంతరం ట్రాక్ చేస్తాం.',
+      en: 'We study past Assembly and Parliamentary results, booth-level turnout, and winning margins to identify priority areas.',
+      te: 'గత అసెంబ్లీ, పార్లమెంట్ ఫలితాలు, బూత్ పోలింగ్ శాతం మరియు మెజారిటీలను విశ్లేషించి ప్రాధాన్యత ప్రాంతాలను గుర్తిస్తాం.',
     },
   },
 ];
 
-/** Phase 2 — Ethics, Legal Compliance & Data Sovereignty (from RISE Brochure) */
+/** Plain Privacy & Working Principles */
 export const GOVERNANCE_PILLARS: {
   id: string;
   badge: BiText;
@@ -2148,56 +2116,32 @@ export const GOVERNANCE_PILLARS: {
   desc: BiText;
 }[] = [
   {
-    id: 'aapc-ethics',
-    badge: { en: 'Professional Ethics', te: 'వృత్తిపరమైన నైతికత' },
+    id: 'ground-reality',
+    badge: { en: 'Core Principle', te: 'మూల సూత్రం' },
     title: {
-      en: 'AAPC Code of Ethics Alignment',
-      te: 'AAPC నైతిక ప్రమాణాల అనుసరణ',
+      en: 'Ground Reality Before Perception',
+      te: 'అపోహల కంటే క్షేత్ర వాస్తవం ముందు',
     },
     desc: {
-      en: 'Guided by “reality, not comfort”—we deliver objective, non-defamatory research and keep every mandate under strict confidentiality.',
-      te: '“సౌకర్యం కాదు, వాస్తవం” అనే సూత్రంతో నిష్పాక్షిక, వాస్తవిక పరిశోధనను అందిస్తూ ప్రతి క్లయింట్ వివరాలను పూర్తిగా గోప్యంగా ఉంచుతాం.',
+      en: 'We share honest findings from the ground—not just comfortable numbers—so leaders can act early.',
+      te: 'కేవలం వినడానికి బాగుండే సంఖ్యలు కాకుండా, క్షేత్ర వాస్తవాలను నిజాయితీగా అందిస్తాం.',
     },
   },
   {
-    id: 'dpdp-compliance',
-    badge: { en: 'Data Protection', te: 'డేటా రక్షణ చట్టం' },
+    id: 'client-confidentiality',
+    badge: { en: 'Confidentiality', te: 'గోప్యత' },
     title: {
-      en: 'DPDP Act (2023) & GDPR-Aligned Protocols',
-      te: 'DPDP చట్టం (2023) & GDPR ప్రమాణాలు',
+      en: 'Private Client Ownership',
+      te: 'పూర్తి క్లయింట్ గోప్యత',
     },
     desc: {
-      en: 'Verifiable and revocable affirmative consent (no pre-ticked boxes), strict purpose limitation, data minimization, and clear client ownership.',
-      te: 'ధృవీకరించదగిన మరియు రద్దు చేసుకునే సమ్మతి, ఉద్దేశ్య పరిమితి, కనిష్ట డేటా సేకరణ మరియు పూర్తి క్లయింట్ యాజమాన్యం.',
-    },
-  },
-  {
-    id: 'differential-privacy',
-    badge: { en: 'Ballot Secrecy', te: 'ఓటర్ గోప్యత' },
-    title: {
-      en: 'Differential Privacy & Anonymization',
-      te: 'డిఫరెన్షియల్ ప్రైవసీ & అజ్ఞాత డేటా',
-    },
-    desc: {
-      en: 'Strategic insights are delivered strictly as aggregated booth and demographic patterns—individual respondents can never be reverse-engineered.',
-      te: 'వ్యూహాత్మక నివేదికలు పూర్తిగా సమీకృత బూత్ మరియు వర్గ ధోరణులుగా మాత్రమే ఇస్తాం — వ్యక్తిగత ఓటర్లను ఎవరూ గుర్తించలేరు.',
-    },
-  },
-  {
-    id: 'ad-transparency',
-    badge: { en: 'ECI-Safe Comms', te: 'పారదర్శక ప్రచారం' },
-    title: {
-      en: 'No Dark Patterns & Ad Transparency',
-      te: 'డార్క్ ప్యాటర్న్స్ నిషేధం & ప్రకటన పారదర్శకత',
-    },
-    desc: {
-      en: 'Zero covert shadow campaigning. Digital advisory follows public Meta Ad Library transparency to protect candidates from legal and regulatory risk.',
-      te: 'రహస్య లేదా చట్టవిరుద్ధ ప్రచారాలకు దూరంగా ఉంటూ, Meta Ad Library పారదర్శకతతో అభ్యర్థులను చట్టపరమైన రిస్క్ నుండి రక్షిస్తాం.',
+      en: 'Every survey, booth report, and strategy document stays strictly private with the commissioning party or leader.',
+      te: 'ప్రతి సర్వే, బూత్ నివేదిక మరియు వ్యూహాత్మక పత్రం పూర్తిగా క్లయింట్‌కే పరిమితమవుతుంది.',
     },
   },
 ];
 
-/** Phase 2 — Four Strategic Outcomes (from RISE Political Consultancy Brochure) */
+/** Four Plain Strategic Outcomes (aligned strictly to dossier) */
 export const STRATEGIC_OUTCOMES_DATA: {
   code: string;
   title: BiText;
@@ -2205,34 +2149,34 @@ export const STRATEGIC_OUTCOMES_DATA: {
 }[] = [
   {
     code: '01',
-    title: { en: 'Systemic Risk Mitigation', te: 'వ్యూహాత్మక రిస్క్ నివారణ' },
+    title: { en: 'Early Issue Identification', te: 'సమస్యల ముందస్తు గుర్తింపు' },
     desc: {
-      en: 'Spot anti-incumbency triggers and swing-booth erosion months before polling.',
-      te: 'పోలింగ్‌కు నెలల ముందే ప్రభుత్వ వ్యతిరేకత మరియు బూత్ స్థాయి నష్టాలను గుర్తించడం.',
+      en: 'Spot local grievances and weak booths well before polling day.',
+      te: 'పోలింగ్ రోజుకు ముందే స్థానిక సమస్యలు మరియు బలహీన బూత్‌లను గుర్తించడం.',
     },
   },
   {
     code: '02',
-    title: { en: 'Resource Optimization', te: 'వనరుల సమర్థ వినియోగం' },
+    title: { en: 'Better Use of Time & Resources', te: 'సమయం & వనరుల సమర్థ వినియోగం' },
     desc: {
-      en: 'Focus funds, time & leadership tours strictly on persuadable high-impact clusters.',
-      te: 'నిధులు, సమయం మరియు పర్యటనలను ఫలితాన్ని మార్చే కీలక ప్రాంతాలపైనే కేంద్రీకరించడం.',
+      en: 'Focus outreach, volunteer energy, and leader visits on priority areas.',
+      te: 'ప్రచారం, వాలంటీర్ల సమయం మరియు పర్యటనలను ప్రాధాన్యత ప్రాంతాలపై కేంద్రీకరించడం.',
     },
   },
   {
     code: '03',
-    title: { en: 'Empirical Narrative Control', te: 'ఆధారిత కథన నియంత్రణ' },
+    title: { en: 'Clearer Constituency Messaging', te: 'స్పష్టమైన నియోజకవర్గ సందేశం' },
     desc: {
-      en: 'Lead public debate with verified voter priorities rather than reactive talking points.',
-      te: 'ప్రతిస్పందించే వ్యాఖ్యలకు బదులుగా వాస్తవ ప్రజా సమస్యలతో కథనాన్ని నడిపించడం.',
+      en: 'Build speeches and campaigns around real issues raised by local voters.',
+      te: 'స్థానిక ఓటర్లు లేవనెత్తిన వాస్తవ సమస్యల చుట్టూ ప్రసంగాలు & ప్రచారాన్ని నిర్మించడం.',
     },
   },
   {
     code: '04',
-    title: { en: 'Operational Superiority', te: 'కార్యాచరణ ఆధిక్యం' },
+    title: { en: 'Organized Campaign Monitoring', te: 'క్రమబద్ధమైన ప్రచార పర్యవేక్షణ' },
     desc: {
-      en: 'Align research, field teams & war-room execution on one daily source of truth.',
-      te: 'పరిశోధన, క్షేత్ర బృందాలు & వార్-రూమ్‌ను ఒకే రోజువారీ వాస్తవ డేటాపై నడపడం.',
+      en: 'Keep research, field teams, and daily updates aligned in one war room.',
+      te: 'పరిశోధన, క్షేత్ర బృందాలు & రోజువారీ అప్‌డేట్‌లను ఒకే వార్-రూమ్‌లో సమన్వయం చేయడం.',
     },
   },
 ];
@@ -2285,12 +2229,12 @@ export const COMMAND_DIVISIONS: {
   {
     code: '01',
     title: { en: 'Data & Psephology', te: 'డేటా & ఎన్నికల గణాంకాలు' },
-    role: { en: 'GIS maps, MRP models & booth math', te: 'GIS మ్యాప్‌లు, MRP & బూత్ విశ్లేషణ' },
+    role: { en: 'Election history, margins & booth math', te: 'గత ఎన్నికల ఫలితాలు, మెజారిటీలు & బూత్ విశ్లేషణ' },
   },
   {
     code: '02',
     title: { en: 'Field Research', te: 'క్షేత్రస్థాయి పరిశోధన' },
-    role: { en: 'CAPI surveys, audits & ground checks', te: 'CAPI సర్వేలు, ఆడిట్‌లు & క్షేత్ర తనిఖీలు' },
+    role: { en: 'IVRS surveys, ground checks & feedback', te: 'IVRS సర్వేలు, క్షేత్ర తనిఖీలు & ఫీడ్‌బ్యాక్' },
   },
   {
     code: '03',
@@ -2387,12 +2331,12 @@ export const EVIDENCE_PACK_ANNEXURES: {
 }[] = [
   { code: 'A', title: { en: 'Firm & Leadership Brief', te: 'సంస్థ & నాయకత్వ పరిచయం' }, desc: { en: 'Corporate profile, credentials & non-partisan mandate.', te: 'కార్పొరేట్ వివరాలు, అనుభవం & స్వతంత్ర నిబద్ధత.' } },
   { code: 'B', title: { en: '5-Tier Intelligence Stack', te: '5-స్థాయి నిఘా నిర్మాణం' }, desc: { en: 'State, PC, AC, mandal/booth & sentiment data layers.', te: 'రాష్ట్రం నుండి బూత్ స్థాయి వరకు డేటా లేయర్లు.' } },
-  { code: 'C', title: { en: 'Sampling & Field QA Protocol', te: 'శాంప్లింగ్ & క్షేత్ర QA పద్ధతి' }, desc: { en: 'Kish Grid design, CAPI paradata & audio audit rules.', te: 'కిష్ గ్రిడ్, CAPI పారాడేటా & ఆడియో ఆడిట్ నియమాలు.' } },
+  { code: 'C', title: { en: 'Survey & Field Process', te: 'సర్వే & క్షేత్ర విధానం' }, desc: { en: 'How IVRS and ground surveys are planned and checked.', te: 'IVRS మరియు క్షేత్ర సర్వేల ప్రణాళిక & తనిఖీ విధానం.' } },
   { code: 'D', title: { en: 'Redacted Sample Reports', te: 'నమూనా నివేదిక ఫార్మాట్లు' }, desc: { en: 'Anonymized MLA, MP & constituency report excerpts.', te: 'అజ్ఞాత ఎమ్మెల్యే, ఎంపీ & నియోజకవర్గ నివేదిక నమూనాలు.' } },
   { code: 'E', title: { en: 'ECI Benchmark & Case Notes', te: 'ECI బెంచ్‌మార్క్ & కేస్ నోట్స్' }, desc: { en: 'Documented results cross-checked against public filings.', te: 'పబ్లిక్ రికార్డులతో పోల్చిన ఫలితాల వివరాలు.' } },
   { code: 'F', title: { en: 'War-Room Operations Pack', te: 'వార్-రూమ్ కార్యకలాప ప్యాక్' }, desc: { en: 'Daily/weekly/monthly cadence & 5-division structure.', te: 'రోజువారీ/వారపు/నెలవారీ షెడ్యూల్ & 5 విభాగాలు.' } },
   { code: 'G', title: { en: 'Honours & Media Archive', te: 'పురస్కారాలు & మీడియా ఆర్కైవ్' }, desc: { en: 'Verified award records & published press clippings.', te: 'ధృవీకరించిన పురస్కారాలు & మీడియా క్లిప్పింగ్స్.' } },
-  { code: 'H', title: { en: 'NDA, Ethics & DPDP Charter', te: 'NDA, నైతికత & DPDP నిబంధనలు' }, desc: { en: 'Confidentiality covenant, data ownership & privacy rules.', te: 'గోప్యతా ఒప్పందం, డేటా యాజమాన్యం & ప్రైవసీ నియమాలు.' } },
+  { code: 'H', title: { en: 'Confidentiality & Data Safety', te: 'గోప్యత & డేటా భద్రత' }, desc: { en: 'Private client ownership and confidentiality commitments.', te: 'క్లయింట్ డేటా యాజమాన్యం & గోప్యతా నిబద్ధతలు.' } },
 ];
 
 /** Filterable Published Surveys & Assessments Archive (grounded in PDFs & press links) */

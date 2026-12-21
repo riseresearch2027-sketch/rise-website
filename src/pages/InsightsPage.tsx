@@ -66,19 +66,19 @@ export const InsightsPage: React.FC = () => {
   return (
     <div className="bg-white">
       <PageHeader
-        eyebrow={lang === 'te' ? 'నిర్ణయ ఉత్పత్తులు & పరిశోధనలు' : 'Insights & Publications'}
+        eyebrow={lang === 'te' ? 'నివేదికలు & ప్రచురణలు' : 'Reports & Insights'}
         title={
           lang === 'te'
-            ? 'కార్యనిర్వాహక నిర్ణయ ఉత్పత్తులు & మీడియా విశ్లేషణలు'
-            : 'Five Executive Decision Products'
+            ? 'మా నివేదికలు & మీడియా విశ్లేషణలు'
+            : 'Our Reports & Formats'
         }
         description={
           lang === 'te'
-            ? 'నియోజకవర్గ నివేదికల నుండి రోజువారీ వ్యూహాత్మక మెమోల వరకు క్లయింట్లకు అందే ఖచ్చితమైన అవుట్‌పుట్‌లు.'
-            : 'How raw field data is distilled into concise, actionable formats designed for senior leadership and campaign command desks.'
+            ? 'నియోజకవర్గ నివేదికలు, ఎమ్మెల్యే/ఎంపీ పనితీరు నివేదికలు మరియు రోజువారీ అప్‌డేట్‌ల ఫార్మాట్లు.'
+            : 'Clear, easy-to-read report formats prepared for political parties, candidates, and campaign teams.'
         }
-        breadcrumb={lang === 'te' ? 'పరిశోధనలు' : 'Insights'}
-        ctaLabel={lang === 'te' ? 'నమూనా బ్రీఫ్ కోరండి' : 'Request Sample Brief'}
+        breadcrumb={lang === 'te' ? 'నివేదికలు' : 'Insights'}
+        ctaLabel={lang === 'te' ? 'నమూనా నివేదిక కోరండి' : 'Request Sample Report'}
         ctaTo="/contact?scope=evidence-pack"
       />
 
@@ -94,8 +94,8 @@ export const InsightsPage: React.FC = () => {
           <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A] sm:text-[36px]">
             <MaskReveal>
               {lang === 'te'
-                ? 'ప్రతి వ్యూహాత్మక దశకు ప్రత్యేక నివేదికలు'
-                : 'Outputs tailored for rapid executive action'}
+                ? 'మా నివేదికలు & ఫార్మాట్లు'
+                : 'Our Reports & Formats'}
             </MaskReveal>
           </h2>
 

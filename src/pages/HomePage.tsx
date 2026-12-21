@@ -46,7 +46,7 @@ import {
   pick,
 } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
-import { SITE_CONFIG, SITE_FLAGS } from '../config/siteFlags';
+import { SITE_FLAGS } from '../config/siteFlags';
 
 const SERVICE_ICONS = [MapIcon, BarChart3, UserCheck, Compass, MessageSquareText, Radio];
 
@@ -315,8 +315,8 @@ export const HomePage: React.FC = () => {
               <h2 className="mt-4 text-[30px] font-bold leading-[1.18] tracking-[-0.02em] text-[#0B1D3A] sm:text-[38px]">
                 <MaskReveal>
                   {lang === 'te'
-                    ? 'ఊహాగానాలకు బదులు శాస్త్రీయ ఎన్నికల నిఘా'
-                    : 'Empirical certainty in a high-stakes electoral environment'}
+                    ? 'ఊహాగానాలకు బదులు వాస్తవ క్షేత్రస్థాయి డేటా'
+                    : 'Clear election strategy built on ground reality'}
                 </MaskReveal>
               </h2>
 
@@ -325,8 +325,8 @@ export const HomePage: React.FC = () => {
               <ScrollReveal delay={0.08} y={18}>
                 <p className="text-[16px] leading-[1.75] text-[#3C434F]">
                   {lang === 'te'
-                    ? 'ఆధునిక ఎన్నికల్లో కేవలం అంచనాలు లేదా తాత్కాలిక సర్వేలు సరిపోవు. RISE పరిశోధన, GIS స్పేషియల్ మ్యాపింగ్, MRP మోడలింగ్ మరియు నిరంతర వార్-రూమ్ పర్యవేక్షణను ఒకే వ్యూహాత్మక వ్యవస్థగా అందిస్తుంది.'
-                    : 'Modern campaigns cannot afford delayed snapshots or gut-feel politics. RISE operates at the intersection of psephology, spatial data engineering, and grassroots intelligence—turning continuous voter signals into disciplined strategic action.'}
+                    ? 'కేవలం ఎన్నికల ముందు ఒకేసారి చేసే సర్వేలపై ఆధారపడకుండా, RISE గత ఎన్నికల డేటా, క్షేత్రస్థాయి అభిప్రాయాలు, ప్రజా సమస్యలు మరియు నిరంతర పర్యవేక్షణతో నాయకులకు స్పష్టమైన నివేదికలను అందిస్తుంది.'
+                    : 'Instead of relying only on one-time pre-election surveys, RISE combines election data, ground feedback, public-issue mapping, and regular monitoring to support better decisions.'}
                 </p>
               </ScrollReveal>
 
@@ -530,7 +530,7 @@ export const HomePage: React.FC = () => {
                     className="group mt-4 inline-flex items-center gap-1 border-t border-[#ECEFF4] pt-3 text-[12.5px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
                   >
                     <span>
-                      {lang === 'te' ? `${item.code} బ్రీఫింగ్ కోరండి` : `Discuss ${item.code} mandate`}
+                      {lang === 'te' ? `${item.code} గురించి సంప్రదించండి` : `Contact Us (${item.code})`}
                     </span>
                     <ArrowRight className="h-3.5 w-3.5 text-[#B8924A] transition-transform group-hover:translate-x-0.5" />
                   </Link>
@@ -598,14 +598,14 @@ export const HomePage: React.FC = () => {
               <div className="flex items-center gap-2.5">
                 <SectionRule />
                 <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
-                  {lang === 'te' ? 'సమగ్ర సేవలు' : 'Integrated Advisory Modules'}
+                  {lang === 'te' ? 'మా ప్రధాన సేవలు' : 'Core Areas of Work'}
                 </span>
               </div>
               <h2 className="mt-3 text-[30px] font-bold tracking-[-0.02em] text-[#0B1D3A] sm:text-[36px]">
                 <MaskReveal>
                   {lang === 'te'
-                    ? 'ఆరు కీలక రాజకీయ నిఘా విభాగాలు'
-                    : 'Six modules engineered for winning clarity'}
+                    ? 'మా ఆరు ముఖ్య సేవలు'
+                    : 'Our six core services'}
                 </MaskReveal>
               </h2>
             </div>
@@ -883,15 +883,17 @@ export const HomePage: React.FC = () => {
               <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
                 <div className="max-w-2xl">
                   <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
-                    {lang === 'te' ? 'గోప్యమైన వ్యూహాత్మక సంప్రదింపులు' : 'Confidential Executive Consultation'}
+                    {lang === 'te' ? 'మమ్మల్ని సంప్రదించండి' : 'Get in Touch'}
                   </p>
                   <h2 className="mt-3 text-[28px] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[36px]">
                     {lang === 'te'
-                      ? 'మీ నియోజకవర్గ డేటాను వ్యూహాత్మక ఆధిక్యంగా మార్చుకోండి'
-                      : 'Turn ground signals into decisive electoral strategy'}
+                      ? 'మీ నియోజకవర్గ పరిశోధన లేదా ప్రచార ప్రణాళిక కోసం మాట్లాడండి'
+                      : 'Let’s discuss your constituency or campaign needs'}
                   </h2>
                   <p className="mt-3 text-[15.5px] leading-relaxed text-white/75">
-                    {SITE_CONFIG.disclaimer[lang]}
+                    {lang === 'te'
+                      ? 'అన్ని చర్చలు మరియు నివేదికలు పూర్తిగా గోప్యంగా ఉంచబడతాయి.'
+                      : 'All discussions, reports, and constituency details are kept private and confidential.'}
                   </p>
                 </div>
 
@@ -901,9 +903,7 @@ export const HomePage: React.FC = () => {
                     className="inline-flex items-center gap-2 rounded-[8px] bg-[#B8924A] px-6 py-3.5 text-[14px] font-bold text-[#081428] shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#CFA962]"
                   >
                     <span>
-                      {lang === 'te'
-                        ? 'గోప్యమైన బ్రీఫింగ్ కోరండి'
-                        : 'Request Confidential Strategic Briefing'}
+                      {lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}
                     </span>
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>

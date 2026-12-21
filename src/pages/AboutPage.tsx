@@ -26,16 +26,16 @@ export const AboutPage: React.FC = () => {
         eyebrow={lang === 'te' ? 'RISE గురించి' : 'About RISE'}
         title={
           lang === 'te'
-            ? 'ఆధునిక ఎన్నికల శాస్త్రంలో ఆధారిత ఖచ్చితత్వం'
-            : 'Empirical Certainty in Modern Electoral Science'
+            ? 'RISE గురించి — రాజకీయ పరిశోధన & వ్యూహం'
+            : 'About RISE — Political Research & Strategy'
         }
         description={
           lang === 'te'
-            ? 'ఊహాగానాల నుండి నిరంతర డేటా-ఆధారిత నిర్ణయాల వైపు రాజకీయ వ్యూహాన్ని నడిపించే స్వతంత్ర సలహా సంస్థ.'
-            : 'How RISE combines structured political research, GIS spatial science, and non-partisan advisory discipline to guide critical electoral decisions.'
+            ? 'ప్రజలు ముందు, డేటా ఆధారిత నిర్ణయాలు మరియు క్షేత్ర వాస్తవాలతో రాజకీయ పార్టీలు మరియు నాయకులకు సేవలందించే సంస్థ.'
+            : 'People first. Data before assumptions. Ground reality before perception. Performance before publicity.'
         }
         breadcrumb={lang === 'te' ? 'RISE గురించి' : 'About RISE'}
-        ctaLabel={lang === 'te' ? 'బ్రీఫింగ్ కోరండి' : 'Request Briefing'}
+        ctaLabel={lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}
         ctaTo="/contact"
       />
 
@@ -63,8 +63,8 @@ export const AboutPage: React.FC = () => {
                 </p>
                 <p>
                   {lang === 'te'
-                    ? 'RISE పరిశోధన, కన్సల్టింగ్ మరియు క్షేత్ర నిర్వహణను ఒకే పారదర్శక నిర్మాణంలో కలిపి, నాయకులకు వాస్తవ స్థితిగతులను తక్షణమే అర్థం చేసుకునే శక్తిని ఇస్తుంది.'
-                    : 'RISE replaces fragmented guesswork with a disciplined intelligence architecture: uniting baseline surveys, booth-level spatial mapping, leadership performance audits, and continuous command-centre tracking.'}
+                    ? 'RISE పరిశోధన, కన్సల్టింగ్ మరియు క్షేత్ర నిర్వహణను ఒకే పారదర్శక విధానంలో కలిపి, నాయకులకు క్షేత్ర వాస్తవాలను స్పష్టంగా అర్థం చేసుకునేలా సహాయపడుతుంది.'
+                    : 'RISE brings together research, analysis, and ground coordination in one clear process: baseline surveys, booth-level analysis, MLA/MP performance reports, and daily campaign tracking.'}
                 </p>
               </div>
             </div>
@@ -73,32 +73,16 @@ export const AboutPage: React.FC = () => {
               <div className="rounded-2xl border border-[#DFD0B2] bg-[#F5EFE3]/65 p-7">
                 <ShieldCheck className="h-7 w-7 text-[#0B1D3A]" />
                 <h3 className="mt-3 text-[19px] font-bold text-[#0B1D3A]">
-                  {lang === 'te' ? 'పక్షపాతరహిత నిబద్ధత' : 'Independent & Non-Partisan'}
+                  {lang === 'te' ? 'ప్రైవేట్ & గోప్యమైన పని విధానం' : 'Private & Confidential'}
                 </h3>
                 <p className="mt-2.5 text-[14.5px] leading-[1.7] text-[#3C434F]">
                   {SITE_CONFIG.disclaimer[lang]}
                 </p>
                 <p className="mt-3 text-[13.5px] leading-[1.65] text-[#5D6675]">
                   {lang === 'te'
-                    ? 'ప్రతి క్లయింట్ పరిశోధన, ఓటర్ డేటా మరియు వ్యూహాత్మక నివేదిక కఠిన గోప్యతా ఒప్పందం కింద క్లయింట్‌కే చెందుతుంది.'
-                    : 'Every constituency dataset, acceptability index, and strategic memo belongs exclusively to the commissioning client under strict confidentiality protocols.'}
+                    ? 'ప్రతి క్లయింట్ పరిశోధన, సర్వే డేటా మరియు నివేదికలు పూర్తిగా గోప్యంగా ఉంచబడి క్లయింట్‌కే చెందుతాయి.'
+                    : 'Every constituency study, survey report, and strategy note belongs solely to the client and is kept strictly private.'}
                 </p>
-                <div className="mt-5 flex flex-wrap gap-3 border-t border-[#DFD0B2] pt-4 text-[12.5px] font-bold">
-                  <Link
-                    to={localePath('/why-rise#governance')}
-                    className="inline-flex items-center gap-1 text-[#0B1D3A] hover:text-[#B8924A]"
-                  >
-                    <span>{lang === 'te' ? 'నైతికత & DPDP చట్టం' : 'Ethics & DPDP Compliance'}</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#B8924A]" />
-                  </Link>
-                  <Link
-                    to={localePath('/process#methodology')}
-                    className="inline-flex items-center gap-1 text-[#0B1D3A] hover:text-[#B8924A]"
-                  >
-                    <span>{lang === 'te' ? 'డేటా నాణ్యత పద్ధతి' : 'Methodology & QA'}</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#B8924A]" />
-                  </Link>
-                </div>
               </div>
             </div>
           </div>

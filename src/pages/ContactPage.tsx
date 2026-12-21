@@ -161,16 +161,16 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="bg-white">
       <PageHeader
-        eyebrow={lang === 'te' ? 'గోప్యమైన సంప్రదింపులు' : 'Confidential Executive Desk'}
+        eyebrow={lang === 'te' ? 'సంప్రదింపులు' : 'Contact Us'}
         title={
           lang === 'te'
-            ? 'గోప్యమైన వ్యూహాత్మక బ్రీఫింగ్ కోరండి'
-            : 'Request Confidential Strategic Briefing'
+            ? 'మమ్మల్ని సంప్రదించండి'
+            : 'Contact Us'
         }
         description={
           lang === 'te'
-            ? 'మీ నియోజకవర్గం, ఎన్నికల కాలక్రమం మరియు పరిశోధన అవసరాలను గోప్యంగా చర్చించండి.'
-            : 'Connect discreetly with RISE leadership to scope constituency diagnostics, leadership audits, or election command-centre deployments.'
+            ? 'మీ నియోజకవర్గం, సర్వేలు లేదా ఎన్నికల ప్రణాళిక అవసరాలను మాతో గోప్యంగా చర్చించండి.'
+            : 'Get in touch privately to discuss surveys, constituency research, or election campaign support.'
         }
         breadcrumb={lang === 'te' ? 'సంప్రదించండి' : 'Contact'}
       />
@@ -199,7 +199,7 @@ export const ContactPage: React.FC = () => {
 
               <div className="rounded-2xl border border-[#DCE1EA] bg-[#F7F6F3] p-6">
                 <h3 className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
-                  {lang === 'te' ? 'కార్యాలయ వివరాలు' : 'Advisory Desk Coordinates'}
+                  {lang === 'te' ? 'సంప్రదింపు వివరాలు' : 'Contact Details'}
                 </h3>
                 <ul className="mt-4 space-y-4 text-[13.5px] text-[#3C434F]">
                   <li className="flex items-start gap-3">

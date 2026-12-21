@@ -33,11 +33,11 @@ export const LegalPage: React.FC<{ kind: LegalKind }> = ({ kind }) => {
               : 'All constituency research, voter data, candidate assessments, and strategic memos belong to the commissioning client and are safeguarded under strict confidentiality protocols. Submitted inquiries are never sold or shared with unauthorised third parties.',
         },
         {
-          h: lang === 'te' ? '3. DPDP చట్టం (2023), సమ్మతి & డిఫరెన్షియల్ ప్రైవసీ' : '3. DPDP Act (2023), Consent & Differential Privacy',
+          h: lang === 'te' ? '3. గోప్యత & సమాచార భద్రత' : '3. Confidentiality & Data Safety',
           p:
             lang === 'te'
-              ? 'RISE భారతదేశపు డిజిటల్ పర్సనల్ డేటా ప్రొటెక్షన్ చట్టం (2023) మరియు GDPR సూత్రాలకు అనుగుణంగా పనిచేస్తుంది. స్పష్టమైన మరియు రద్దు చేసుకునే సమ్మతి (ముందస్తు టిక్‌బాక్స్‌లు లేకుండా), ఉద్దేశ్య పరిమితి మరియు డిఫరెన్షియల్ ప్రైవసీ ద్వారా వ్యక్తిగత ఓటర్ గోప్యత కాపాడబడుతుంది.'
-              : 'RISE aligns with India’s Digital Personal Data Protection (DPDP) Act, 2023 and GDPR Data Fiduciary principles—enforcing verifiable, revocable affirmative consent (no pre-ticked boxes), purpose limitation, and data minimization. Research outputs are delivered as aggregated patterns using differential privacy safeguards so individual respondents cannot be reverse-engineered.',
+              ? 'మీరు పంపిన సంప్రదింపు వివరాలు మరియు క్లయింట్ నివేదికలు పూర్తిగా ప్రైవేట్‌గా మరియు గోప్యంగా ఉంచబడతాయి. మేము సమాచారాన్ని ఎవరికీ విక్రయించము లేదా అనధికార వ్యక్తులతో పంచుకోము.'
+              : 'Submitted contact details and client reports are kept strictly private and confidential. We never sell or share your information with outside parties, and research outputs are shared only as summary findings with the client.',
         },
         {
           h: lang === 'te' ? '4. డేటా భద్రత & నియంత్రణ' : '4. Retention & Access Requests',

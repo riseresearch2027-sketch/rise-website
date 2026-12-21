@@ -391,12 +391,12 @@ export const VerificationPage: React.FC = () => {
             ))}
           </StaggerGroup>
 
-          {/* Confidential Due-Diligence CTA */}
+          {/* Sample Reports CTA */}
           <div className="mt-12 rise-navy-grid rounded-2xl border border-[#1F3B68] bg-[#0B1D3A] p-7 text-white sm:p-9">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
-                  {lang === 'te' ? 'గోప్యమైన సమీక్ష' : 'Confidential Due Diligence'}
+                  {lang === 'te' ? 'నమూనా నివేదికలు' : 'Sample Reports on Request'}
                 </p>
                 <h3 className="mt-2 text-[21px] font-bold">
                   {lang === 'te'

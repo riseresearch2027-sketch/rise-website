@@ -296,13 +296,13 @@ export const TrackRecordPage: React.FC = () => {
               <div>
                 <h3 className="text-[18px] font-bold text-[#0B1D3A]">
                   {lang === 'te'
-                    ? 'ధృవీకరించిన ఆధారాల ప్యాక్ అందుబాటులో ఉంది'
-                    : 'Due-Diligence Evidence Pack Available Under NDA'}
+                    ? 'నమూనా నివేదికలు అభ్యర్థనపై అందుబాటులో ఉన్నాయి'
+                    : 'Sample Reports Available on Request'}
                 </h3>
                 <p className="mt-1 max-w-xl text-[14px] text-[#3C434F]">
                   {lang === 'te'
-                    ? 'అంచనా విధానం, శాంప్లింగ్ వివరాలు మరియు ధృవీకరించబడిన ఫలితాల పత్రాలను గోప్యంగా సమీక్షించడానికి అభ్యర్థించండి.'
-                    : 'Qualified political leadership and advisory teams may request a confidential briefing covering sampling methodology, ECI benchmarks, and verification records.'}
+                    ? 'మా నివేదిక ఫార్మాట్లు, సర్వే వివరాలు మరియు పనితీరు పత్రాలను గోప్యంగా చూడటానికి మమ్మల్ని సంప్రదించండి.'
+                    : 'Contact our team privately to view sample MLA, MP, and constituency report formats and past election records.'}
                 </p>
               </div>
             </div>
@@ -310,7 +310,7 @@ export const TrackRecordPage: React.FC = () => {
               to={localePath('/contact?scope=evidence-pack')}
               className="inline-flex shrink-0 items-center gap-2 rounded-[8px] bg-[#0B1D3A] px-5 py-3 text-[13.5px] font-semibold text-white hover:bg-[#142C52]"
             >
-              <span>{lang === 'te' ? 'ఆధారాల నివేదిక కోరండి' : 'Request Evidence Pack'}</span>
+              <span>{lang === 'te' ? 'నమూనా నివేదిక కోరండి' : 'Request Sample Reports'}</span>
               <ArrowUpRight className="h-4 w-4 text-[#CFA962]" />
             </Link>
           </div>
