@@ -40,6 +40,7 @@ import {
   FOUNDER_DATA,
   INTEGRATED_STRATEGY_EQUATION,
   KEY_METRICS,
+  REGIONAL_FOOTPRINT,
   SERVICE_MODULES,
   WHO_WE_SERVE,
   pick,
@@ -459,6 +460,84 @@ export const HomePage: React.FC = () => {
           </StaggerGroup>
 
           <VerificationFootnote className="mt-5" />
+
+          {/* 4-State Regional Footprint (AP, TS, KA from PDFs + TN advisory expansion) */}
+          <div className="mt-8">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.15em] text-[#B8924A]">
+                {lang === 'te'
+                  ? 'దక్షిణ భారత క్షేత్ర ఉనికి (AP · TS · KA · TN)'
+                  : 'South India State Footprint (AP · TS · KA · TN)'}
+              </p>
+              <span className="text-[12px] text-[#5D6675]">
+                {lang === 'te'
+                  ? '3 ప్రధాన ట్రాక్-రికార్డ్ రాష్ట్రాలు + తమిళనాడు విస్తరణ'
+                  : '3 documented election states + Tamil Nadu advisory expansion'}
+              </span>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {REGIONAL_FOOTPRINT.map((item) => (
+                <div
+                  key={item.code}
+                  className={`flex h-full flex-col justify-between rounded-2xl border p-5 rise-card-shadow ${
+                    item.isExpansion
+                      ? 'border-dashed border-[#B8924A]/65 bg-[#FAF7F0]'
+                      : 'border-[#DCE1EA] bg-white'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B1D3A] font-mono text-[11.5px] font-bold text-[#CFA962]">
+                        {item.code}
+                      </span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                          item.isExpansion
+                            ? 'border border-[#DFD0B2] bg-white text-[#8B6A2A]'
+                            : 'bg-[#F5EFE3] text-[#0B1D3A]'
+                        }`}
+                      >
+                        {pick(item.statusTag, lang)}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3.5 text-[17.5px] font-bold text-[#0B1D3A]">
+                      {pick(item.state, lang)}
+                    </h3>
+                    <p className="mt-1 text-[12px] font-bold text-[#B8924A]">
+                      {pick(item.headlineMetric, lang)}
+                    </p>
+                    <p className="mt-2 text-[13px] leading-[1.6] text-[#5D6675]">
+                      {pick(item.summary, lang)}
+                    </p>
+
+                    <ul className="mt-3 space-y-1.5 border-t border-[#ECEFF4] pt-3">
+                      {item.highlights.map((hl) => (
+                        <li
+                          key={hl.en}
+                          className="flex items-start gap-1.5 text-[12px] leading-snug text-[#1C1F24]"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B8924A]" />
+                          <span>{pick(hl, lang)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    to={localePath(`/contact?scope=constituency-intelligence`)}
+                    className="group mt-4 inline-flex items-center gap-1 border-t border-[#ECEFF4] pt-3 text-[12.5px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
+                  >
+                    <span>
+                      {lang === 'te' ? `${item.code} బ్రీఫింగ్ కోరండి` : `Discuss ${item.code} mandate`}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#B8924A] transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {/* Clean Public Verification Trust Strip */}
           <div className="mt-6 flex flex-col justify-between gap-3 rounded-xl border border-[#DFD0B2] bg-white px-5 py-3.5 sm:flex-row sm:items-center">

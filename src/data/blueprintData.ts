@@ -55,6 +55,82 @@ export const KEY_METRICS: {
   },
 ];
 
+/** Evidence-backed Regional Footprint (AP, TS, KA from client PDFs + TN advisory expansion) */
+export interface RegionalFootprintItem {
+  code: string;
+  state: BiText;
+  statusTag: BiText;
+  headlineMetric: BiText;
+  summary: BiText;
+  highlights: BiText[];
+  queryState: string;
+  isExpansion?: boolean;
+}
+
+export const REGIONAL_FOOTPRINT: RegionalFootprintItem[] = [
+  {
+    code: 'AP',
+    state: { en: 'Andhra Pradesh', te: 'ఆంధ్రప్రదేశ్' },
+    statusTag: { en: 'HQ · Primary Core State', te: 'ప్రధాన కార్యాలయం · కీలక రాష్ట్రం' },
+    headlineMetric: { en: '2024 Assembly · 90% Accuracy', te: '2024 అసెంబ్లీ · 90% ఖచ్చితత్వం' },
+    summary: {
+      en: 'Headquartered in Vijayawada with deep statewide research, booth-level GIS pilots, and multi-cycle election advisory.',
+      te: 'విజయవాడ ప్రధాన కేంద్రంగా రాష్ట్రవ్యాప్త పరిశోధన, బూత్ స్థాయి GIS పైలట్‌లు మరియు ఎన్నికల వ్యూహాత్మక సలహా.',
+    },
+    highlights: [
+      { en: 'Gajuwaka 2024: 95,235 vote margin (#1 in AP)', te: 'గాజువాక 2024: 95,235 ఓట్ల మెజారిటీ (ఏపీ #1)' },
+      { en: 'Srikakulam GIS pilot & East Godavari local body zones', te: 'శ్రీకాకుళం GIS పైలట్ & తూర్పు గోదావరి జోన్ మ్యాపింగ్' },
+    ],
+    queryState: 'Andhra Pradesh',
+  },
+  {
+    code: 'TS',
+    state: { en: 'Telangana', te: 'తెలంగాణ' },
+    statusTag: { en: 'Core Track Record · Hyd Presence', te: 'కీలక ట్రాక్ రికార్డ్ · హైదరాబాద్' },
+    headlineMetric: { en: '2023 Assembly · 100% Prediction', te: '2023 అసెంబ్లీ · 100% అంచనా' },
+    summary: {
+      en: 'Delivered high-precision predictive analysis navigating multi-cornered contests and shifting regional alliances.',
+      te: 'బహుముఖ పోటీ మరియు మారుతున్న ప్రాంతీయ పొత్తులను ఖచ్చితంగా అంచనా వేసిన ఎన్నికల విశ్లేషణ.',
+    },
+    highlights: [
+      { en: '2023 Assembly prediction model accuracy', te: '2023 అసెంబ్లీ ఎన్నికల మోడల్ ఖచ్చితత్వం' },
+      { en: 'Registered group presence (ROC Hyderabad)', te: 'ROC హైదరాబాద్ పరిధిలో గ్రూప్ నమోదు' },
+    ],
+    queryState: 'Telangana',
+  },
+  {
+    code: 'KA',
+    state: { en: 'Karnataka', te: 'కర్ణాటక' },
+    statusTag: { en: 'Core Track Record', te: 'కీలక ట్రాక్ రికార్డ్' },
+    headlineMetric: { en: '2023 Assembly · Survey Report', te: '2023 అసెంబ్లీ · సర్వే నివేదిక' },
+    summary: {
+      en: 'Data-verified survey study capturing anti-incumbency undercurrents and shifting demographic loyalties.',
+      te: 'ప్రభుత్వ వ్యతిరేక ధోరణులు మరియు మారుతున్న సామాజిక సమీకరణలను గుర్తించిన సర్వే అధ్యయనం.',
+    },
+    highlights: [
+      { en: 'Early anti-incumbency signal detection', te: 'ముందస్తు ప్రభుత్వ వ్యతిరేక సంకేతాల గుర్తింపు' },
+      { en: 'Demographic & loyalty shift tracking', te: 'సామాజిక & ఓటర్ల మద్దతు మార్పుల ట్రాకింగ్' },
+    ],
+    queryState: 'Karnataka',
+  },
+  {
+    code: 'TN',
+    state: { en: 'Tamil Nadu', te: 'తమిళనాడు' },
+    statusTag: { en: 'Expansion · Advisory Coverage', te: 'విస్తరణ · సలహా సేవలు' },
+    headlineMetric: { en: 'Active Scoping & Surveys', te: 'ప్రత్యేక సర్వేలు & వ్యూహం' },
+    summary: {
+      en: 'Extending RISE’s constituency intelligence, multilingual NLP sentiment, and survey framework to Tamil Nadu mandates.',
+      te: 'తమిళనాడు నియోజకవర్గాల కోసం RISE నిఘా, బహుభాషా NLP మరియు సర్వే విధానాలను అందుబాటులోకి తెస్తున్నాం.',
+    },
+    highlights: [
+      { en: 'Constituency diagnostics & opinion studies', te: 'నియోజకవర్గ డయాగ్నస్టిక్స్ & ప్రజాభిప్రాయ సర్వేలు' },
+      { en: 'Available for upcoming election mandates', te: 'రాబోయే ఎన్నికల వ్యూహాత్మక ఒప్పందాలకు అందుబాటులో' },
+    ],
+    queryState: 'Tamil Nadu',
+    isExpansion: true,
+  },
+];
+
 /** Section 4 — Six Integrated Service Modules */
 export interface ServiceModule {
   id: string;
