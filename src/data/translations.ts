@@ -13,6 +13,7 @@ export interface Translations {
     proof: string;
     trackRecord: string;
     caseStudies: string;
+    verification: string;
     insights: string;
     media: string;
     team: string;
@@ -55,6 +56,7 @@ export const translations: Record<Lang, Translations> = {
       proof: 'Proof',
       trackRecord: 'Track Record',
       caseStudies: 'Case Studies',
+      verification: 'Verification & Sources',
       insights: 'Insights',
       media: 'Media & Awards',
       team: 'Team',
@@ -95,6 +97,7 @@ export const translations: Record<Lang, Translations> = {
       proof: 'ఫలితాలు',
       trackRecord: 'ట్రాక్ రికార్డ్',
       caseStudies: 'కేస్ స్టడీస్',
+      verification: 'ధృవీకరణ & ఆధారాలు',
       insights: 'పరిశోధనలు',
       media: 'మీడియా & పురస్కారాలు',
       team: 'బృందం',

@@ -18,6 +18,7 @@ const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ de
 const ProcessPage = lazy(() => import('./pages/ProcessPage').then((m) => ({ default: m.ProcessPage })));
 const TrackRecordPage = lazy(() => import('./pages/TrackRecordPage').then((m) => ({ default: m.TrackRecordPage })));
 const CaseStudiesPage = lazy(() => import('./pages/CaseStudiesPage').then((m) => ({ default: m.CaseStudiesPage })));
+const VerificationPage = lazy(() => import('./pages/VerificationPage').then((m) => ({ default: m.VerificationPage })));
 const InsightsPage = lazy(() => import('./pages/InsightsPage').then((m) => ({ default: m.InsightsPage })));
 const WhyRisePage = lazy(() => import('./pages/WhyRisePage').then((m) => ({ default: m.WhyRisePage })));
 const MediaPage = lazy(() => import('./pages/MediaPage').then((m) => ({ default: m.MediaPage })));
@@ -75,6 +76,7 @@ const LocaleRouteTree: React.FC = () => (
     <Route path="process" element={<ProcessPage />} />
     <Route path="track-record" element={<TrackRecordPage />} />
     <Route path="case-studies" element={<CaseStudiesPage />} />
+    <Route path="verification" element={<VerificationPage />} />
     <Route path="insights" element={<InsightsPage />} />
     <Route path="why-rise" element={<WhyRisePage />} />
     <Route path="media" element={<MediaPage />} />
@@ -109,6 +111,7 @@ const AppShell: React.FC = () => (
           <Route path="/insights" element={<Navigate to="/en/insights" replace />} />
           <Route path="/track-record" element={<Navigate to="/en/track-record" replace />} />
           <Route path="/case-studies" element={<Navigate to="/en/case-studies" replace />} />
+          <Route path="/verification" element={<Navigate to="/en/verification" replace />} />
           <Route path="/why-rise" element={<Navigate to="/en/why-rise" replace />} />
           <Route path="/newsroom" element={<Navigate to="/en/media" replace />} />
           <Route path="/media" element={<Navigate to="/en/media" replace />} />

@@ -316,6 +316,7 @@ export interface SourceLink {
   label: string;
   url: string;
   tag?: BiText;
+  tier?: 'official' | 'press' | 'syndicated';
 }
 
 /** Section 5.2 — Track Record Table */
@@ -338,11 +339,13 @@ export const TRACK_RECORD_ROWS: {
         label: 'India Herald',
         url: 'https://www.indiaherald.com/Breaking/Read/994713121/Praveen-Pullata-Complete-Analysis-with-Creditability',
         tag: { en: 'Coverage', te: 'కవరేజ్' },
+        tier: 'press',
       },
       {
         label: 'Daily Excelsior',
         url: 'https://www.dailyexcelsior.com/dr-praveen-pullata-enters-the-world-book-of-records/',
         tag: { en: 'PNN PR', te: 'PNN ప్రెస్' },
+        tier: 'syndicated',
       },
     ],
   },
@@ -357,16 +360,19 @@ export const TRACK_RECORD_ROWS: {
         label: 'ECI Official PDF',
         url: 'https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/8-Constituency-Data-Summery-Report.pdf',
         tag: { en: 'Official', te: 'అధికారికం' },
+        tier: 'official',
       },
       {
         label: 'Deccan Chronicle',
         url: 'https://www.deccanchronicle.com/news/politics/pawan-and-lokesh-in-top-10-majorities-jagan-in-20th-place-and-naidu-at-36th-slot-897877',
         tag: { en: 'Press', te: 'ప్రెస్' },
+        tier: 'press',
       },
       {
         label: 'Wikipedia',
         url: 'https://en.wikipedia.org/wiki/Palla_Srinivasa_Rao',
         tag: { en: 'Reference', te: 'రిఫరెన్స్' },
+        tier: 'press',
       },
     ],
   },
@@ -381,11 +387,13 @@ export const TRACK_RECORD_ROWS: {
         label: 'Daily Excelsior',
         url: 'https://www.dailyexcelsior.com/dr-praveen-pullata-enters-the-world-book-of-records/',
         tag: { en: 'PNN PR', te: 'PNN ప్రెస్' },
+        tier: 'syndicated',
       },
       {
         label: 'Founder Magazine',
         url: 'https://foundermagazine.in/crafting-political-success-the-rise-of-praveen-pullata/',
         tag: { en: 'Earlier: 49/6', te: 'పాతది: 49/6' },
+        tier: 'press',
       },
     ],
   },
@@ -400,11 +408,13 @@ export const TRACK_RECORD_ROWS: {
         label: 'India Herald',
         url: 'https://www.indiaherald.com/Breaking/Read/994713121/Praveen-Pullata-Complete-Analysis-with-Creditability',
         tag: { en: 'Coverage', te: 'కవరేజ్' },
+        tier: 'press',
       },
       {
         label: 'Daily Excelsior',
         url: 'https://www.dailyexcelsior.com/dr-praveen-pullata-enters-the-world-book-of-records/',
         tag: { en: 'PNN PR', te: 'PNN ప్రెస్' },
+        tier: 'syndicated',
       },
     ],
   },
@@ -418,6 +428,7 @@ export const TRACK_RECORD_ROWS: {
         label: 'India Herald',
         url: 'https://www.indiaherald.com/Breaking/Read/994713121/Praveen-Pullata-Complete-Analysis-with-Creditability',
         tag: { en: 'Coverage', te: 'కవరేజ్' },
+        tier: 'press',
       },
     ],
   },
@@ -529,22 +540,25 @@ export const CASE_STUDIES: {
         label: 'ECI Official 2024 AP PDF',
         url: 'https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/8-Constituency-Data-Summery-Report.pdf',
         tag: { en: 'Official', te: 'అధికారికం' },
+        tier: 'official',
       },
       {
         label: 'Deccan Chronicle',
         url: 'https://www.deccanchronicle.com/news/politics/pawan-and-lokesh-in-top-10-majorities-jagan-in-20th-place-and-naidu-at-36th-slot-897877',
         tag: { en: 'Press', te: 'ప్రెస్' },
+        tier: 'press',
       },
       {
         label: 'Wikipedia',
         url: 'https://en.wikipedia.org/wiki/Palla_Srinivasa_Rao',
         tag: { en: 'Reference', te: 'రిఫరెన్స్' },
+        tier: 'press',
       },
     ],
   },
   {
     id: 'srikakulam-pilot',
-    tag: { en: 'District Pilot · North Andhra', te: 'జిల్లా పైలట్ · ఉత్తరాంధ్ర' },
+    tag: { en: 'District Pilot · Srikakulam, AP', te: 'జిల్లా పైలట్ · శ్రీకాకుళం, ఆం.ప్ర.' },
     year: 'Pilot',
     title: { en: 'Srikakulam Constituency Intelligence Pilot', te: 'శ్రీకాకుళం నియోజకవర్గ నిఘా పైలట్' },
     metric: '5-Tier',
@@ -558,10 +572,24 @@ export const CASE_STUDIES: {
       te: 'GIS బూత్ మ్యాపింగ్, క్షేత్రస్థాయి సెంటిమెంట్ లాగ్‌లు మరియు సమస్యల ర్యాంకింగ్‌తో కూడిన నియోజకవర్గ నిఘా డ్యాష్‌బోర్డ్‌ను రూపొందించడం.',
     },
     outcome: {
-      en: 'Established a repeatable blueprint for continuous tracking and evidence-led decision support across North Andhra constituencies (public naming clearance pending).',
-      te: 'ఉత్తరాంధ్ర నియోజకవర్గాల్లో నిరంతర ట్రాకింగ్ మరియు ఆధారిత నిర్ణయాలకు ప్రామాణిక నమూనాగా నిలిచింది (బహిరంగ పేరుకు అనుమతి పెండింగ్).',
+      en: 'Established a repeatable blueprint for continuous tracking and evidence-led decision support across North Andhra constituencies, complemented by public RISE education and healthcare initiatives in Srikakulam district.',
+      te: 'ఉత్తరాంధ్ర నియోజకవర్గాల్లో నిరంతర ట్రాకింగ్ మరియు ఆధారిత నిర్ణయాలకు ప్రామాణిక నమూనాగా నిలిచింది; శ్రీకాకుళం జిల్లాలో RISE విద్యా మరియు ఆరోగ్య సేవలతో బలమైన క్షేత్ర ఉనికి.',
     },
     needsVerification: true,
+    sources: [
+      {
+        label: 'HMTV Live · Ichchapuram',
+        url: 'https://www.hmtvlive.com/telugu-news/srikakulam/minister-atchannaidu-unveils-rise-global-campus-logo-in-ichchapuram-185828',
+        tag: { en: 'Global Campus', te: 'గ్లోబల్ క్యాంపస్' },
+        tier: 'press',
+      },
+      {
+        label: 'HMTV Live · Sompeta',
+        url: 'https://assets.hmtvlive.com/telugu-news/srikakulam/free-mega-cancer-screening-camp-for-women-and-men-219430',
+        tag: { en: 'Health Camp', te: 'ఆరోగ్య శిబిరం' },
+        tier: 'press',
+      },
+    ],
   },
 ];
 
@@ -741,11 +769,13 @@ export const FOUNDER_DATA = {
           label: 'The Hans India',
           url: 'https://www.thehansindia.com/business/nivam-ayurvedic-wellness-centre-opened-in-gachibowli-941376',
           tag: { en: '31 Jan 2025', te: '31 జన 2025' },
+          tier: 'press' as const,
         },
         {
           label: 'The Tribune',
           url: 'https://www.tribuneindia.com/news/business/national-recognition-for-dr-praveen-pullata-nivam-wellness-wins-indias-leading-ayurveda-wellness-brand-award/',
           tag: { en: 'PR Release', te: 'PR విడుదల' },
+          tier: 'syndicated' as const,
         },
       ],
     },
@@ -756,12 +786,13 @@ export const FOUNDER_DATA = {
     },
     {
       title: { en: 'RISE Education Initiatives (RISE Global Campus)', te: 'RISE విద్యా కార్యక్రమాలు (RISE గ్లోబల్ క్యాంపస్)' },
-      desc: { en: 'Educational outreach, capacity building, and future leadership pathways.', te: 'విద్యా వ్యాప్తి మరియు నైపుణ్య అభివృద్ధి కార్యక్రమాలు.' },
+      desc: { en: 'Educational outreach, capacity building, and future leadership pathways in Srikakulam.', te: 'శ్రీకాకుళంలో విద్యా వ్యాప్తి మరియు నైపుణ్య అభివృద్ధి కార్యక్రమాలు.' },
       sources: [
         {
           label: 'HMTV Live',
           url: 'https://www.hmtvlive.com/telugu-news/srikakulam/minister-atchannaidu-unveils-rise-global-campus-logo-in-ichchapuram-185828',
           tag: { en: 'Ichchapuram', te: 'ఇచ్ఛాపురం' },
+          tier: 'press' as const,
         },
       ],
     },
@@ -908,6 +939,22 @@ export const VERIFIED_PRESS = [
     image: '/images/media/asiaconnect.jpg',
     url: 'https://asiaconnectmagazine.com/mastering-political-landscapes-the-success-story-of-praveen-pullata/',
   },
+  {
+    id: 'press-hmtv-sompeta',
+    outlet: 'HMTV Live',
+    date: '01 Dec 2026',
+    dateTe: '01 డిసెం 2026',
+    title: {
+      en: 'Free mega cancer screening camp in Sompeta, Srikakulam',
+      te: 'సోంపేటలో ఉచిత మెగా క్యాన్సర్ స్క్రీనింగ్ శిబిరం',
+    },
+    summary: {
+      en: 'Joint healthcare outreach by RISE and Mahatma Gandhi Cancer Hospital deploying a 15-member medical team at Sompeta Government Hospital.',
+      te: 'మహాత్మా గాంధీ క్యాన్సర్ ఆసుపత్రి సహకారంతో 15 మంది ప్రత్యేక వైద్య బృందం సేవలందించిన ఉచిత వైద్య శిబిరం.',
+    },
+    image: '/images/media/hmtv_sompeta.jpg',
+    url: 'https://assets.hmtvlive.com/telugu-news/srikakulam/free-mega-cancer-screening-camp-for-women-and-men-219430',
+  },
 ];
 
 /** Top 10 Performing MLAs reported in OneIndia Telugu (15 Jun 2026) */
@@ -946,6 +993,289 @@ export const MCA_RECORDS = [
     incorporated: '30 Sep 2024',
     roc: 'ROC Vijayawada · AP',
     url: 'https://www.indiafilings.com/search/rise-wellness-private-limited-cin-U86100AP2024PTC116191',
+  },
+];
+
+/** Verified Public Srikakulam District Initiatives */
+export const SRIKAKULAM_INITIATIVES: {
+  id: string;
+  location: BiText;
+  date: string;
+  title: BiText;
+  summary: BiText;
+  image?: string;
+  sourceLabel: string;
+  sourceUrl: string;
+}[] = [
+  {
+    id: 'skl-global-campus',
+    location: { en: 'Ichchapuram, Srikakulam', te: 'ఇచ్ఛాపురం, శ్రీకాకుళం' },
+    date: '15 Sep 2026',
+    title: {
+      en: 'RISE Global Campus Logo Unveiled by Minister Kinjarapu Atchannaidu',
+      te: 'ఇచ్ఛాపురంలో RISE గ్లోబల్ క్యాంపస్ లోగోను ఆవిష్కరించిన మంత్రి అచ్చెన్నాయుడు',
+    },
+    summary: {
+      en: 'Regional educational expansion promoted under Sankari Educational Society led by Dr. Praveen Pullata, covered independently by HMTV Live.',
+      te: 'డా. ప్రవీణ్ పుల్లట నేతృత్వంలోని శంకరి ఎడ్యుకేషనల్ సొసైటీ ద్వారా ఏర్పాటు చేస్తున్న RISE గ్లోబల్ క్యాంపస్‌కు HMTV లైవ్ కవరేజ్.',
+    },
+    sourceLabel: 'HMTV Live',
+    sourceUrl:
+      'https://www.hmtvlive.com/telugu-news/srikakulam/minister-atchannaidu-unveils-rise-global-campus-logo-in-ichchapuram-185828',
+  },
+  {
+    id: 'skl-sompeta-camp',
+    location: { en: 'Sompeta Govt. Hospital, Srikakulam', te: 'సోంపేట ప్రభుత్వ ఆసుపత్రి, శ్రీకాకుళం' },
+    date: '01 Dec 2026',
+    title: {
+      en: 'Free Mega Cancer Screening Camp — Joint Outreach with Mahatma Gandhi Cancer Hospital',
+      te: 'మహాత్మా గాంధీ క్యాన్సర్ ఆసుపత్రితో ఉచిత మెగా క్యాన్సర్ స్క్రీనింగ్ శిబిరం',
+    },
+    summary: {
+      en: '15-member specialized medical team delivering free breast, cervical, Pap smear, and oral cancer screenings at Sompeta Government Hospital; Dr. Bendalam Ashok attended as chief guest.',
+      te: '15 మంది వైద్య నిపుణుల బృందంతో మహిళలు & పురుషులకు ఉచిత క్యాన్సర్ స్క్రీనింగ్ సేవలు; ముఖ్య అతిథిగా డా. బెందాళం అశోక్.',
+    },
+    image: '/images/media/hmtv_sompeta.jpg',
+    sourceLabel: 'HMTV Live',
+    sourceUrl:
+      'https://assets.hmtvlive.com/telugu-news/srikakulam/free-mega-cancer-screening-camp-for-women-and-men-219430',
+  },
+];
+
+/** Unified Public Verification Ledger (single source of truth for /verification) */
+export interface LedgerRecord {
+  id: string;
+  group: 'official' | 'srikakulam' | 'press' | 'syndicated';
+  tier: 'official' | 'press' | 'syndicated';
+  status: 'verified' | 'partial' | 'context';
+  title: BiText;
+  claimNote: BiText;
+  sourceName: string;
+  date: string;
+  url: string;
+}
+
+export const VERIFICATION_LEDGER: LedgerRecord[] = [
+  {
+    id: 'led-eci-gajuwaka',
+    group: 'official',
+    tier: 'official',
+    status: 'verified',
+    title: {
+      en: 'Gajuwaka 2024 Result & #1 Highest Margin in AP (95,235 Votes)',
+      te: 'గాజువాక 2024 ఫలితం & ఏపీ అత్యధిక మెజారిటీ (95,235 ఓట్లు)',
+    },
+    claimNote: {
+      en: 'Official Election Commission of India statistical report verifying Palla Srinivasa Rao (TDP) won by 95,235 votes across 175 AP seats. RISE advisory-role citation awaits final client confirmation.',
+      te: 'పల్లా శ్రీనివాసరావు (TDP) 95,235 ఓట్ల మెజారిటీతో గెలిచినట్లు ECI అధికారిక గణాంక నివేదిక నిర్ధారిస్తుంది.',
+    },
+    sourceName: 'Election Commission of India (PDF)',
+    date: '2024',
+    url: 'https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/8-Constituency-Data-Summery-Report.pdf',
+  },
+  {
+    id: 'led-mca-ryt',
+    group: 'official',
+    tier: 'official',
+    status: 'verified',
+    title: {
+      en: 'RYT Research and Rise Pvt. Ltd. (CIN U42900AP2023PTC112392)',
+      te: 'RYT రీసెర్చ్ అండ్ రైజ్ ప్రై. లి. (MCA రిజిస్ట్రేషన్)',
+    },
+    claimNote: {
+      en: 'Corporate registration incorporated 16 Sep 2023 under ROC Vijayawada, Andhra Pradesh.',
+      te: 'ROC విజయవాడ పరిధిలో 16 సెప్టెంబర్ 2023న నమోదు అయిన సంస్థ.',
+    },
+    sourceName: 'ZaubaCorp (MCA Registry)',
+    date: '16 Sep 2023',
+    url: 'https://www.zaubacorp.com/RYT-RESEARCH-AND-RISE-PRIVATE-LIMITED-U42900AP2023PTC112392',
+  },
+  {
+    id: 'led-mca-wellness',
+    group: 'official',
+    tier: 'official',
+    status: 'verified',
+    title: {
+      en: 'RISE Wellness Pvt. Ltd. (CIN U86100AP2024PTC116191)',
+      te: 'RISE వెల్నెస్ ప్రై. లి. (MCA రిజిస్ట్రేషన్)',
+    },
+    claimNote: {
+      en: 'Corporate registration incorporated 30 Sep 2024 under ROC Vijayawada, Andhra Pradesh.',
+      te: 'ROC విజయవాడ పరిధిలో 30 సెప్టెంబర్ 2024న నమోదు అయిన సంస్థ.',
+    },
+    sourceName: 'IndiaFilings (MCA Registry)',
+    date: '30 Sep 2024',
+    url: 'https://www.indiafilings.com/search/rise-wellness-private-limited-cin-U86100AP2024PTC116191',
+  },
+  {
+    id: 'led-mca-goodsoul',
+    group: 'official',
+    tier: 'official',
+    status: 'verified',
+    title: {
+      en: 'RISE Good Soul Pvt. Ltd. (CIN U56290TS2024PTC191588)',
+      te: 'RISE గుడ్ సోల్ ప్రై. లి. (MCA రిజిస్ట్రేషన్)',
+    },
+    claimNote: {
+      en: 'Corporate registration incorporated 30 Nov 2024 under ROC Hyderabad, Telangana.',
+      te: 'ROC హైదరాబాద్ పరిధిలో 30 నవంబర్ 2024న నమోదు అయిన సంస్థ.',
+    },
+    sourceName: 'IndiaFilings (MCA Registry)',
+    date: '30 Nov 2024',
+    url: 'https://www.indiafilings.com/search/rise-good-soul-private-limited-cin-U56290TS2024PTC191588',
+  },
+  {
+    id: 'led-skl-campus',
+    group: 'srikakulam',
+    tier: 'press',
+    status: 'verified',
+    title: {
+      en: 'RISE Global Campus Logo Unveiled — Ichchapuram, Srikakulam',
+      te: 'RISE గ్లోబల్ క్యాంపస్ లోగో ఆవిష్కరణ — ఇచ్ఛాపురం, శ్రీకాకుళం',
+    },
+    claimNote: {
+      en: 'Independent Telugu news coverage documenting AP Minister Kinjarapu Atchannaidu unveiling RISE Global Campus branding.',
+      te: 'మంత్రి అచ్చెన్నాయుడు చేతుల మీదుగా లోగో ఆవిష్కరణపై HMTV లైవ్ కథనం.',
+    },
+    sourceName: 'HMTV Live',
+    date: '15 Sep 2026',
+    url: 'https://www.hmtvlive.com/telugu-news/srikakulam/minister-atchannaidu-unveils-rise-global-campus-logo-in-ichchapuram-185828',
+  },
+  {
+    id: 'led-skl-sompeta',
+    group: 'srikakulam',
+    tier: 'press',
+    status: 'verified',
+    title: {
+      en: 'Free Mega Cancer Screening Camp — Sompeta, Srikakulam',
+      te: 'ఉచిత మెగా క్యాన్సర్ స్క్రీనింగ్ శిబిరం — సోంపేట, శ్రీకాకుళం',
+    },
+    claimNote: {
+      en: '15-member specialized medical team deployed jointly with Mahatma Gandhi Cancer Hospital at Sompeta Govt. Hospital.',
+      te: 'మహాత్మా గాంధీ క్యాన్సర్ ఆసుపత్రితో సంయుక్తంగా నిర్వహించిన ఉచిత వైద్య శిబిరంపై HMTV లైవ్ కథనం.',
+    },
+    sourceName: 'HMTV Live',
+    date: '01 Dec 2026',
+    url: 'https://assets.hmtvlive.com/telugu-news/srikakulam/free-mega-cancer-screening-camp-for-women-and-men-219430',
+  },
+  {
+    id: 'led-hans-nivam',
+    group: 'srikakulam',
+    tier: 'press',
+    status: 'verified',
+    title: {
+      en: 'NIVAM Ayurvedic Wellness Centre Launched in Gachibowli, Hyderabad',
+      te: 'గచ్చిబౌలిలో నివామ్ ఆయుర్వేద వెల్నెస్ సెంటర్ ప్రారంభం',
+    },
+    claimNote: {
+      en: 'Business press report confirming the launch of NIVAM Ayurvedic Wellness under Rise Wellness Pvt. Ltd.',
+      te: 'RISE వెల్నెస్ ఆధ్వర్యంలో నివామ్ వెల్నెస్ ప్రారంభంపై ది హన్స్ ఇండియా కథనం.',
+    },
+    sourceName: 'The Hans India',
+    date: '31 Jan 2025',
+    url: 'https://www.thehansindia.com/business/nivam-ayurvedic-wellness-centre-opened-in-gachibowli-941376',
+  },
+  {
+    id: 'led-dc-margins',
+    group: 'press',
+    tier: 'press',
+    status: 'verified',
+    title: {
+      en: 'AP 2024 Top Assembly Margins — Gajuwaka #1 Verification',
+      te: '2024 ఏపీ టాప్ అసెంబ్లీ మెజారిటీలు — గాజువాక ప్రథమ స్థానం',
+    },
+    claimNote: {
+      en: 'Mainstream newspaper report corroborating top winning margins across Andhra Pradesh 2024 assembly seats.',
+      te: '2024 ఏపీ ఎన్నికల అత్యధిక మెజారిటీల జాబితాపై డెక్కన్ క్రానికల్ కథనం.',
+    },
+    sourceName: 'Deccan Chronicle',
+    date: 'Jun 2024',
+    url: 'https://www.deccanchronicle.com/news/politics/pawan-and-lokesh-in-top-10-majorities-jagan-in-20th-place-and-naidu-at-36th-slot-897877',
+  },
+  {
+    id: 'led-oneindia-top10',
+    group: 'press',
+    tier: 'press',
+    status: 'verified',
+    title: {
+      en: 'RISE Survey 2026: AP Top 10 Performing MLAs',
+      te: 'RISE సర్వే 2026: ఏపీ టాప్ 10 పనితీరు ఎమ్మెల్యేలు',
+    },
+    claimNote: {
+      en: 'Published ranking naming Vijayawada East MLA Gadde Rama Mohan first in statewide constituency evaluation.',
+      te: 'విజయవాడ తూర్పు ఎమ్మెల్యే గద్దె రామ్మోహన్‌కు ప్రథమ స్థానం లభించిన సర్వే కవరేజ్.',
+    },
+    sourceName: 'OneIndia Telugu',
+    date: '15 Jun 2026',
+    url: 'https://telugu.oneindia.com/news/andhra-pradesh/rise-survey-2026-top-10-performing-mlas-of-andhra-pradesh-announced-gadde-rama-mohan-ranks-first-492141.html',
+  },
+  {
+    id: 'led-founder-mag',
+    group: 'press',
+    tier: 'press',
+    status: 'partial',
+    title: {
+      en: 'Founder Profile: Crafting Political Success (Older 49 MLA / 6 MP Figure)',
+      te: 'వ్యవస్థాపకుల ప్రొఫైల్: RISE ప్రస్థానం (పాత 49/6 గణాంకం)',
+    },
+    claimNote: {
+      en: 'Profiles Dr. Pullata’s transition from journalism into electoral analytics. Note: cites 49 MLAs / 6 MPs (older count vs. newer 62/8 brief).',
+      te: 'జర్నలిజం నుండి వ్యూహకర్తగా ప్రస్థానం. గమనిక: ఇందులో 49 ఎమ్మెల్యేలు / 6 ఎంపీల పాత గణాంకం ఉంది.',
+    },
+    sourceName: 'Founder Magazine',
+    date: '10 Jul 2024',
+    url: 'https://foundermagazine.in/crafting-political-success-the-rise-of-praveen-pullata/',
+  },
+  {
+    id: 'led-daily-excelsior',
+    group: 'syndicated',
+    tier: 'syndicated',
+    status: 'partial',
+    title: {
+      en: 'World Book of Records Induction & 62 MLA / 8 MP Figure (PNN Release)',
+      te: 'వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్ & 62/8 గణాంకం (PNN ప్రెస్ రిలీజ్)',
+    },
+    claimNote: {
+      en: 'Published under a PNN syndicated press-release disclaimer (PTI takes no editorial responsibility). Matches the newer 62/8 brief figure.',
+      te: 'ఇది PNN సిండికేటెడ్ ప్రెస్ రిలీజ్ కింద ప్రచురించబడింది (సంపాదకీయ బాధ్యత లేదు).',
+    },
+    sourceName: 'Daily Excelsior (PNN)',
+    date: '25 Jan 2025',
+    url: 'https://www.dailyexcelsior.com/dr-praveen-pullata-enters-the-world-book-of-records/',
+  },
+  {
+    id: 'led-tribune-nivam',
+    group: 'syndicated',
+    tier: 'syndicated',
+    status: 'context',
+    title: {
+      en: 'NIVAM Wellness — ET Business Conclave Recognition (PR Release)',
+      te: 'నివామ్ వెల్నెస్ — ET బిజినెస్ కాంక్లేవ్ పురస్కారం (PR విడుదల)',
+    },
+    claimNote: {
+      en: 'Carries syndicated PR disclaimer. Note: distinct from the ET Leadership Excellence Awards 2025 (Dehradun) ceremony photo in RISE’s archive.',
+      te: 'సిండికేటెడ్ PR డిస్‌క్లెయిమర్ ఉన్న కథనం. డెహ్రాడూన్ ET 2025 అవార్డ్ ఫోటోకు ఇది వేరు.',
+    },
+    sourceName: 'The Tribune (PR)',
+    date: '18 Jun 2026',
+    url: 'https://www.tribuneindia.com/news/business/national-recognition-for-dr-praveen-pullata-nivam-wellness-wins-indias-leading-ayurveda-wellness-brand-award/',
+  },
+  {
+    id: 'led-tribune-et-dehradun',
+    group: 'press',
+    tier: 'press',
+    status: 'context',
+    title: {
+      en: 'ET Leadership Excellence Awards 2025 — Dehradun Event Confirmation',
+      te: 'ET లీడర్‌షిప్ ఎక్సలెన్స్ అవార్డ్స్ 2025 — డెహ్రాడూన్ వేడుక',
+    },
+    claimNote: {
+      en: 'Context link confirming the Dehradun 2025 ET Leadership Excellence Awards took place. Does not publicly list Dr. Pullata by name.',
+      te: 'డెహ్రాడూన్‌లో 2025 వేడుక జరిగినట్లు నిర్ధారించే సందర్భ కథనం (డా. పుల్లట పేరు ఇందులో లేదు).',
+    },
+    sourceName: 'The Tribune',
+    date: '2025',
+    url: 'https://www.tribuneindia.com/news/business/turning-strategy-into-trust-kheman-kumar-wins-et-leadership-excellence-award-2025/',
   },
 ];
 

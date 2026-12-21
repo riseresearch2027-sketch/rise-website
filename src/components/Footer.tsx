@@ -96,6 +96,11 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link to={localePath('/verification')} className="hover:text-[#E5CB92]">
+                  {t.nav.verification}
+                </Link>
+              </li>
+              <li>
                 <Link to={localePath('/insights')} className="hover:text-[#E5CB92]">
                   {t.nav.insights}
                 </Link>

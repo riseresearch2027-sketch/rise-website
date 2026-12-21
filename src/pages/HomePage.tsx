@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { DashboardMockup } from '../components/DashboardMockup';
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
+import { VerificationPill } from '../components/VerificationPill';
 import { RiseWatermark } from '../components/RiseLogo';
 import {
   AnimatedMetric,
@@ -370,6 +371,47 @@ export const HomePage: React.FC = () => {
           </StaggerGroup>
 
           <VerificationFootnote className="mt-5" />
+
+          {/* Clean Public Verification Trust Strip */}
+          <div className="mt-6 flex flex-col justify-between gap-3 rounded-xl border border-[#DFD0B2] bg-white px-5 py-3.5 sm:flex-row sm:items-center">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-1 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0B1D3A]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#B8924A]" />
+                {lang === 'te' ? 'పబ్లిక్ ఆధారాలు:' : 'Verified Public Records:'}
+              </span>
+              <VerificationPill
+                compact
+                tier="official"
+                label="ECI 2024 AP Report"
+                url="https://www.eci.gov.in/eci-backend/public/all_files/AE-2024-statistical-report-AP/8-Constituency-Data-Summery-Report.pdf"
+              />
+              <VerificationPill
+                compact
+                tier="press"
+                label="Deccan Chronicle"
+                url="https://www.deccanchronicle.com/news/politics/pawan-and-lokesh-in-top-10-majorities-jagan-in-20th-place-and-naidu-at-36th-slot-897877"
+              />
+              <VerificationPill
+                compact
+                tier="press"
+                label="The Hans India"
+                url="https://www.thehansindia.com/business/nivam-ayurvedic-wellness-centre-opened-in-gachibowli-941376"
+              />
+              <VerificationPill
+                compact
+                tier="press"
+                label="HMTV · Srikakulam"
+                url="https://www.hmtvlive.com/telugu-news/srikakulam/minister-atchannaidu-unveils-rise-global-campus-logo-in-ichchapuram-185828"
+              />
+            </div>
+            <Link
+              to={localePath('/verification')}
+              className="group inline-flex shrink-0 items-center gap-1 text-[12.5px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
+            >
+              <span>{lang === 'te' ? 'పూర్తి ధృవీకరణ కేంద్రం' : 'Full Ledger'}</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#B8924A] transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
         </div>
       </section>
 

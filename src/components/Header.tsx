@@ -64,6 +64,7 @@ export const Header: React.FC = () => {
   const proofItems = [
     { label: t.nav.trackRecord, to: '/track-record' },
     { label: t.nav.caseStudies, to: '/case-studies' },
+    { label: t.nav.verification, to: '/verification' },
     { label: t.nav.media, to: '/media' },
   ];
 

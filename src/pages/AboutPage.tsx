@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, ExternalLink, ShieldCheck } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { StrategicLensesGraphic } from '../components/StrategicLensesGraphic';
+import { VerificationPill } from '../components/VerificationPill';
 import {
   MaskReveal,
   ScrollRuleDraw,
@@ -139,21 +140,16 @@ export const AboutPage: React.FC = () => {
                     </p>
                   </div>
                   {item.sources && item.sources.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-2 border-t border-[#E2E5EC] pt-3">
+                    <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#E2E5EC] pt-3">
                       {item.sources.map((src) => (
-                        <a
+                        <VerificationPill
                           key={src.url}
-                          href={src.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
-                        >
-                          <span>{src.label}</span>
-                          {src.tag && (
-                            <span className="font-normal text-[#5D6675]">({pick(src.tag, lang)})</span>
-                          )}
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
+                          compact
+                          label={src.label}
+                          url={src.url}
+                          tag={src.tag}
+                          tier={src.tier}
+                        />
                       ))}
                     </div>
                   )}

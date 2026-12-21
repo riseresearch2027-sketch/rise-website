@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, ExternalLink, FileCheck2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileCheck2 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
+import { VerificationPill } from '../components/VerificationPill';
 import {
   AnimatedMetric,
   MaskReveal,
@@ -85,6 +86,13 @@ export const TrackRecordPage: React.FC = () => {
               </h2>
             </div>
             <Link
+              to={localePath('/verification')}
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
+            >
+              <span>{lang === 'te' ? 'ధృవీకరణ కేంద్రం' : 'Verification Ledger'}</span>
+              <ArrowRight className="h-4 w-4 text-[#B8924A]" />
+            </Link>
+            <Link
               to={localePath('/case-studies')}
               className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
             >
@@ -125,21 +133,14 @@ export const TrackRecordPage: React.FC = () => {
                         {row.sources && row.sources.length > 0 && (
                           <div className="mt-2.5 flex flex-wrap gap-1.5">
                             {row.sources.map((src) => (
-                              <a
+                              <VerificationPill
                                 key={src.url}
-                                href={src.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 rounded-md border border-[#DFD0B2] bg-[#F5EFE3]/70 px-2.5 py-1 text-[11px] font-semibold text-[#0B1D3A] transition-colors hover:border-[#B8924A] hover:bg-[#0B1D3A] hover:text-[#E5CB92]"
-                              >
-                                <span>{src.label}</span>
-                                {src.tag && (
-                                  <span className="text-[10px] font-normal opacity-75">
-                                    · {pick(src.tag, lang)}
-                                  </span>
-                                )}
-                                <ExternalLink className="h-3 w-3 shrink-0" />
-                              </a>
+                                compact
+                                label={src.label}
+                                url={src.url}
+                                tag={src.tag}
+                                tier={src.tier}
+                              />
                             ))}
                           </div>
                         )}
