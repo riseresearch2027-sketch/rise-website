@@ -45,7 +45,7 @@ export const TeamPage: React.FC = () => {
                   {pick(FOUNDER_DATA.role, lang)}
                 </p>
                 <Link
-                  to={localePath('/founder')}
+                  to={localePath('/about#founder')}
                   className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
                 >
                   <span>{lang === 'te' ? 'పూర్తి ప్రొఫైల్' : 'View full profile'}</span>

@@ -36,17 +36,7 @@ export const Footer: React.FC = () => {
             <ul className="mt-4 space-y-2.5 text-[13.5px] text-white/80">
               <li>
                 <Link to={localePath('/about')} className="hover:text-[#E5CB92]">
-                  {t.nav.aboutUs}
-                </Link>
-              </li>
-              <li>
-                <Link to={localePath('/founder')} className="hover:text-[#E5CB92]">
-                  {t.nav.founder}
-                </Link>
-              </li>
-              <li>
-                <Link to={localePath('/why-rise')} className="hover:text-[#E5CB92]">
-                  {t.nav.whyRise}
+                  {lang === 'te' ? 'RISE గురించి & వ్యవస్థాపకులు' : 'About & Founder'}
                 </Link>
               </li>
               {SITE_FLAGS.showTeam && (
@@ -66,17 +56,6 @@ export const Footer: React.FC = () => {
                   {t.footer.faq}
                 </Link>
               </li>
-              <li className="pt-1">
-                <a
-                  href={SITE_CONFIG.contact.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#CFA962]/45 bg-[#CFA962]/12 px-3.5 py-2 text-[12.5px] font-bold text-[#E5CB92] transition-colors hover:border-[#CFA962] hover:bg-[#B8924A] hover:text-[#081428]"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>{lang === 'te' ? 'WhatsApp లో సంప్రదించండి' : 'Chat on WhatsApp'}</span>
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -92,23 +71,13 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to={localePath('/process')} className="hover:text-[#E5CB92]">
-                  {t.nav.process}
-                </Link>
-              </li>
-              <li>
                 <Link to={localePath('/track-record')} className="hover:text-[#E5CB92]">
-                  {t.nav.trackRecord}
-                </Link>
-              </li>
-              <li>
-                <Link to={localePath('/case-studies')} className="hover:text-[#E5CB92]">
-                  {t.nav.caseStudies}
+                  {lang === 'te' ? 'ట్రాక్ రికార్డ్ & కేస్ స్టడీస్' : 'Track Record & Cases'}
                 </Link>
               </li>
               <li>
                 <Link to={localePath('/verification')} className="hover:text-[#E5CB92]">
-                  {t.nav.verification}
+                  {lang === 'te' ? 'ప్రజా రికార్డు & ప్రభావం' : 'Public Record & Impact'}
                 </Link>
               </li>
               <li>
@@ -120,17 +89,6 @@ export const Footer: React.FC = () => {
                 <Link to={localePath('/contact')} className="hover:text-[#E5CB92]">
                   {t.nav.requestBriefing}
                 </Link>
-              </li>
-              <li className="pt-1">
-                <a
-                  href={SITE_CONFIG.contact.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#CFA962]/45 bg-[#CFA962]/12 px-3.5 py-2 text-[12.5px] font-bold text-[#E5CB92] transition-colors hover:border-[#CFA962] hover:bg-[#B8924A] hover:text-[#081428]"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>{lang === 'te' ? 'WhatsApp లో సంప్రదించండి' : 'Chat on WhatsApp'}</span>
-                </a>
               </li>
             </ul>
           </div>

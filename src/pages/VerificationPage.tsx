@@ -254,7 +254,7 @@ export const VerificationPage: React.FC = () => {
               </h2>
             </div>
             <Link
-              to={localePath('/case-studies')}
+              to={localePath('/track-record#case-studies')}
               className="group inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
             >
               <span>{lang === 'te' ? 'శ్రీకాకుళం GIS కేస్ స్టడీ' : 'Explore Srikakulam GIS Study'}</span>

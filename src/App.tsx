@@ -8,20 +8,17 @@ import { SmoothScrollProvider, useSmoothScroll } from './components/SmoothScroll
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
+import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { GoldScrollRail } from './components/MotionPrimitives';
 import { IntroSplash } from './components/IntroSplash';
 
 // Code-split every route for snappy initial load
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const FounderPage = lazy(() => import('./pages/FounderPage').then((m) => ({ default: m.FounderPage })));
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
-const ProcessPage = lazy(() => import('./pages/ProcessPage').then((m) => ({ default: m.ProcessPage })));
 const TrackRecordPage = lazy(() => import('./pages/TrackRecordPage').then((m) => ({ default: m.TrackRecordPage })));
-const CaseStudiesPage = lazy(() => import('./pages/CaseStudiesPage').then((m) => ({ default: m.CaseStudiesPage })));
 const VerificationPage = lazy(() => import('./pages/VerificationPage').then((m) => ({ default: m.VerificationPage })));
 const InsightsPage = lazy(() => import('./pages/InsightsPage').then((m) => ({ default: m.InsightsPage })));
-const WhyRisePage = lazy(() => import('./pages/WhyRisePage').then((m) => ({ default: m.WhyRisePage })));
 const MediaPage = lazy(() => import('./pages/MediaPage').then((m) => ({ default: m.MediaPage })));
 const TeamPage = lazy(() => import('./pages/TeamPage').then((m) => ({ default: m.TeamPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
@@ -72,14 +69,14 @@ const LocaleRouteTree: React.FC = () => (
   <Routes>
     <Route index element={<HomePage />} />
     <Route path="about" element={<AboutPage />} />
-    <Route path="founder" element={<FounderPage />} />
+    <Route path="founder" element={<Navigate to="../about#founder" replace />} />
     <Route path="services" element={<ServicesPage />} />
-    <Route path="process" element={<ProcessPage />} />
+    <Route path="process" element={<Navigate to="../services" replace />} />
     <Route path="track-record" element={<TrackRecordPage />} />
-    <Route path="case-studies" element={<CaseStudiesPage />} />
+    <Route path="case-studies" element={<Navigate to="../track-record#case-studies" replace />} />
     <Route path="verification" element={<VerificationPage />} />
     <Route path="insights" element={<InsightsPage />} />
-    <Route path="why-rise" element={<WhyRisePage />} />
+    <Route path="why-rise" element={<Navigate to="../about" replace />} />
     <Route path="media" element={<MediaPage />} />
     <Route path="team" element={<TeamPage />} />
     <Route path="contact" element={<ContactPage />} />
@@ -104,16 +101,16 @@ const AppShell: React.FC = () => (
 
           {/* Legacy route redirects from earlier website structure */}
           <Route path="/about" element={<Navigate to="/en/about" replace />} />
-          <Route path="/founder" element={<Navigate to="/en/founder" replace />} />
+          <Route path="/founder" element={<Navigate to="/en/about#founder" replace />} />
           <Route path="/work" element={<Navigate to="/en/services" replace />} />
           <Route path="/services" element={<Navigate to="/en/services" replace />} />
-          <Route path="/process" element={<Navigate to="/en/process" replace />} />
+          <Route path="/process" element={<Navigate to="/en/services" replace />} />
           <Route path="/research" element={<Navigate to="/en/insights" replace />} />
           <Route path="/insights" element={<Navigate to="/en/insights" replace />} />
           <Route path="/track-record" element={<Navigate to="/en/track-record" replace />} />
-          <Route path="/case-studies" element={<Navigate to="/en/case-studies" replace />} />
+          <Route path="/case-studies" element={<Navigate to="/en/track-record#case-studies" replace />} />
           <Route path="/verification" element={<Navigate to="/en/verification" replace />} />
-          <Route path="/why-rise" element={<Navigate to="/en/why-rise" replace />} />
+          <Route path="/why-rise" element={<Navigate to="/en/about" replace />} />
           <Route path="/newsroom" element={<Navigate to="/en/media" replace />} />
           <Route path="/media" element={<Navigate to="/en/media" replace />} />
           <Route path="/regions" element={<Navigate to="/en/track-record" replace />} />
@@ -130,6 +127,7 @@ const AppShell: React.FC = () => (
     <Footer />
     <GoldScrollRail />
     <ScrollToTopButton />
+    <FloatingWhatsAppButton />
     <MobileBriefingBar />
   </div>
 );

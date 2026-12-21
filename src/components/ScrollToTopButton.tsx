@@ -21,8 +21,8 @@ export const ScrollToTopButton: React.FC = () => {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Scroll back to top"
-      className={`fixed right-3 z-30 h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#DFD0B2] bg-white/95 text-[#0B1D3A] shadow-md backdrop-blur-sm transition-all duration-150 hover:border-[#0B1D3A] hover:bg-[#0B1D3A] hover:text-[#CFA962] sm:right-5 sm:h-10 sm:w-10 lg:bottom-6 ${
-        isContact ? 'bottom-5 hidden sm:inline-flex' : 'bottom-[74px] inline-flex'
+      className={`fixed right-3 z-30 h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#DFD0B2] bg-white/95 text-[#0B1D3A] shadow-md backdrop-blur-sm transition-all duration-150 hover:border-[#0B1D3A] hover:bg-[#0B1D3A] hover:text-[#CFA962] sm:right-5 sm:h-10 sm:w-10 lg:bottom-[86px] ${
+        isContact ? 'bottom-[130px] hidden sm:inline-flex' : 'bottom-[130px] inline-flex'
       }`}
     >
       <ArrowUp className="h-4 w-4" />

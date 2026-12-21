@@ -1,9 +1,9 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, ExternalLink, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Building2, ExternalLink, Linkedin, ShieldCheck } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { StrategicLensesGraphic } from '../components/StrategicLensesGraphic';
 import { VerificationPill } from '../components/VerificationPill';
+import { FacebookIcon, InstagramIcon, XSocialIcon, YouTubeIcon } from '../components/BrandIcons';
 import {
   MaskReveal,
   ScrollRuleDraw,
@@ -16,6 +16,7 @@ import {
 import { FOUNDER_DATA, MCA_RECORDS, pick } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 import { SITE_CONFIG } from '../config/siteFlags';
+import { Link } from 'react-router-dom';
 
 export const AboutPage: React.FC = () => {
   const { lang, localePath } = useLanguage();
@@ -23,11 +24,11 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="bg-white">
       <PageHeader
-        eyebrow={lang === 'te' ? 'RISE గురించి' : 'About RISE'}
+        eyebrow={lang === 'te' ? 'RISE గురించి & వ్యవస్థాపకులు' : 'About RISE & Founder'}
         title={
           lang === 'te'
-            ? 'RISE గురించి — రాజకీయ పరిశోధన & వ్యూహం'
-            : 'About RISE — Political Research & Strategy'
+            ? 'RISE గురించి & డా. ప్రవీణ్ పుల్లట'
+            : 'About RISE & Dr. Praveen Pullata'
         }
         description={
           lang === 'te'
@@ -89,6 +90,155 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Merged Founder Profile Section (#founder) */}
+      <section id="founder" className="scroll-mt-28 border-b border-[#E2E5EC] bg-white py-16 lg:py-20">
+        <div className="rise-container">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+            {/* Portrait Card */}
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-[#DFD0B2] bg-[#0B1D3A] p-3 shadow-xl">
+                <img
+                  src={FOUNDER_DATA.portraitSquare}
+                  alt={pick(FOUNDER_DATA.name, lang)}
+                  className="aspect-square w-full rounded-xl object-cover object-top"
+                />
+                <div className="p-4 text-white">
+                  <p className="text-[18px] font-bold">{pick(FOUNDER_DATA.name, lang)}</p>
+                  <p className="mt-1 text-[13px] text-[#E3CFA4]">{pick(FOUNDER_DATA.role, lang)}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/15 pt-4">
+                    <a
+                      href={SITE_CONFIG.contact.socials.facebook}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
+                    >
+                      <FacebookIcon className="h-3.5 w-3.5" />
+                      Facebook
+                    </a>
+                    <a
+                      href={SITE_CONFIG.contact.socials.x}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
+                    >
+                      <XSocialIcon className="h-3 w-3" />
+                      X
+                    </a>
+                    <a
+                      href={SITE_CONFIG.contact.socials.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
+                    >
+                      <InstagramIcon className="h-3.5 w-3.5" />
+                      Instagram
+                    </a>
+                    <a
+                      href={SITE_CONFIG.contact.socials.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
+                    >
+                      <Linkedin className="h-3.5 w-3.5" />
+                      LinkedIn
+                    </a>
+                    <a
+                      href={SITE_CONFIG.contact.socials.youtube}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
+                    >
+                      <YouTubeIcon className="h-3.5 w-3.5" />
+                      YouTube
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bio & Guiding Philosophy */}
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-2.5">
+                <SectionRule />
+                <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+                  {lang === 'te' ? 'వ్యవస్థాపకుల ప్రొఫైల్' : 'Founder & Leadership'}
+                </span>
+              </div>
+
+              <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A] sm:text-[34px]">
+                {pick(FOUNDER_DATA.name, lang)}
+              </h2>
+
+              <blockquote className="mt-5 rounded-xl border-l-4 border-[#B8924A] bg-[#F5EFE3]/60 px-6 py-5 text-[19px] font-semibold leading-snug text-[#0B1D3A] sm:text-[22px]">
+                “{pick(FOUNDER_DATA.quote, lang)}”
+              </blockquote>
+
+              <div className="mt-6 space-y-4 text-[15.5px] leading-[1.75] text-[#3C434F]">
+                {FOUNDER_DATA.bio.map((p, idx) => (
+                  <p key={idx}>{pick(p, lang)}</p>
+                ))}
+              </div>
+
+              {/* Four Core Values */}
+              <div className="mt-8 grid grid-cols-2 gap-3.5">
+                {FOUNDER_DATA.coreValues.map((val, idx) => (
+                  <div
+                    key={val.en}
+                    className="rounded-xl border border-[#DCE1EA] bg-[#F7F6F3] px-4 py-3.5"
+                  >
+                    <span className="font-mono text-[11px] font-bold text-[#B8924A]">
+                      0{idx + 1}
+                    </span>
+                    <p className="mt-1 text-[14px] font-bold text-[#0B1D3A]">
+                      {pick(val, lang)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Verified Non-Partisan Civic Statement (OneIndia Telugu, 23 Oct 2025) */}
+              <div className="mt-8 flex flex-col gap-4 overflow-hidden rounded-2xl border border-[#DFD0B2] bg-[#FAF7F0] p-5 sm:flex-row sm:items-center">
+                <img
+                  src="/images/media/oneindia_tuni.jpg"
+                  alt="OneIndia Telugu civic safety report featuring Dr. Praveen Pullata"
+                  className="h-24 w-full shrink-0 rounded-xl object-cover object-top sm:h-24 sm:w-36"
+                  loading="lazy"
+                />
+                <div>
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                    OneIndia Telugu · 23 Oct 2025
+                  </p>
+                  <p className="mt-1 text-[13.5px] italic leading-relaxed text-[#0B1D3A]">
+                    {lang === 'te'
+                      ? '“రాజకీయాలకు అతీతంగా పరిశీలించండి. ఆంధ్రప్రదేశ్ పౌరునిగా స్పందించాల్సిన సమయం ఇదే.”'
+                      : '“Non-Political and a Responsible Post — please examine this beyond party lines.”'}
+                  </p>
+                  <a
+                    href="https://telugu.oneindia.com/news/andhra-pradesh/survey-expert-praveen-pullata-key-suggestion-to-cm-chandrababu-on-tuni-kandukuru-incidents-457153.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1 text-[12px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
+                  >
+                    <span>{lang === 'te' ? 'పూర్తి కథనం చదవండి' : 'Read OneIndia report'}</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <Link
+                  to={localePath('/contact?scope=founder-briefing')}
+                  className="inline-flex items-center gap-2 rounded-[8px] bg-[#0B1D3A] px-6 py-3.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#142C52]"
+                >
+                  <span>{lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#CFA962]" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Interactive 5 Strategic Lenses + 5-Tier Intelligence Stack */}
       <section className="border-b border-[#E2E5EC] bg-[#F7F6F3] py-16 lg:py-20">
         <div className="rise-container">
@@ -115,13 +265,6 @@ export const AboutPage: React.FC = () => {
                 </MaskReveal>
               </h2>
             </div>
-            <Link
-              to={localePath('/founder')}
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
-            >
-              <span>{lang === 'te' ? 'వ్యవస్థాపకుల ప్రొఫైల్' : 'View Founder Profile'}</span>
-              <ArrowRight className="h-4 w-4 text-[#B8924A]" />
-            </Link>
           </div>
 
           <ScrollRuleDraw className="mt-6" tone="gold" />

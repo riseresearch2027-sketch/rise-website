@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Award, CheckCircle2, FileCheck2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, CheckCircle2, FileCheck2, Layers, Target } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { LightboxModal } from '../components/Modals';
+import { SrikakulamGisMap } from '../components/SrikakulamGisMap';
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
 import { VerificationPill } from '../components/VerificationPill';
 import {
   AnimatedMetric,
   ClipReveal,
   MaskReveal,
+  ScrollReveal,
   ScrollRuleDraw,
   ScrollScaleFrame,
   SectionRule,
@@ -18,6 +20,7 @@ import {
 } from '../components/MotionPrimitives';
 import {
   AWARDS_GALLERY,
+  CASE_STUDIES,
   EVIDENCE_PACK_ANNEXURES,
   KEY_METRICS,
   REGIONAL_FOOTPRINT,
@@ -34,20 +37,20 @@ export const TrackRecordPage: React.FC = () => {
   return (
     <div className="bg-white">
       <PageHeader
-        eyebrow={lang === 'te' ? 'ఫలితాలు & ట్రాక్ రికార్డ్' : 'Results & Track Record'}
+        eyebrow={lang === 'te' ? 'ఫలితాలు & కేస్ స్టడీస్' : 'Results & Case Studies'}
         title={
           lang === 'te'
-            ? 'రాష్ట్రాల వారీగా ఎన్నికల వ్యూహాత్మక ఫలితాలు'
-            : 'Documented Election Track Record'
+            ? 'ట్రాక్ రికార్డ్ & కేస్ స్టడీస్'
+            : 'Track Record & Case Studies'
         }
         description={
           lang === 'te'
-            ? 'ఆంధ్రప్రదేశ్, తెలంగాణ, తమిళనాడు మరియు కర్ణాటకలలో వ్యూహాత్మక సలహా, సర్వే అంచనాలు మరియు నియోజకవర్గ నిఘా ఫలితాలు.'
-            : 'Headline outcomes and campaign engagement summaries across Andhra Pradesh, Telangana, Tamil Nadu, and Karnataka.'
+            ? 'ఆంధ్రప్రదేశ్, తెలంగాణ, తమిళనాడు, కర్ణాటక, ఢిల్లీ & మహారాష్ట్రలలో ఎన్నికల ఫలితాలు మరియు నియోజకవర్గ కేస్ స్టడీస్.'
+            : 'Documented election outcomes and constituency case studies across Andhra Pradesh, Telangana, Tamil Nadu, Karnataka, Delhi & Maharashtra.'
         }
         breadcrumb={lang === 'te' ? 'ట్రాక్ రికార్డ్' : 'Track Record'}
-        ctaLabel={lang === 'te' ? 'ఆధారాల నివేదిక కోరండి' : 'Request Evidence Pack'}
-        ctaTo="/contact?scope=evidence-pack"
+        ctaLabel={lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}
+        ctaTo="/contact"
       />
 
       {/* Five Headline Cards */}
@@ -226,13 +229,6 @@ export const TrackRecordPage: React.FC = () => {
               <span>{lang === 'te' ? 'ప్రజా రికార్డు & ప్రభావం' : 'Public Record & Impact'}</span>
               <ArrowRight className="h-4 w-4 text-[#B8924A]" />
             </Link>
-            <Link
-              to={localePath('/case-studies')}
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
-            >
-              <span>{lang === 'te' ? 'వివరణాత్మక కేస్ స్టడీస్' : 'Inspect Case Studies'}</span>
-              <ArrowRight className="h-4 w-4 text-[#B8924A]" />
-            </Link>
           </div>
 
           <ScrollRuleDraw className="mt-6" tone="gold" />
@@ -383,6 +379,134 @@ export const TrackRecordPage: React.FC = () => {
           </StaggerGroup>
         </div>
       </section>
+      {/* Merged Case Studies Section (#case-studies) */}
+      <section id="case-studies" className="scroll-mt-28 border-t border-[#E2E5EC] bg-white py-16 lg:py-20">
+        <div className="rise-container">
+          <div className="flex items-center gap-2.5">
+            <SectionRule />
+            <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+              {lang === 'te' ? 'కేస్ స్టడీస్' : 'Case Studies'}
+            </span>
+          </div>
+          <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A] sm:text-[34px]">
+            <MaskReveal>
+              {lang === 'te'
+                ? 'సవాలు నుండి వ్యూహాత్మక ఫలితం వరకు'
+                : 'Field Research in Action'}
+            </MaskReveal>
+          </h2>
+          <p className="mt-2 max-w-2xl text-[15px] text-[#5D6675]">
+            {lang === 'te'
+              ? 'ఎంపిక చేసిన అసెంబ్లీ నియోజకవర్గాలు మరియు జిల్లా స్థాయి అధ్యయనాలలో RISE పని విధానం.'
+              : 'Challenge, approach, and outcomes from selected constituency and district-level projects.'}
+          </p>
+
+          <ScrollRuleDraw className="mt-6" tone="gold" />
+
+          <div className="mt-8 space-y-12">
+            {CASE_STUDIES.map((cs) => (
+              <ScrollReveal key={cs.id} y={20}>
+                <SpotlightCard className="overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow">
+                  <article>
+                    <div className="grid lg:grid-cols-12">
+                      <div className="rise-navy-grid flex flex-col justify-start gap-6 bg-[#0B1D3A] p-7 text-white lg:col-span-4 lg:p-9">
+                        <div>
+                          <span className="inline-flex items-center rounded-full border border-[#CFA962]/35 bg-[#CFA962]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#E5CB92]">
+                            {pick(cs.tag, lang)}
+                          </span>
+                          <h3 className="mt-4 text-[24px] font-bold leading-snug text-white">
+                            {pick(cs.title, lang)}
+                          </h3>
+                          <p className="mt-2 font-mono text-[12px] text-white/70">
+                            {cs.year}
+                          </p>
+                        </div>
+
+                        <div className="rounded-xl border border-[#CFA962]/40 bg-[#071326]/80 p-5">
+                          <p className="text-[38px] font-bold leading-none tracking-tight text-[#CFA962]">
+                            {cs.metric}
+                            <VerificationMark active={cs.needsVerification} />
+                          </p>
+                          <p className="mt-2 text-[13px] font-medium text-white/85">
+                            {pick(cs.metricLabel, lang)}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col justify-between p-7 lg:col-span-8 lg:p-9">
+                        <div className="grid gap-5 md:grid-cols-3">
+                          <div className="rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-5">
+                            <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                              <Target className="h-4 w-4" />
+                              <span>{lang === 'te' ? 'సవాలు' : 'Challenge'}</span>
+                            </div>
+                            <p className="mt-3 text-[14px] leading-[1.68] text-[#3C434F]">
+                              {pick(cs.challenge, lang)}
+                            </p>
+                          </div>
+
+                          <div className="rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-5">
+                            <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0B1D3A]">
+                              <Layers className="h-4 w-4 text-[#B8924A]" />
+                              <span>{lang === 'te' ? 'విధానం' : 'Approach'}</span>
+                            </div>
+                            <p className="mt-3 text-[14px] leading-[1.68] text-[#3C434F]">
+                              {pick(cs.approach, lang)}
+                            </p>
+                          </div>
+
+                          <div className="rounded-xl border border-[#DFD0B2] bg-[#F5EFE3]/65 p-5">
+                            <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0B1D3A]">
+                              <CheckCircle2 className="h-4 w-4 text-[#B8924A]" />
+                              <span>{lang === 'te' ? 'ఫలితం' : 'Outcome'}</span>
+                            </div>
+                            <p className="mt-3 text-[14px] font-medium leading-[1.68] text-[#1C1F24]">
+                              {pick(cs.outcome, lang)}
+                              <VerificationMark active={cs.needsVerification} />
+                            </p>
+                          </div>
+                        </div>
+
+                        {cs.sources && cs.sources.length > 0 && (
+                          <div className="mt-6 flex flex-wrap items-center gap-2 rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] px-4 py-3">
+                            <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0B1D3A]">
+                              {lang === 'te' ? 'పబ్లిక్ మూలాలు:' : 'Public Sources:'}
+                            </span>
+                            {cs.sources.map((src) => (
+                              <VerificationPill
+                                key={src.url}
+                                label={src.label}
+                                url={src.url}
+                                tag={src.tag}
+                                tier={src.tier}
+                              />
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {cs.id === 'srikakulam-pilot' && (
+                      <div className="border-t border-[#E2E5EC] bg-[#F7F6F3] p-6 sm:p-8 lg:p-9">
+                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                          <p className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0B1D3A]">
+                            <span className="h-[2px] w-5 bg-[#B8924A]" />
+                            {lang === 'te'
+                              ? 'శ్రీకాకుళం జిల్లా ఇంటరాక్టివ్ GIS మ్యాప్'
+                              : 'Interactive Srikakulam District GIS Map'}
+                          </p>
+                        </div>
+                        <SrikakulamGisMap />
+                      </div>
+                    )}
+                  </article>
+                </SpotlightCard>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <LightboxModal
         photos={AWARDS_GALLERY}
         activeIndex={lightboxIdx}

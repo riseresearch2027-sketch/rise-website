@@ -369,7 +369,7 @@ export const HomePage: React.FC = () => {
                     <ArrowRight className="h-4 w-4 text-[#CFA962]" />
                   </Link>
                   <Link
-                    to={localePath('/founder')}
+                    to={localePath('/about#founder')}
                     className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] transition-colors hover:text-[#B8924A]"
                   >
                     <span>{lang === 'te' ? 'వ్యవస్థాపకుల ప్రొఫైల్' : 'Meet the Founder'}</span>
@@ -793,7 +793,7 @@ export const HomePage: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                to={localePath('/case-studies')}
+                to={localePath('/track-record#case-studies')}
                 className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
               >
                 <span>{lang === 'te' ? 'కేస్ స్టడీస్' : 'Case Studies'}</span>
@@ -908,10 +908,10 @@ export const HomePage: React.FC = () => {
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
                   <Link
-                    to={localePath('/why-rise')}
+                    to={localePath('/services')}
                     className="inline-flex items-center gap-1.5 rounded-[8px] border border-white/25 px-5 py-3.5 text-[14px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-[#CFA962]"
                   >
-                    <span>{lang === 'te' ? 'RISE ఎందుకు?' : 'Why Choose RISE'}</span>
+                    <span>{lang === 'te' ? 'మా సేవలు' : 'Our Services'}</span>
                   </Link>
                 </div>
               </div>
