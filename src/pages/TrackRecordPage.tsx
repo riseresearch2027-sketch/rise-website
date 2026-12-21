@@ -41,8 +41,8 @@ export const TrackRecordPage: React.FC = () => {
         }
         description={
           lang === 'te'
-            ? 'ఆంధ్రప్రదేశ్, తెలంగాణ మరియు కర్ణాటకలలో వ్యూహాత్మక సలహా, సర్వే అంచనాలు మరియు నియోజకవర్గ నిఘా ఫలితాలు.'
-            : 'Headline outcomes and campaign engagement summaries across Andhra Pradesh, Telangana, and Karnataka.'
+            ? 'ఆంధ్రప్రదేశ్, తెలంగాణ, తమిళనాడు మరియు కర్ణాటకలలో వ్యూహాత్మక సలహా, సర్వే అంచనాలు మరియు నియోజకవర్గ నిఘా ఫలితాలు.'
+            : 'Headline outcomes and campaign engagement summaries across Andhra Pradesh, Telangana, Tamil Nadu, and Karnataka.'
         }
         breadcrumb={lang === 'te' ? 'ట్రాక్ రికార్డ్' : 'Track Record'}
         ctaLabel={lang === 'te' ? 'ఆధారాల నివేదిక కోరండి' : 'Request Evidence Pack'}
@@ -128,11 +128,14 @@ export const TrackRecordPage: React.FC = () => {
                           <Award className="h-3.5 w-3.5" />
                           {photo.date}
                         </span>
-                        <p className="mt-1.5 text-[14px] font-semibold leading-snug text-[#0B1D3A]">
+                        <p className="mt-1.5 text-[14.5px] font-bold leading-snug text-[#0B1D3A]">
                           {pick(photo.caption, lang)}
                         </p>
+                        <p className="mt-1.5 text-[12.5px] leading-[1.58] text-[#5D6675]">
+                          {pick(photo.description, lang)}
+                        </p>
                       </div>
-                      <p className="mt-2 text-[12px] text-[#5D6675]">
+                      <p className="mt-3 border-t border-[#ECEFF4] pt-2 text-[12px] font-medium text-[#5D6675]">
                         {pick(photo.location, lang)}
                       </p>
                     </div>

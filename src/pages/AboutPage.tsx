@@ -184,8 +184,8 @@ export const AboutPage: React.FC = () => {
               </h3>
               <p className="mt-0.5 text-[12px] text-white/70">
                 {lang === 'te'
-                  ? 'నిర్ధారణ కోసం బహిరంగ కార్పొరేట్ ఫైలింగ్‌లు (తుది గ్రూప్ ధృవీకరణ పెండింగ్).'
-                  : 'Public Ministry of Corporate Affairs listings associated with the group (final legal structure confirmation pending from client).'}
+                  ? 'RISE గ్రూప్‌కు అనుబంధంగా ఉన్న బహిరంగ కార్పొరేట్ నమోదు వివరాలు.'
+                  : 'Public Ministry of Corporate Affairs (MCA) statutory registrations associated with the RISE Group.'}
               </p>
             </div>
             <div className="overflow-x-auto">

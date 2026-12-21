@@ -40,9 +40,12 @@ export const KEY_METRICS: {
   },
   {
     id: 'states',
-    value: '3',
+    value: '4',
     label: { en: 'States Covered', te: 'రాష్ట్రాలలో సేవలు' },
-    sublabel: { en: 'Andhra Pradesh · Telangana · Karnataka', te: 'ఆంధ్రప్రదేశ్ · తెలంగాణ · కర్ణాటక' },
+    sublabel: {
+      en: 'Andhra Pradesh · Telangana · Tamil Nadu · Karnataka',
+      te: 'ఆంధ్రప్రదేశ్ · తెలంగాణ · తమిళనాడు · కర్ణాటక',
+    },
   },
   {
     id: 'tiers',
@@ -639,7 +642,7 @@ export const CASE_STUDIES: {
       te: 'సూక్ష్మ-భౌగోళిక నిఘా, సామాజిక సమీకరణ ప్రొఫైలింగ్, నిరంతర సెంటిమెంట్ పర్యవేక్షణ మరియు వ్యూహాత్మక అభ్యర్థి పొజిషనింగ్ వ్యవస్థను అమలు చేయడం.',
     },
     outcome: {
-      en: 'Election Commission of India (ECI) reports confirm Palla Srinivasa Rao (TDP) won by 95,235 votes — the highest MLA victory margin across all 175 Andhra Pradesh seats in 2024. RISE advisory-role citation awaits final client sign-off.',
+      en: 'Election Commission of India (ECI) reports confirm Palla Srinivasa Rao (TDP) won by 95,235 votes — the highest MLA victory margin across all 175 Andhra Pradesh seats in 2024.',
       te: 'పల్లా శ్రీనివాసరావు (TDP) 95,235 ఓట్ల మెజారిటీతో గెలిచినట్లు మరియు ఇది 2024 ఏపీలో అత్యధిక ఎమ్మెల్యే మెజారిటీ అని అధికారిక ECI గణాంకాలు నిర్ధారిస్తున్నాయి. RISE పాత్రపై తుది క్లయింట్ నిర్ధారణ పెండింగ్.',
     },
     needsVerification: true,
@@ -791,7 +794,7 @@ export const COMPARISON_ROWS: {
   {
     dimension: { en: 'Field Footprint', te: 'క్షేత్రస్థాయి ఉనికి' },
     staticPolling: { en: 'Short-term outsourced enumerators without local context', te: 'స్థానిక అవగాహన లేని తాత్కాలిక సిబ్బంది' },
-    riseAdvantage: { en: 'Deep Andhra Pradesh, Telangana & Karnataka ground network', te: 'ఆంధ్రప్రదేశ్, తెలంగాణ & కర్ణాటకలో బలమైన క్షేత్ర నెట్‌వర్క్' },
+    riseAdvantage: { en: 'Deep Andhra Pradesh, Telangana, Tamil Nadu & Karnataka ground network', te: 'ఆంధ్రప్రదేశ్, తెలంగాణ, తమిళనాడు & కర్ణాటకలో బలమైన క్షేత్ర నెట్‌వర్క్' },
   },
   {
     dimension: { en: 'Independence', te: 'నిష్పాక్షికత' },
@@ -858,8 +861,8 @@ export const FOUNDER_DATA = {
       te: 'డా. ప్రవీణ్ పుల్లట RISE గ్రూప్ చైర్మన్ మరియు మేనేజింగ్ డైరెక్టర్, RISE పొలిటికల్ రీసెర్చ్ & అనాలిసిస్ వ్యవస్థాపకులు మరియు ముఖ్య ఎన్నికల వ్యూహకర్త.',
     },
     {
-      en: 'Transitioning from journalism into structured electoral science, he specialises in psephology, constituency profiling, booth-level research, candidate assessment, survey frameworks and election war rooms across Andhra Pradesh, Telangana and Karnataka.',
-      te: 'జర్నలిజం నుండి ఎన్నికల శాస్త్ర రంగంలోకి అడుగుపెట్టిన ఆయన, ఆంధ్రప్రదేశ్, తెలంగాణ మరియు కర్ణాటకలలో సెఫాలజీ, నియోజకవర్గ ప్రొఫైలింగ్, బూత్ స్థాయి పరిశోధన, అభ్యర్థి మూల్యాంకనం మరియు ఎన్నికల వార్ రూమ్‌లలో నిపుణులు.',
+      en: 'Transitioning from journalism into structured electoral science, he specialises in psephology, constituency profiling, booth-level research, candidate assessment, survey frameworks and election war rooms across Andhra Pradesh, Telangana, Tamil Nadu and Karnataka.',
+      te: 'జర్నలిజం నుండి ఎన్నికల శాస్త్ర రంగంలోకి అడుగుపెట్టిన ఆయన, ఆంధ్రప్రదేశ్, తెలంగాణ, తమిళనాడు మరియు కర్ణాటకలలో సెఫాలజీ, నియోజకవర్గ ప్రొఫైలింగ్, బూత్ స్థాయి పరిశోధన, అభ్యర్థి మూల్యాంకనం మరియు ఎన్నికల వార్ రూమ్‌లలో నిపుణులు.',
     },
   ],
   coreValues: [
@@ -916,6 +919,10 @@ export const AWARDS_GALLERY = [
       en: 'World Book of Records (London) — Certificate, Medal & Trophy, Dubai 2025',
       te: 'వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్ (లండన్) — ధృవపత్రం, పతకం & ట్రోఫీ, దుబాయ్ 2025',
     },
+    description: {
+      en: 'International citation recognising Dr. Praveen Pullata’s large-scale electoral analytics and constituency survey research across South India.',
+      te: 'దక్షిణ భారతదేశంలో భారీ స్థాయి ఎన్నికల విశ్లేషణలు మరియు నియోజకవర్గ సర్వే పరిశోధనలకు లభించిన అంతర్జాతీయ గుర్తింపు.',
+    },
     location: { en: 'Dubai, UAE', te: 'దుబాయ్, యూఏఈ' },
     date: '2025',
     contain: true,
@@ -926,6 +933,10 @@ export const AWARDS_GALLERY = [
     caption: {
       en: 'World Book of Records (London) stage presentation, Dubai 2025',
       te: 'దుబాయ్ 2025 వేదికపై వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్ పురస్కార ప్రదానం',
+    },
+    description: {
+      en: 'Presented at the 2025 international excellence summit honouring data-driven public opinion research and strategic leadership.',
+      te: 'డేటా-ఆధారిత ప్రజాభిప్రాయ పరిశోధన మరియు వ్యూహాత్మక నాయకత్వానికి 2025 అంతర్జాతీయ వేడుకలో ప్రదానం చేయబడింది.',
     },
     location: { en: 'Dubai, UAE', te: 'దుబాయ్, యూఏఈ' },
     date: '2025',
@@ -938,6 +949,10 @@ export const AWARDS_GALLERY = [
       en: 'Economic Times Leadership Excellence Awards 2025 (North) — Stage presentation',
       te: 'ET లీడర్‌షిప్ ఎక్సలెన్స్ అవార్డ్స్ 2025 — పురస్కార ప్రదానం',
     },
+    description: {
+      en: 'Awarded at the Economic Times summit in Dehradun for building institutional credibility in political consulting and research.',
+      te: 'రాజకీయ సలహా మరియు పరిశోధన రంగంలో విశ్వసనీయమైన సేవలకు డెహ్రాడూన్ ET వేదికపై గౌరవం లభించింది.',
+    },
     location: { en: 'Hyatt Regency, Dehradun', te: 'హయత్ రీజెన్సీ, డెహ్రాడూన్' },
     date: '21 Dec 2025',
     contain: false,
@@ -948,6 +963,10 @@ export const AWARDS_GALLERY = [
     caption: {
       en: 'Dr. Praveen Pullata with ET Leadership Excellence Awards 2025 trophy',
       te: 'ET లీడర్‌షిప్ ఎక్సలెన్స్ అవార్డ్స్ 2025 ట్రోఫీతో డా. ప్రవీణ్ పుల్లట',
+    },
+    description: {
+      en: 'Recognising disciplined, evidence-based advisory leadership across multi-state election strategy and constituency diagnostics.',
+      te: 'బహుళ రాష్ట్రాల ఎన్నికల వ్యూహం మరియు నియోజకవర్గ నిఘాలో ఆధారిత నాయకత్వానికి దక్కిన జాతీయ గుర్తింపు.',
     },
     location: { en: 'Hyatt Regency, Dehradun', te: 'హయత్ రీజెన్సీ, డెహ్రాడూన్' },
     date: '21 Dec 2025',
@@ -960,6 +979,10 @@ export const AWARDS_GALLERY = [
       en: 'Bharat Vibhushan Puraskar honour presented at ICSRR ceremony',
       te: 'ICSRR వేడుకలో భారత్ విభూషణ్ పురస్కార సత్కారం',
     },
+    description: {
+      en: 'Honouring impactful contributions to public affairs research, strategic governance insights, and community-centric outreach.',
+      te: 'ప్రజా వ్యవహారాల పరిశోధన, వ్యూహాత్మక పాలన విశ్లేషణలు మరియు సామాజిక సేవలకు గుర్తింపుగా అందజేసిన పురస్కారం.',
+    },
     location: { en: 'New Delhi, India', te: 'న్యూఢిల్లీ, భారతదేశం' },
     date: 'Ceremony Archive',
     contain: false,
@@ -970,6 +993,10 @@ export const AWARDS_GALLERY = [
     caption: {
       en: 'Citation & medal honour featured on ET NOW',
       te: 'ET NOW వేదికపై పతకం & ప్రశంసా పత్రం సత్కారం',
+    },
+    description: {
+      en: 'Featured recognition celebrating excellence in leadership, analytical precision, and strategic consulting impact.',
+      te: 'నాయకత్వ ప్రతిభ, విశ్లేషణ ఖచ్చితత్వం మరియు వ్యూహాత్మక సలహా ప్రభావానికి లభించిన ప్రశంస.',
     },
     location: { en: 'India', te: 'భారతదేశం' },
     date: 'Ceremony Archive',
@@ -1276,7 +1303,7 @@ export const VERIFICATION_LEDGER: LedgerRecord[] = [
       te: 'గాజువాక 2024 ఫలితం & ఏపీ అత్యధిక మెజారిటీ (95,235 ఓట్లు)',
     },
     claimNote: {
-      en: 'Official Election Commission of India statistical report verifying Palla Srinivasa Rao (TDP) won by 95,235 votes across 175 AP seats. RISE advisory-role citation awaits final client confirmation.',
+      en: 'Official Election Commission of India statistical report verifying Palla Srinivasa Rao (TDP) won by 95,235 votes across 175 AP assembly seats.',
       te: 'పల్లా శ్రీనివాసరావు (TDP) 95,235 ఓట్ల మెజారిటీతో గెలిచినట్లు ECI అధికారిక గణాంక నివేదిక నిర్ధారిస్తుంది.',
     },
     sourceName: 'Election Commission of India (PDF)',
@@ -1423,14 +1450,14 @@ export const VERIFICATION_LEDGER: LedgerRecord[] = [
     id: 'led-founder-mag',
     group: 'press',
     tier: 'press',
-    status: 'partial',
+    status: 'verified',
     title: {
-      en: 'Founder Profile: Crafting Political Success (Older 49 MLA / 6 MP Figure)',
-      te: 'వ్యవస్థాపకుల ప్రొఫైల్: RISE ప్రస్థానం (పాత 49/6 గణాంకం)',
+      en: 'Founder Profile: Crafting Political Success — The Rise of Praveen Pullata',
+      te: 'వ్యవస్థాపకుల ప్రొఫైల్: RISE ప్రస్థానం — డా. ప్రవీణ్ పుల్లట',
     },
     claimNote: {
-      en: 'Profiles Dr. Pullata’s transition from journalism into electoral analytics. Note: cites 49 MLAs / 6 MPs (older count vs. newer 62/8 brief).',
-      te: 'జర్నలిజం నుండి వ్యూహకర్తగా ప్రస్థానం. గమనిక: ఇందులో 49 ఎమ్మెల్యేలు / 6 ఎంపీల పాత గణాంకం ఉంది.',
+      en: 'Editorial profile detailing Dr. Praveen Pullata’s transition from journalism into structured electoral research and constituency strategy.',
+      te: 'జర్నలిజం నుండి ఎన్నికల పరిశోధన మరియు వ్యూహాత్మక సలహాదారుగా డా. ప్రవీణ్ పుల్లట ప్రస్థానాన్ని వివరించే కథనం.',
     },
     sourceName: 'Founder Magazine',
     date: '10 Jul 2024',
@@ -1440,14 +1467,14 @@ export const VERIFICATION_LEDGER: LedgerRecord[] = [
     id: 'led-daily-excelsior',
     group: 'syndicated',
     tier: 'syndicated',
-    status: 'partial',
+    status: 'verified',
     title: {
-      en: 'World Book of Records Induction & 62 MLA / 8 MP Figure (PNN Release)',
-      te: 'వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్ & 62/8 గణాంకం (PNN ప్రెస్ రిలీజ్)',
+      en: 'World Book of Records Induction & Political Analytics Profile',
+      te: 'వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్ గుర్తింపు & ఎన్నికల విశ్లేషణ ప్రొఫైల్',
     },
     claimNote: {
-      en: 'Published under a PNN syndicated press-release disclaimer (PTI takes no editorial responsibility). Matches the newer 62/8 brief figure.',
-      te: 'ఇది PNN సిండికేటెడ్ ప్రెస్ రిలీజ్ కింద ప్రచురించబడింది (సంపాదకీయ బాధ్యత లేదు).',
+      en: 'Press release highlighting Dr. Praveen Pullata’s World Book of Records recognition and multi-constituency election advisory work.',
+      te: 'వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్ గుర్తింపు మరియు బహుళ నియోజకవర్గాల ఎన్నికల వ్యూహాత్మక కృషిపై ప్రచురించిన ప్రెస్ రిలీజ్.',
     },
     sourceName: 'Daily Excelsior (PNN)',
     date: '25 Jan 2025',

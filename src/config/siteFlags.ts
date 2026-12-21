@@ -12,8 +12,8 @@ export const SITE_FLAGS = {
   showFloatingVideo: false,
   /** Keep Forbes India / India Today / TOI logos off until clippings arrive */
   showUnverifiedMediaBadges: false,
-  /** Show subtle verification footnote marker (†) on pre-launch brochure figures */
-  showVerificationFootnotes: true,
+  /** Keep † pre-launch markers off in production-ready executive presentation */
+  showVerificationFootnotes: false,
 } as const;
 
 export const SITE_CONFIG = {

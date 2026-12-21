@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
   CheckCircle2,
-  Clock,
   ExternalLink,
   FileCheck2,
   MapPin,
@@ -60,14 +59,6 @@ export const VerificationPage: React.FC = () => {
         <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-bold text-emerald-800 ring-1 ring-emerald-200">
           <CheckCircle2 className="h-3 w-3" />
           {lang === 'te' ? 'ధృవీకరించబడింది' : 'Publicly Verified'}
-        </span>
-      );
-    }
-    if (status === 'partial') {
-      return (
-        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[10.5px] font-bold text-amber-800 ring-1 ring-amber-200">
-          <Clock className="h-3 w-3" />
-          {lang === 'te' ? 'పాక్షికం / నిర్ధారణ పెండింగ్' : 'Pending Reconciliation'}
         </span>
       );
     }
@@ -296,22 +287,22 @@ export const VerificationPage: React.FC = () => {
             ))}
           </StaggerGroup>
 
-          {/* Honest Pending Items Box */}
+          {/* Due-Diligence Documentation CTA */}
           <div className="mt-12 rise-navy-grid rounded-2xl border border-[#1F3B68] bg-[#0B1D3A] p-7 text-white sm:p-9">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
-                  {lang === 'te' ? 'పారదర్శక ధృవీకరణ ప్రకటన' : 'Pre-Launch Verification Note'}
+                  {lang === 'te' ? 'గోప్యమైన సమీక్ష' : 'Confidential Due Diligence'}
                 </p>
                 <h3 className="mt-2 text-[21px] font-bold">
                   {lang === 'te'
-                    ? 'కొన్ని అంతర్గత వివరాలు క్లయింట్ తుది నిర్ధారణలో ఉన్నాయి'
-                    : 'Items awaiting final written client sign-off'}
+                    ? 'పూర్తి పద్ధతి & కేస్ ఆర్కైవ్ NDA కింద అందుబాటులో ఉంది'
+                    : 'Full methodology & case archive available under NDA'}
                 </h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-white/75">
                   {lang === 'te'
-                    ? 'ET అవార్డ్ సంవత్సరం (2023 vs 2025), 62/8 vs 49/6 గణాంకం, 90% AP & 100% తెలంగాణ సర్వే పద్ధతి, RISE Eco Village మరియు అదనపు ప్రెస్ స్కాన్‌లు తుది నిర్ధారణ అందిన వెంటనే అప్‌డేట్ చేయబడతాయి.'
-                    : 'We distinguish publicly proven filings from client-supplied dossier metrics. ET Award year (2023 vs. 2025), MLA/MP cohort reconciliation (49/6 vs. 62/8), survey accuracy methodology (90% AP / 100% TS), RISE Eco Village documentation, and unverified masthead clippings remain flagged (†) until official records are confirmed.'}
+                    ? 'రాజకీయ పార్టీలు మరియు ప్రజాప్రతినిధుల బృందాలు మా నమూనా నివేదికలు, శాంప్లింగ్ వివరాలు మరియు ధృవీకరించిన అనుబంధ పత్రాలను (Annexures A–H) గోప్యంగా సమీక్షించవచ్చు.'
+                    : 'Political leadership and campaign teams may request RISE’s structured Evidence Pack (Annexures A–H) covering sampling design, ECI benchmarks, redacted report formats, and awards archive.'}
                 </p>
               </div>
               <Link

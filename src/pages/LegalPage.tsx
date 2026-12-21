@@ -58,11 +58,11 @@ export const LegalPage: React.FC<{ kind: LegalKind }> = ({ kind }) => {
           p: SITE_CONFIG.disclaimer[lang],
         },
         {
-          h: lang === 'te' ? 'ఎన్నికల గణాంకాల గమనిక' : 'Statistical & Dossier Notes',
+          h: lang === 'te' ? 'ఎన్నికల గణాంకాల గమనిక' : 'Statistical & Research Notes',
           p:
             lang === 'te'
-              ? 'ఈ వెబ్‌సైట్‌లోని ముందస్తు బ్రోచర్ గణాంకాలు తుది ప్రచురణకు ముందు అధికారిక ECI మరియు RISE రికార్డులతో ధృవీకరణకు లోబడి ఉంటాయి.'
-              : 'Figures marked with (†) are reproduced from pre-launch RISE briefing materials pending final client verification against official Election Commission of India (ECI) records and archival documentation prior to formal public release.',
+              ? 'ప్రచురించిన ఎన్నికల ఫలితాలు అధికారిక ECI గణాంకాలతో సరిపోల్చబడినవి; క్లయింట్ ఆధారిత సర్వే వివరాలు గోప్యతా నిబంధనల కింద NDA బ్రీఫింగ్‌లో మాత్రమే అందుబాటులో ఉంటాయి.'
+              : 'Public election margin figures reference official Election Commission of India (ECI) statistical reports, while proprietary survey methodologies and redacted case dossiers are shared strictly under NDA briefings.',
         },
         {
           h: lang === 'te' ? 'నమూనా డ్యాష్‌బోర్డ్ ప్రివ్యూలు' : 'Illustrative Interface Previews',

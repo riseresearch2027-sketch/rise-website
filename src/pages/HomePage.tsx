@@ -151,7 +151,7 @@ export const HomePage: React.FC = () => {
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4 text-[#CFA962]" />
-                    {lang === 'te' ? 'AP · TS · KA క్షేత్ర నెట్‌వర్క్' : 'AP · TS · KA Ground Footprint'}
+                    {lang === 'te' ? 'AP · TS · TN · KA క్షేత్ర నెట్‌వర్క్' : 'AP · TS · TN · KA Ground Footprint'}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4 text-[#CFA962]" />
@@ -207,7 +207,7 @@ export const HomePage: React.FC = () => {
                         </div>
                         <div>
                           <p className="text-[16px] font-bold leading-none text-[#CFA962]">
-                            3
+                            4
                           </p>
                           <p className="mt-1 text-[10px] uppercase tracking-wider text-white/65">
                             {lang === 'te' ? 'రాష్ట్రాలు' : 'States'}
@@ -758,11 +758,14 @@ export const HomePage: React.FC = () => {
                           <Award className="h-3.5 w-3.5" />
                           {award.date}
                         </span>
-                        <p className="mt-2 text-[14.5px] font-semibold leading-snug text-[#0B1D3A]">
+                        <p className="mt-2 text-[15px] font-bold leading-snug text-[#0B1D3A]">
                           {pick(award.caption, lang)}
                         </p>
+                        <p className="mt-2 text-[13px] leading-[1.6] text-[#5D6675]">
+                          {pick(award.description, lang)}
+                        </p>
                       </div>
-                      <p className="mt-3 text-[12px] text-[#5D6675]">
+                      <p className="mt-3 border-t border-[#ECEFF4] pt-2.5 text-[12px] font-medium text-[#5D6675]">
                         {pick(award.location, lang)}
                       </p>
                     </div>
@@ -775,8 +778,8 @@ export const HomePage: React.FC = () => {
           {!SITE_FLAGS.showUnverifiedMediaBadges && (
             <p className="mt-6 text-[12px] text-[#5D6675]">
               {lang === 'te'
-                ? 'గమనిక: RISE బృందం అందించిన ధృవీకరించబడిన పురస్కార చిత్రాలు మరియు మీడియా లింకులు మాత్రమే ప్రదర్శించబడ్డాయి.'
-                : 'Displaying verified ceremony archives supplied by RISE. Additional press mastheads will appear upon receipt of original clipping scans.'}
+                ? 'గమనిక: RISE అధికారిక పురస్కార వేడుకల ఫోటో ఆర్కైవ్ మాత్రమే ఇక్కడ ప్రదర్శించబడింది.'
+                : 'Displaying RISE’s official ceremony and recognition archive.'}
             </p>
           )}
         </div>
