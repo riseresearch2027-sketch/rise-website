@@ -17,11 +17,13 @@ import { PageHeader } from '../components/PageHeader';
 import { ScrollScaleFrame, SpotlightCard } from '../components/MotionPrimitives';
 import {
   CAMPAIGN_DESIGN_PILLARS,
+  COMMAND_DIVISIONS,
   ENGAGEMENT_MODES_DATA,
   INTEGRATED_STRATEGY_EQUATION,
   SERVICE_MODULES,
   SURVEY_DIMENSIONS_DATA,
   SURVEY_TYPES_DATA,
+  WAR_ROOM_CADENCE,
   pick,
 } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
@@ -294,29 +296,93 @@ export const ServicesPage: React.FC = () => {
                         </div>
                       )}
 
-                      {/* Module 06 Extra: Campaign Design & Management Capabilities */}
+                      {/* Module 06 Extra: Campaign Design & Management + War-Room Cadence + 5 Divisions */}
                       {mod.id === 'war-room' && (
-                        <div className="border-t border-[#E2E5EC] pt-6 sm:col-span-2">
-                          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
-                            <Target className="h-3.5 w-3.5" />
-                            {lang === 'te'
-                              ? 'ప్రచార రూపకల్పన & నిర్వహణ విభాగాలు'
-                              : 'Campaign Design & Management Capabilities'}
-                          </p>
-                          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                            {CAMPAIGN_DESIGN_PILLARS.map((cap) => (
-                              <div
-                                key={cap.id}
-                                className="rounded-lg border border-[#DCE1EA] bg-[#F7F6F3] p-3.5"
-                              >
-                                <p className="text-[13px] font-bold text-[#0B1D3A]">
-                                  {pick(cap.title, lang)}
-                                </p>
-                                <p className="mt-1 text-[12px] leading-snug text-[#5D6675]">
-                                  {pick(cap.desc, lang)}
-                                </p>
-                              </div>
-                            ))}
+                        <div className="space-y-6 border-t border-[#E2E5EC] pt-6 sm:col-span-2">
+                          <div>
+                            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                              <Target className="h-3.5 w-3.5" />
+                              {lang === 'te'
+                                ? 'ప్రచార రూపకల్పన & నిర్వహణ విభాగాలు'
+                                : 'Campaign Design & Management Capabilities'}
+                            </p>
+                            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                              {CAMPAIGN_DESIGN_PILLARS.map((cap) => (
+                                <div
+                                  key={cap.id}
+                                  className="rounded-lg border border-[#DCE1EA] bg-[#F7F6F3] p-3.5"
+                                >
+                                  <p className="text-[13px] font-bold text-[#0B1D3A]">
+                                    {pick(cap.title, lang)}
+                                  </p>
+                                  <p className="mt-1 text-[12px] leading-snug text-[#5D6675]">
+                                    {pick(cap.desc, lang)}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Daily / Weekly / Monthly Operations Cadence */}
+                          <div className="rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] p-5">
+                            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B1D3A]">
+                              {lang === 'te'
+                                ? 'వార్-రూమ్ కార్యకలాప క్యాలెండర్ (రోజువారీ / వారపు / నెలవారీ)'
+                                : 'Election War-Room Cadence (Daily · Weekly · Monthly)'}
+                            </p>
+                            <div className="mt-3.5 grid gap-3 md:grid-cols-3">
+                              {WAR_ROOM_CADENCE.map((tier) => (
+                                <div
+                                  key={tier.id}
+                                  className="rounded-lg border border-[#DCE1EA] bg-white p-4"
+                                >
+                                  <span className="inline-block rounded-full bg-[#0B1D3A] px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-[#E5CB92]">
+                                    {pick(tier.frequency, lang)}
+                                  </span>
+                                  <p className="mt-2.5 text-[13.5px] font-bold text-[#0B1D3A]">
+                                    {pick(tier.label, lang)}
+                                  </p>
+                                  <ul className="mt-2 space-y-1.5">
+                                    {tier.items.map((it) => (
+                                      <li
+                                        key={it.en}
+                                        className="flex items-start gap-1.5 text-[12px] leading-snug text-[#3C434F]"
+                                      >
+                                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B8924A]" />
+                                        <span>{pick(it, lang)}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* 5 Command Centre Divisions */}
+                          <div>
+                            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                              {lang === 'te'
+                                ? '5 కమాండ్ సెంటర్ విభాగాలు'
+                                : 'Five Command Centre Divisions'}
+                            </p>
+                            <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+                              {COMMAND_DIVISIONS.map((div) => (
+                                <div
+                                  key={div.code}
+                                  className="rounded-lg border border-[#1F3B68] bg-[#0B1D3A] p-3 text-white"
+                                >
+                                  <span className="font-mono text-[10.5px] font-bold text-[#CFA962]">
+                                    {div.code}
+                                  </span>
+                                  <p className="mt-1 text-[12.5px] font-bold leading-snug text-white">
+                                    {pick(div.title, lang)}
+                                  </p>
+                                  <p className="mt-1 text-[11px] leading-snug text-white/75">
+                                    {pick(div.role, lang)}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
                           </div>
                         </div>
                       )}

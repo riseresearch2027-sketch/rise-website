@@ -2020,3 +2020,161 @@ export const STRATEGIC_OUTCOMES_DATA: {
     },
   },
 ];
+
+/** Phase 3 — Daily / Weekly / Monthly War-Room Operations Matrix */
+export const WAR_ROOM_CADENCE: {
+  id: string;
+  frequency: BiText;
+  label: BiText;
+  items: BiText[];
+}[] = [
+  {
+    id: 'daily',
+    frequency: { en: 'Daily', te: 'రోజువారీ' },
+    label: { en: 'Morning Pulse & Rapid Response', te: 'ఉదయపు సమీక్ష & తక్షణ స్పందన' },
+    items: [
+      { en: 'Local news, social & opposition alerts', te: 'స్థానిక వార్తలు, సోషల్ & ప్రత్యర్థి అలర్ట్‌లు' },
+      { en: 'Ground-team activity & booth feedback', te: 'క్షేత్ర బృందాల పనితీరు & బూత్ ఫీడ్‌బ్యాక్' },
+      { en: '1-page leadership briefing memo', te: '1-పేజీ నాయకత్వ బ్రీఫింగ్ మెమో' },
+    ],
+  },
+  {
+    id: 'weekly',
+    frequency: { en: 'Weekly', te: 'వారపు' },
+    label: { en: 'Tracking & Resource Allocation', te: 'ట్రాకింగ్ & వనరుల సమీక్ష' },
+    items: [
+      { en: 'Issue heat movement & sentiment trend', te: 'సమస్యల తీవ్రత & సెంటిమెంట్ మార్పులు' },
+      { en: 'Mandal & cluster effectiveness review', te: 'మండలం & క్లస్టర్ ప్రభావ సమీక్ష' },
+      { en: 'Tour & outreach priority updates', te: 'పర్యటన & ప్రచార ప్రాధాన్యతల నవీకరణ' },
+    ],
+  },
+  {
+    id: 'monthly',
+    frequency: { en: 'Monthly', te: 'నెలవారీ' },
+    label: { en: 'Strategic Recalibration', te: 'వ్యూహాత్మక సవరణ' },
+    items: [
+      { en: 'Full voter mood & acceptability wave', te: 'పూర్తి స్థాయి ఓటర్ మూడ్ & ఆమోదయోగ్యత సర్వే' },
+      { en: 'Alliance & opponent scenario refresh', te: 'పొత్తులు & ప్రత్యర్థి సమీకరణాల సమీక్ష' },
+      { en: 'Updated roadmap & budget focus', te: 'నవీకరించిన రోడ్‌మ్యాప్ & వనరుల ప్రణాళిక' },
+    ],
+  },
+];
+
+/** Phase 3 — Five Command Centre Divisions (from RISE Dossier) */
+export const COMMAND_DIVISIONS: {
+  code: string;
+  title: BiText;
+  role: BiText;
+}[] = [
+  {
+    code: '01',
+    title: { en: 'Data & Psephology', te: 'డేటా & ఎన్నికల గణాంకాలు' },
+    role: { en: 'GIS maps, MRP models & booth math', te: 'GIS మ్యాప్‌లు, MRP & బూత్ విశ్లేషణ' },
+  },
+  {
+    code: '02',
+    title: { en: 'Field Research', te: 'క్షేత్రస్థాయి పరిశోధన' },
+    role: { en: 'CAPI surveys, audits & ground checks', te: 'CAPI సర్వేలు, ఆడిట్‌లు & క్షేత్ర తనిఖీలు' },
+  },
+  {
+    code: '03',
+    title: { en: 'Political Analysis', te: 'రాజకీయ విశ్లేషణ' },
+    role: { en: 'Alliances, coalitions & opponent tracking', te: 'పొత్తులు, సమీకరణాలు & ప్రత్యర్థి విశ్లేషణ' },
+  },
+  {
+    code: '04',
+    title: { en: 'Communication', te: 'కమ్యూనికేషన్' },
+    role: { en: 'Narratives, issues & digital listening', te: 'కథనం, సమస్యలు & డిజిటల్ విశ్లేషణ' },
+  },
+  {
+    code: '05',
+    title: { en: 'War Room', te: 'వార్ రూమ్' },
+    role: { en: 'Daily ops, escalations & coordination', te: 'రోజువారీ పర్యవేక్షణ & సమన్వయం' },
+  },
+];
+
+/** Phase 3 — Structured Report Evaluation Criteria (MLA / MP / Constituency Tabs) */
+export interface ReportCriteriaTab {
+  id: 'mla' | 'mp' | 'constituency';
+  tabLabel: BiText;
+  title: BiText;
+  subtitle: BiText;
+  cadence: BiText;
+  criteria: {
+    title: BiText;
+    desc: BiText;
+  }[];
+}
+
+export const REPORT_CRITERIA_TABS: ReportCriteriaTab[] = [
+  {
+    id: 'mla',
+    tabLabel: { en: 'MLA Performance Report', te: 'ఎమ్మెల్యే పనితీరు నివేదిక' },
+    title: { en: 'MLA Performance Audit Framework', te: 'ఎమ్మెల్యే పనితీరు మూల్యాంకన విధానం' },
+    subtitle: {
+      en: 'Six objective dimensions used to assess sitting MLAs and ticket prospects before anti-incumbency hardens.',
+      te: 'సిట్టింగ్ ఎమ్మెల్యేలు మరియు ఆశావహుల పనితీరును నిష్పాక్షికంగా కొలిచే ఆరు కీలక ప్రమాణాలు.',
+    },
+    cadence: { en: 'Quarterly / Pre-Nomination', te: 'త్రైమాసిక / టికెట్ ఎంపికకు ముందు' },
+    criteria: [
+      { title: { en: 'Public Accessibility', te: 'ప్రజలకు అందుబాటు' }, desc: { en: 'Ease of meeting, responsiveness & grievance follow-up.', te: 'కలుసుకునే సౌలభ్యం, స్పందన & ఫిర్యాదుల పరిష్కారం.' } },
+      { title: { en: 'Welfare & Scheme Delivery', te: 'సంక్షేమ పథకాల అమలు' }, desc: { en: 'Ground reach, fairness & beneficiary satisfaction scores.', te: 'పథకాల విస్తరణ, పారదర్శకత & లబ్ధిదారుల సంతృప్తి.' } },
+      { title: { en: 'Constituency Presence', te: 'నియోజకవర్గ పర్యటనలు' }, desc: { en: 'Mandal, ward & village visit regularity and visibility.', te: 'మండలం, వార్డు & గ్రామ స్థాయి పర్యటనల క్రమబద్ధత.' } },
+      { title: { en: 'Cadre & Organization Reach', te: 'క్యాడర్ & సంస్థాగత పట్టు' }, desc: { en: 'Booth-committee strength, unity & volunteer morale.', te: 'బూత్ కమిటీల బలం, ఐక్యత & వాలంటీర్ల ఉత్సాహం.' } },
+      { title: { en: 'Local Issue Resolution', te: 'స్థానిక సమస్యల పరిష్కారం' }, desc: { en: 'Progress on roads, water, jobs & civic infrastructure.', te: 'రోడ్లు, నీరు, ఉపాధి & మౌలిక సదుపాయాల పురోగతి.' } },
+      { title: { en: 'Re-Election Risk Index', te: 'పునఃఎన్నిక రిస్క్ సూచీ' }, desc: { en: 'Net acceptability vs. top opposition contender by cluster.', te: 'ప్రతిపక్ష అభ్యర్థితో పోలిస్తే ఆమోదయోగ్యత & రిస్క్ అంచనా.' } },
+    ],
+  },
+  {
+    id: 'mp',
+    tabLabel: { en: 'MP Performance Report', te: 'ఎంపీ పనితీరు నివేదిక' },
+    title: { en: 'Parliamentary (MP) Audit Framework', te: 'పార్లమెంట్ (ఎంపీ) పనితీరు మూల్యాంకనం' },
+    subtitle: {
+      en: 'Evaluates parliamentary effectiveness alongside multi-assembly segment strength across the entire Lok Sabha seat.',
+      te: 'లోక్‌సభ పరిధిలోని అన్ని అసెంబ్లీ సెగ్మెంట్లలో పార్లమెంట్ పనితీరు మరియు సంస్థాగత బలం సమీక్ష.',
+    },
+    cadence: { en: 'Half-Yearly / Pre-Election', te: 'అర్ధవార్షిక / ఎన్నికల ముందు' },
+    criteria: [
+      { title: { en: 'Segment-Wise Recall', te: 'సెగ్మెంట్ వారీ గుర్తింపు' }, desc: { en: 'Name recognition across all 7 assembly segments.', te: 'అన్ని అసెంబ్లీ సెగ్మెంట్లలో ఓటర్ల గుర్తింపు స్థాయి.' } },
+      { title: { en: 'Central Schemes & Projects', te: 'కేంద్ర పథకాలు & ప్రాజెక్టులు' }, desc: { en: 'Highways, rail, industry & MPLADS impact perception.', te: 'రహదారులు, రైల్వే, పరిశ్రమలు & ఎంపీ నిధుల ప్రభావం.' } },
+      { title: { en: 'Parliamentary Visibility', te: 'పార్లమెంట్ ప్రాతినిధ్యం' }, desc: { en: 'Debates, questions & regional advocacy carried to Delhi.', te: 'సభలో చర్చలు, ప్రశ్నలు & ప్రాంతీయ సమస్యల ప్రస్తావన.' } },
+      { title: { en: 'MLA & Cadre Coordination', te: 'ఎమ్మెల్యేలు & క్యాడర్ సమన్వయం' }, desc: { en: 'Alignment across assembly leads and alliance partners.', te: 'అసెంబ్లీ నేతలు మరియు కూటమి భాగస్వాములతో సమన్వయం.' } },
+      { title: { en: 'Regional Coalition Sentiment', te: 'సామాజిక కూటమి మనోభావం' }, desc: { en: 'Cross-district demographic pull and urban-rural swing.', te: 'పట్టణ-గ్రామీణ స్వింగ్ & వివిధ వర్గాల మద్దతు ధోరణి.' } },
+      { title: { en: 'Media & State Stature', te: 'మీడియా & రాష్ట్ర స్థాయి ఇమేజ్' }, desc: { en: 'Credibility index, narrative ownership & opponent gap.', te: 'విశ్వసనీయత, కథన బలం & ప్రత్యర్థిపై ఆధిక్యం.' } },
+    ],
+  },
+  {
+    id: 'constituency',
+    tabLabel: { en: 'Constituency Election Report', te: 'నియోజకవర్గ ఎన్నికల నివేదిక' },
+    title: { en: 'Full Constituency Blueprint Report', te: 'పూర్తి నియోజకవర్గ ఎన్నికల బ్లూప్రింట్' },
+    subtitle: {
+      en: 'An end-to-end battleground dossier giving candidates and party war rooms one clear winning roadmap.',
+      te: 'అభ్యర్థులు మరియు వార్-రూమ్‌లకు ఒకే స్పష్టమైన గెలుపు రోడ్‌మ్యాప్ ఇచ్చే పూర్తి నియోజకవర్గ నివేదిక.',
+    },
+    cadence: { en: 'Baseline & Election Cycle', te: 'బేస్‌లైన్ & ఎన్నికల చక్రం' },
+    criteria: [
+      { title: { en: 'Historical Booth Math', te: 'గత బూత్ గణాంకాలు' }, desc: { en: 'Multi-cycle vote share, turnout & winning margin clusters.', te: 'గత ఎన్నికల ఓటు శాతం, పోలింగ్ & మెజారిటీ క్లస్టర్లు.' } },
+      { title: { en: 'Demographic Coalition Map', te: 'సామాజిక సమీకరణ మ్యాప్' }, desc: { en: 'Caste, age, gender & occupational bloc weightings.', te: 'సామాజిక, వయస్సు, మహిళా & వృత్తి వర్గాల బలాబలాలు.' } },
+      { title: { en: 'Top Hyper-Local Issues', te: 'కీలక స్థానిక సమస్యలు' }, desc: { en: 'Ward-by-ward grievance rankings driving voter switch.', te: 'ఓట్ల మార్పును నిర్ణయించే వార్డు స్థాయి సమస్యల ర్యాంకింగ్.' } },
+      { title: { en: 'Swing & Safe Zone Tiers', te: 'స్వింగ్ & సేఫ్ జోన్ వర్గీకరణ' }, desc: { en: 'GIS-coded Green / Amber / Red booth priorities.', te: 'GIS ఆధారిత గ్రీన్ / ఆంబర్ / రెడ్ బూత్ ప్రాధాన్యతలు.' } },
+      { title: { en: 'Opposition & Rebel Scenarios', te: 'ప్రత్యర్థి & రెబల్ సమీకరణాలు' }, desc: { en: 'Vote-split projections, alliances & factional risk.', te: 'ఓట్ల చీలిక, పొత్తులు & అంతర్గత అసంతృప్తి అంచనాలు.' } },
+      { title: { en: 'Actionable Campaign Plan', te: 'కార్యాచరణ ప్రచార ప్రణాళిక' }, desc: { en: 'Outreach calendar, narrative themes & resource focus.', te: 'ప్రచార క్యాలెండర్, సందేశాలు & వనరుల వినియోగం.' } },
+    ],
+  },
+];
+
+/** Phase 3 — Evidence Pack Annexures (A–H) Shared Under NDA (from RISE Dossier p.11) */
+export const EVIDENCE_PACK_ANNEXURES: {
+  code: string;
+  title: BiText;
+  desc: BiText;
+}[] = [
+  { code: 'A', title: { en: 'Firm & Leadership Brief', te: 'సంస్థ & నాయకత్వ పరిచయం' }, desc: { en: 'Corporate profile, credentials & non-partisan mandate.', te: 'కార్పొరేట్ వివరాలు, అనుభవం & స్వతంత్ర నిబద్ధత.' } },
+  { code: 'B', title: { en: '5-Tier Intelligence Stack', te: '5-స్థాయి నిఘా నిర్మాణం' }, desc: { en: 'State, PC, AC, mandal/booth & sentiment data layers.', te: 'రాష్ట్రం నుండి బూత్ స్థాయి వరకు డేటా లేయర్లు.' } },
+  { code: 'C', title: { en: 'Sampling & Field QA Protocol', te: 'శాంప్లింగ్ & క్షేత్ర QA పద్ధతి' }, desc: { en: 'Kish Grid design, CAPI paradata & audio audit rules.', te: 'కిష్ గ్రిడ్, CAPI పారాడేటా & ఆడియో ఆడిట్ నియమాలు.' } },
+  { code: 'D', title: { en: 'Redacted Sample Reports', te: 'నమూనా నివేదిక ఫార్మాట్లు' }, desc: { en: 'Anonymized MLA, MP & constituency report excerpts.', te: 'అజ్ఞాత ఎమ్మెల్యే, ఎంపీ & నియోజకవర్గ నివేదిక నమూనాలు.' } },
+  { code: 'E', title: { en: 'ECI Benchmark & Case Notes', te: 'ECI బెంచ్‌మార్క్ & కేస్ నోట్స్' }, desc: { en: 'Documented results cross-checked against public filings.', te: 'పబ్లిక్ రికార్డులతో పోల్చిన ఫలితాల వివరాలు.' } },
+  { code: 'F', title: { en: 'War-Room Operations Pack', te: 'వార్-రూమ్ కార్యకలాప ప్యాక్' }, desc: { en: 'Daily/weekly/monthly cadence & 5-division structure.', te: 'రోజువారీ/వారపు/నెలవారీ షెడ్యూల్ & 5 విభాగాలు.' } },
+  { code: 'G', title: { en: 'Honours & Media Archive', te: 'పురస్కారాలు & మీడియా ఆర్కైవ్' }, desc: { en: 'Verified award records & published press clippings.', te: 'ధృవీకరించిన పురస్కారాలు & మీడియా క్లిప్పింగ్స్.' } },
+  { code: 'H', title: { en: 'NDA, Ethics & DPDP Charter', te: 'NDA, నైతికత & DPDP నిబంధనలు' }, desc: { en: 'Confidentiality covenant, data ownership & privacy rules.', te: 'గోప్యతా ఒప్పందం, డేటా యాజమాన్యం & ప్రైవసీ నియమాలు.' } },
+];

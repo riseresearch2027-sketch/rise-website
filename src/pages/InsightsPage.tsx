@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ExternalLink, Info, Mail } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ExternalLink, Info, Mail } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { DecisionProductMockup } from '../components/DecisionProductMockups';
 import { ClippingModal } from '../components/ClippingModal';
@@ -12,14 +12,23 @@ import {
   StaggerGroup,
   StaggerItem,
 } from '../components/MotionPrimitives';
-import { DECISION_PRODUCTS, VERIFIED_PRESS, pick } from '../data/blueprintData';
+import {
+  DECISION_PRODUCTS,
+  REPORT_CRITERIA_TABS,
+  VERIFIED_PRESS,
+  pick,
+} from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 
 export const InsightsPage: React.FC = () => {
   const { lang, localePath } = useLanguage();
   const [pressIdx, setPressIdx] = useState<number | null>(null);
+  const [activeReportId, setActiveReportId] = useState<'mla' | 'mp' | 'constituency'>('mla');
   const [email, setEmail] = useState('');
   const [subNotice, setSubNotice] = useState(false);
+
+  const activeReport =
+    REPORT_CRITERIA_TABS.find((t) => t.id === activeReportId) ?? REPORT_CRITERIA_TABS[0];
 
   const handleBriefingSignup = (e: React.FormEvent) => {
     e.preventDefault();
@@ -144,6 +153,91 @@ export const InsightsPage: React.FC = () => {
               </SpotlightCard>
             </StaggerItem>
           </StaggerGroup>
+        </div>
+      </section>
+
+      {/* What Goes Into Every Leadership Report (MLA / MP / Constituency Tabs) */}
+      <section
+        id="report-criteria"
+        className="scroll-mt-28 border-b border-[#1F3B68] bg-[#0B1D3A] py-16 text-white lg:py-20"
+      >
+        <div className="rise-container">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
+                {lang === 'te' ? 'నివేదిక మూల్యాంకన ప్రమాణాలు' : 'See · Understand · Act'}
+              </span>
+              <h2 className="mt-2.5 text-[28px] font-bold tracking-tight text-white sm:text-[34px]">
+                <MaskReveal>
+                  {lang === 'te'
+                    ? 'ప్రతి నాయకత్వ నివేదికలో ఏ అంశాలు ఉంటాయి?'
+                    : 'Inside our MLA, MP & Constituency reports'}
+                </MaskReveal>
+              </h2>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-white/76">
+                {lang === 'te'
+                  ? 'ముందే చూడండి, లోతుగా అర్థం చేసుకోండి, సరైన సమయానికి స్పందించండి — ప్రతి నివేదిక 6 స్పష్టమైన ప్రమాణాలతో రూపొందించబడుతుంది.'
+                  : 'See earlier. Understand deeper. Act before the moment. Switch tabs to inspect the exact six criteria inside each flagship report.'}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2" role="tablist">
+              {REPORT_CRITERIA_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeReportId === tab.id}
+                  onClick={() => setActiveReportId(tab.id)}
+                  className={`cursor-pointer rounded-full border px-4 py-2 text-[12.5px] font-bold transition-colors ${
+                    activeReportId === tab.id
+                      ? 'border-[#CFA962] bg-[#B8924A] text-[#081428]'
+                      : 'border-white/20 bg-white/5 text-white/85 hover:border-[#CFA962]/60'
+                  }`}
+                >
+                  {pick(tab.tabLabel, lang)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-[#CFA962]/30 bg-[#071326]/90 p-6 sm:p-8">
+            <div className="flex flex-col justify-between gap-3 border-b border-white/12 pb-5 sm:flex-row sm:items-center">
+              <div>
+                <h3 className="text-[21px] font-bold text-white">
+                  {pick(activeReport.title, lang)}
+                </h3>
+                <p className="mt-1 text-[13.5px] text-white/75">
+                  {pick(activeReport.subtitle, lang)}
+                </p>
+              </div>
+              <span className="inline-flex shrink-0 items-center rounded-full border border-[#CFA962]/45 bg-[#CFA962]/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#E5CB92]">
+                {pick(activeReport.cadence, lang)}
+              </span>
+            </div>
+
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {activeReport.criteria.map((c, idx) => (
+                <div
+                  key={c.title.en}
+                  className="rounded-xl border border-white/12 bg-white/[0.04] p-4"
+                >
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#CFA962]" />
+                    <span className="font-mono text-[11px] font-bold text-[#CFA962]">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <p className="mt-2.5 text-[15px] font-bold text-white">
+                    {pick(c.title, lang)}
+                  </p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-white/72">
+                    {pick(c.desc, lang)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

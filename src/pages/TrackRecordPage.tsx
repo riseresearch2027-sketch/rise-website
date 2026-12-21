@@ -18,6 +18,7 @@ import {
 } from '../components/MotionPrimitives';
 import {
   AWARDS_GALLERY,
+  EVIDENCE_PACK_ANNEXURES,
   KEY_METRICS,
   SURVEY_TOP_10_MLAS,
   TRACK_RECORD_ROWS,
@@ -254,6 +255,33 @@ export const TrackRecordPage: React.FC = () => {
               <span>{lang === 'te' ? 'ఆధారాల నివేదిక కోరండి' : 'Request Evidence Pack'}</span>
               <ArrowUpRight className="h-4 w-4 text-[#CFA962]" />
             </Link>
+          </div>
+
+          {/* Evidence Pack Annexures A–H Breakdown */}
+          <div className="mt-6 rounded-2xl border border-[#DCE1EA] bg-white p-6 rise-card-shadow">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+              {lang === 'te'
+                ? 'ఆధారాల ప్యాక్‌లో ఉండే అనుబంధాలు (A–H)'
+                : 'What Is Included in the Evidence Pack (Annexures A–H)'}
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {EVIDENCE_PACK_ANNEXURES.map((ann) => (
+                <div
+                  key={ann.code}
+                  className="rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-4"
+                >
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#0B1D3A] font-mono text-[11.5px] font-bold text-[#CFA962]">
+                    {ann.code}
+                  </span>
+                  <p className="mt-2.5 text-[14px] font-bold leading-snug text-[#0B1D3A]">
+                    {pick(ann.title, lang)}
+                  </p>
+                  <p className="mt-1 text-[12px] leading-snug text-[#5D6675]">
+                    {pick(ann.desc, lang)}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
