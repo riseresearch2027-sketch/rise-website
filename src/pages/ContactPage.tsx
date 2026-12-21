@@ -497,20 +497,50 @@ export const ContactPage: React.FC = () => {
                     </span>
                   </label>
 
-                  {/* Honest Submission Status Banners */}
+                  {/* Executive Submission Status Banners */}
                   {submitState.status === 'success' && (
-                    <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-[13.5px] text-emerald-950">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-                      <div>
-                        <p className="font-bold">
-                          {lang === 'te'
-                            ? 'మీ బ్రీఫింగ్ అభ్యర్థన స్వీకరించబడింది.'
-                            : 'Confidential briefing request received.'}
-                        </p>
-                        <p className="mt-0.5">
-                          Reference ID:{' '}
-                          <span className="font-mono font-semibold">{submitState.referenceId}</span>
-                        </p>
+                    <div className="rounded-2xl border border-[#CFA962]/55 bg-[#0B1D3A] p-6 text-white shadow-lg">
+                      <div className="flex items-start gap-4">
+                        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#CFA962]/45 bg-[#CFA962]/15 text-[#E5CB92]">
+                          <CheckCircle2 className="h-6 w-6" />
+                        </span>
+                        <div className="flex-1">
+                          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#CFA962]">
+                            {lang === 'te' ? 'అభ్యర్థన నమోదైంది' : 'Briefing Request Received'}
+                          </p>
+                          <h3 className="mt-1 text-[19px] font-bold text-white">
+                            {lang === 'te'
+                              ? 'ధన్యవాదాలు — మీ గోప్యమైన బ్రీఫింగ్ అభ్యర్థన మాకు చేరింది.'
+                              : 'Thank you — your confidential request has been delivered.'}
+                          </h3>
+                          <p className="mt-2 text-[13.5px] leading-relaxed text-white/80">
+                            {lang === 'te'
+                              ? 'RISE సీనియర్ బృందం మీ వివరాలను గోప్యంగా పరిశీలించి త్వరలోనే సంప్రదిస్తుంది. అత్యవసరమైతే నేరుగా కాల్ చేయండి: '
+                              : 'RISE leadership will review your mandate privately and respond shortly. For urgent matters, reach our desk directly at '}
+                            <a
+                              href={SITE_CONFIG.contact.phones[0].href}
+                              className="font-semibold text-[#E5CB92] underline decoration-[#CFA962]/60 underline-offset-2 hover:text-white"
+                            >
+                              {SITE_CONFIG.contact.phones[0].display}
+                            </a>
+                            .
+                          </p>
+                          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-3.5 text-[12.5px]">
+                            <span className="text-white/75">
+                              {lang === 'te' ? 'రిఫరెన్స్ ఐడి: ' : 'Reference ID: '}
+                              <span className="rounded bg-white/10 px-2 py-0.5 font-mono font-bold text-[#E5CB92]">
+                                {submitState.referenceId}
+                              </span>
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setSubmitState({ status: 'idle' })}
+                              className="cursor-pointer font-semibold text-[#CFA962] hover:text-white"
+                            >
+                              {lang === 'te' ? 'మరొక అభ్యర్థన పంపండి' : 'Send another inquiry'}
+                            </button>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   )}

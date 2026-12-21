@@ -14,6 +14,8 @@
  * instead of silently dropping inquiries.
  */
 
+const DEFAULT_FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgaynnyl';
+
 interface BriefingPayload {
   fullName?: string;
   designation?: string;
@@ -110,7 +112,7 @@ export default async function handler(req: VercelReq, res: VercelRes) {
   const resendKey = process.env.RESEND_API_KEY;
   const briefingTo = process.env.BRIEFING_TO_EMAIL;
   const briefingFrom = process.env.BRIEFING_FROM_EMAIL;
-  const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT;
+  const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT || DEFAULT_FORMSPREE_ENDPOINT;
 
   const hasBackend =
     Boolean(supabaseUrl && supabaseKey) ||
@@ -214,6 +216,7 @@ export default async function handler(req: VercelReq, res: VercelRes) {
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          _subject: `[RISE Confidential Briefing] ${referenceId} — ${constituencyState} (${scope})`,
           referenceId,
           fullName,
           roleType,
