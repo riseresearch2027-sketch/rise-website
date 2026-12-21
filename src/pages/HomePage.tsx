@@ -176,171 +176,62 @@ export const HomePage: React.FC = () => {
               </ScrollReveal>
             </motion.div>
 
-            {/* Right Visual Column — Flagship Interactive Survey & Research Showcase Card */}
+            {/* Right Visual Column — ONE Clean Real Photo + Real Track Record Bar (Zero Clutter) */}
             <div className="relative lg:col-span-6">
               <motion.div
                 style={{ y: heroPortraitY, scale: heroPortraitScale }}
                 className="relative origin-center will-change-transform"
               >
-                {/* Decorative corner brand frame echoing official RISE logo */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-3 -top-3 hidden h-28 w-28 rounded-3xl border-2 border-[#F78F20]/45 sm:block"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-3 -left-3 hidden h-24 w-24 rounded-3xl bg-gradient-to-tr from-[#EE3A21]/14 to-[#F78F20]/10 sm:block"
-                />
+                <ScrollReveal onMount delay={0.16} y={18}>
+                  <div className="overflow-hidden rounded-3xl border border-[#E2E6EE] bg-white shadow-[0_28px_64px_-24px_rgba(11,29,58,0.22)]">
+                    {/* Official brand hairline */}
+                    <div className="h-[3px] w-full bg-gradient-to-r from-[#EE3A21] via-[#F78F20] to-[#0B1D3A]" />
 
-                <ScrollReveal onMount delay={0.16} y={20}>
-                  <div className="relative overflow-hidden rounded-3xl border border-[#DCE1EA] bg-white shadow-[0_32px_80px_-24px_rgba(11,29,58,0.22)]">
-                    {/* Official brand top accent bar */}
-                    <div className="h-[4px] w-full bg-gradient-to-r from-[#EE3A21] via-[#F78F20] to-[#0B1D3A]" />
-
-                    {/* Top Header: Founder Identity + Verified Track Badge */}
-                    <div className="flex items-center justify-between gap-4 border-b border-[#E8ECF2] bg-[#FAF9F7] px-5 py-4 sm:px-6">
-                      <div className="flex items-center gap-3.5">
-                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border-2 border-white bg-[#EAEAEA] shadow-md ring-1 ring-[#DCE1EA]">
-                          <img
-                            src={FOUNDER_DATA.portraitSquare}
-                            alt={pick(FOUNDER_DATA.name, lang)}
-                            className="h-full w-full object-cover object-top"
-                            loading="eager"
-                          />
-                        </div>
-                        <div>
-                          <p className="text-[15.5px] font-bold leading-tight text-[#0B1D3A]">
-                            {pick(FOUNDER_DATA.name, lang)}
-                          </p>
-                          <p className="mt-0.5 text-[12px] font-medium text-[#5D6675]">
-                            {lang === 'te'
-                              ? 'వ్యవస్థాపకులు & CMD · RISE గ్రూప్'
-                              : 'Founder & CMD · RISE Group'}
-                          </p>
-                        </div>
-                      </div>
-                      <Link
-                        to={localePath('/verification')}
-                        className="hidden shrink-0 items-center gap-1.5 rounded-full border border-[#DFD0B2] bg-white px-3 py-1.5 text-[11px] font-bold text-[#0B1D3A] shadow-xs transition-colors hover:border-[#EE3A21] hover:text-[#EE3A21] sm:inline-flex"
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#EE3A21]" />
-                        <span>{lang === 'te' ? 'ప్రజా రికార్డు' : 'Public Record'}</span>
-                      </Link>
+                    {/* Single clean documentary photo of Telugu field research */}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B1D3A]">
+                      <img
+                        src="/images/services/public-opinion.jpg"
+                        alt={
+                          lang === 'te'
+                            ? 'RISE క్షేత్రస్థాయి సర్వేలు మరియు రాజకీయ పరిశోధన బృందం'
+                            : 'RISE ground survey and political research team in action'
+                        }
+                        className="h-full w-full object-cover object-center"
+                        loading="eager"
+                      />
                     </div>
 
-                    {/* Visual Survey & Research Deliverables Board (Strictly PDF Dossier Items) */}
-                    <div className="space-y-3 p-5 sm:p-6">
-                      <div className="flex items-center justify-between">
-                        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5D6675]">
-                          {lang === 'te'
-                            ? 'మేము అందించే ప్రధాన పనులు'
-                            : 'Core Survey & Research Stack'}
-                        </p>
-                        <span className="rounded-md bg-[#FFF4EC] px-2 py-0.5 text-[10.5px] font-bold text-[#C2410C]">
-                          {lang === 'te' ? '5 స్థాయిల పరిశోధన' : 'State → Booth'}
-                        </span>
-                      </div>
-
-                      {[
-                        {
-                          num: '01',
-                          icon: BarChart3,
-                          title: lang === 'te' ? 'IVRS & క్షేత్ర స్థాయి సర్వేలు' : 'IVRS & Ground Surveys',
-                          sub: lang === 'te' ? 'ప్రజాభిప్రాయం & స్థానిక సమస్యల గుర్తింపు' : 'Opinion polls, issue mapping & sentiment tracking',
-                          bar: 'w-[94%] from-[#EE3A21] to-[#F78F20]',
-                          to: '/services#public-opinion',
-                        },
-                        {
-                          num: '02',
-                          icon: MapIcon,
-                          title: lang === 'te' ? 'నియోజకవర్గ & బూత్ స్థాయి విశ్లేషణ' : 'Constituency & Booth Analysis',
-                          sub: lang === 'te' ? 'గత ఎన్నికల సరళి, ఓటింగ్ శాతం & మెజారిటీలు' : 'Historical margins, turnout & mandal-wise research',
-                          bar: 'w-[88%] from-[#0B1D3A] to-[#234A85]',
-                          to: '/services#constituency-intelligence',
-                        },
-                        {
-                          num: '03',
-                          icon: UserCheck,
-                          title: lang === 'te' ? 'ఎమ్మెల్యే / ఎంపీ పనితీరు నివేదికలు' : 'MLA / MP Performance Reports',
-                          sub: lang === 'te' ? 'ప్రజల స్పందన, అందుబాటు & అభ్యర్థి అంచనా' : 'Voter feedback, leader image & seat strength',
-                          bar: 'w-[82%] from-[#F78F20] to-[#B8924A]',
-                          to: '/services#leadership-audits',
-                        },
-                        {
-                          num: '04',
-                          icon: Radio,
-                          title: lang === 'te' ? 'ఎన్నికల వార్-రూమ్ & పర్యవేక్షణ' : 'Campaign War-Room Support',
-                          sub: lang === 'te' ? 'రోజువారీ, వారపు & నెలవారీ అప్‌డేట్‌లు' : 'Daily, weekly & monthly tracking & field coordination',
-                          bar: 'w-[90%] from-[#0B1D3A] to-[#EE3A21]',
-                          to: '/services#war-room',
-                        },
-                      ].map((row) => {
-                        const RowIcon = row.icon;
-                        return (
-                          <Link
-                            key={row.num}
-                            to={localePath(row.to)}
-                            className="group block rounded-xl border border-[#E6E9F0] bg-white px-4 py-3 transition-all duration-150 hover:border-[#F78F20]/70 hover:bg-[#FFFCFA] hover:shadow-sm"
-                          >
-                            <div className="flex items-center justify-between gap-3">
-                              <div className="flex items-center gap-3">
-                                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F5F7FA] text-[#0B1D3A] transition-colors group-hover:bg-[#0B1D3A] group-hover:text-white">
-                                  <RowIcon className="h-4.5 w-4.5" />
-                                </span>
-                                <div>
-                                  <p className="text-[13.5px] font-bold leading-snug text-[#0B1D3A] group-hover:text-[#EE3A21]">
-                                    {row.title}
-                                  </p>
-                                  <p className="text-[11.5px] text-[#5D6675]">{row.sub}</p>
-                                </div>
-                              </div>
-                              <ArrowRight className="h-4 w-4 shrink-0 text-[#9AA4B5] transition-transform group-hover:translate-x-0.5 group-hover:text-[#EE3A21]" />
-                            </div>
-                            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EEF1F6]">
-                              <motion.div
-                                initial={{ scaleX: 0 }}
-                                animate={{ scaleX: 1 }}
-                                transition={{ duration: 0.9, delay: 0.25 + Number(row.num) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                                className={`h-full origin-left rounded-full bg-gradient-to-r ${row.bar}`}
-                                style={{ width: row.bar.split(' ')[0].replace('w-[', '').replace(']', '') }}
-                              />
-                            </div>
-                          </Link>
-                        );
-                      })}
-                    </div>
-
-                    {/* Real Headline Track Record Strip — Anchored in Deep Navy */}
+                    {/* Real Headline Numbers — Directly Visible Above the Fold */}
                     <div className="grid grid-cols-4 divide-x divide-white/12 bg-[#0B1D3A] px-2 py-4 text-center text-white">
                       <div>
-                        <p className="text-[18px] font-extrabold leading-none text-[#F78F20] sm:text-[20px]">
+                        <p className="text-[18px] font-extrabold leading-none text-[#F78F20] sm:text-[21px]">
                           62+
                         </p>
-                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/70">
+                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/75">
                           {lang === 'te' ? 'ఎమ్మెల్యేలు' : 'MLAs'}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[18px] font-extrabold leading-none text-white sm:text-[20px]">
+                        <p className="text-[18px] font-extrabold leading-none text-white sm:text-[21px]">
                           8+
                         </p>
-                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/70">
+                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/75">
                           {lang === 'te' ? 'ఎంపీలు' : 'MPs'}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[18px] font-extrabold leading-none text-[#F78F20] sm:text-[20px]">
+                        <p className="text-[18px] font-extrabold leading-none text-[#F78F20] sm:text-[21px]">
                           95,235
                         </p>
-                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/70">
+                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/75">
                           {lang === 'te' ? 'మెజారిటీ' : 'Top Margin'}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[18px] font-extrabold leading-none text-white sm:text-[20px]">
+                        <p className="text-[18px] font-extrabold leading-none text-white sm:text-[21px]">
                           6
                         </p>
-                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/70">
+                        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/75">
                           {lang === 'te' ? 'రాష్ట్రాలు' : 'States'}
                         </p>
                       </div>
@@ -350,48 +241,6 @@ export const HomePage: React.FC = () => {
               </motion.div>
             </div>
           </div>
-
-          {/* Bottom Full-Width Executive Quick-Access Bar (like Axis / Gallup / YouGov) */}
-          <ScrollReveal onMount delay={0.38} y={14}>
-            <div className="mt-10 grid grid-cols-2 gap-3 border-t border-[#E6E9F0] pt-6 sm:grid-cols-4 lg:gap-4">
-              {[
-                {
-                  label: lang === 'te' ? 'రాజకీయ సర్వేలు' : 'Political Surveys',
-                  detail: lang === 'te' ? 'IVRS & క్షేత్ర స్థాయి' : 'IVRS & Ground Opinion',
-                  to: '/services#public-opinion',
-                },
-                {
-                  label: lang === 'te' ? 'నియోజకవర్గ నివేదికలు' : 'Constituency Reports',
-                  detail: lang === 'te' ? 'మండల & బూత్ స్థాయి' : 'Mandal & Booth Level',
-                  to: '/services#constituency-intelligence',
-                },
-                {
-                  label: lang === 'te' ? 'ఎమ్మెల్యే / ఎంపీ నివేదికలు' : 'MLA / MP Reports',
-                  detail: lang === 'te' ? 'పనితీరు & ఆమోదయోగ్యత' : 'Performance & Image',
-                  to: '/services#leadership-audits',
-                },
-                {
-                  label: lang === 'te' ? 'ట్రాక్ రికార్డ్ & కేసులు' : 'Track Record & Cases',
-                  detail: lang === 'te' ? 'ధృవీకరించిన ఫలితాలు' : '2023–24 Results & GIS',
-                  to: '/track-record',
-                },
-              ].map((item) => (
-                <Link
-                  key={item.label}
-                  to={localePath(item.to)}
-                  className="group flex items-center justify-between gap-2 rounded-xl border border-[#E2E6EE] bg-[#FAF9F7] px-4 py-3.5 transition-all hover:border-[#EE3A21]/55 hover:bg-white hover:shadow-sm"
-                >
-                  <div className="min-w-0">
-                    <p className="truncate text-[13.5px] font-bold text-[#0B1D3A] group-hover:text-[#EE3A21]">
-                      {item.label}
-                    </p>
-                    <p className="truncate text-[11.5px] text-[#5D6675]">{item.detail}</p>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9AA4B5] transition-colors group-hover:text-[#EE3A21]" />
-                </Link>
-              ))}
-            </div>
-          </ScrollReveal>
         </div>
       </section>
 
