@@ -1,88 +1,114 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ChevronDown, Contrast, Menu, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowUpRight, ChevronDown, Contrast, Linkedin, Menu, X } from 'lucide-react';
 import { RiseLogo } from './RiseLogo';
 import { LanguageToggle } from './LanguageToggle';
+import { XSocialIcon } from './BrandIcons';
 import { ScrollProgressBar } from './MotionPrimitives';
-import {
-  FacebookIcon,
-  InstagramIcon,
-  XSocialIcon,
-  YouTubeIcon,
-} from './BrandIcons';
 import { useLanguage } from '../context/LanguageContext';
 import { useAccessibility } from '../context/AccessibilityContext';
-import { SOCIAL_LINKS } from '../data/content';
+import { SITE_CONFIG, SITE_FLAGS } from '../config/siteFlags';
 
 export const Header: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, localePath } = useLanguage();
   const { fontScale, highContrast, decreaseFont, resetFont, increaseFont, toggleContrast } =
     useAccessibility();
   const location = useLocation();
-  const [openDropdown, setOpenDropdown] = useState<'work' | 'media' | null>(null);
+
   const [mobileOpen, setMobileOpen] = useState(false);
-  const navRef = useRef<HTMLDivElement>(null);
+  const [openDropdown, setOpenDropdown] = useState<'about' | 'proof' | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  const normalizedPath = location.pathname.replace(/^\/(en|te)(?=\/|$)/, '') || '/';
 
   useEffect(() => {
-    setOpenDropdown(null);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
     setMobileOpen(false);
-  }, [location.pathname, location.hash]);
+    setOpenDropdown(null);
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+    const onDocClick = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenDropdown(null);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      document.removeEventListener('keydown', onKey);
+    };
   }, []);
 
-  const isWorkActive = location.pathname.startsWith('/work');
-  const isMediaActive = location.pathname.startsWith('/media');
+  const aboutItems = [
+    { label: t.nav.aboutUs, to: '/about' },
+    { label: t.nav.founder, to: '/founder' },
+    { label: t.nav.whyRise, to: '/why-rise' },
+    ...(SITE_FLAGS.showTeam ? [{ label: t.nav.team, to: '/team' }] : []),
+  ];
 
-  const navLinkClass = (isActive: boolean) =>
-    `relative inline-flex items-center gap-1 py-2 text-[14px] font-semibold transition-colors whitespace-nowrap ${
-      isActive ? 'text-[#111111]' : 'text-[#2B2826] hover:text-[#E85404]'
+  const proofItems = [
+    { label: t.nav.trackRecord, to: '/track-record' },
+    { label: t.nav.caseStudies, to: '/case-studies' },
+    { label: t.nav.media, to: '/media' },
+  ];
+
+  const isActive = (route: string) =>
+    route === '/'
+      ? normalizedPath === '/'
+      : normalizedPath === route || normalizedPath.startsWith(`${route}/`);
+
+  const aboutActive = aboutItems.some((item) => isActive(item.to));
+  const proofActive = proofItems.some((item) => isActive(item.to));
+
+  const navLinkCls = (active: boolean) =>
+    `relative inline-flex items-center gap-1 py-2 text-[13.5px] font-semibold transition-colors whitespace-nowrap ${
+      active ? 'text-[#0B1D3A]' : 'text-[#3C434F] hover:text-[#0B1D3A]'
     }`;
 
-  const activeBar = (isActive: boolean) =>
-    isActive ? (
-      <span className="absolute bottom-[-2px] left-0 right-0 h-[2.5px] rounded-full bg-[#E85404]" />
-    ) : null;
-
   return (
-    <header className="sticky top-0 z-40 w-full bg-white">
-      {/* Top Utility Bar */}
-      <div className="border-b border-[#ECE8E2] bg-white">
-        <div className="rise-container flex min-h-[34px] items-center justify-between gap-4 py-1">
-          <p className="truncate text-[11.5px] font-medium text-[#363230]">
+    <header ref={headerRef} className="sticky top-0 z-40 w-full">
+      {/* Top Executive Utility Strip */}
+      <div className="border-b border-white/10 bg-[#071326] text-white">
+        <div className="rise-container flex h-9 items-center justify-between gap-4">
+          <p className="truncate text-[11px] font-medium tracking-[0.02em] text-[#E3CFA4]">
             {t.topBarTagline}
           </p>
-          <div className="flex shrink-0 items-center gap-3 sm:gap-4">
-            {/* Compact Accessibility Toolbar (text size + high contrast) */}
+
+          <div className="flex shrink-0 items-center gap-3">
+            {/* Compact Accessibility Controls */}
             <div
-              className="hidden items-center overflow-hidden rounded-[6px] border border-[#E2DCD4] bg-[#FAF8F5] text-[10.5px] font-semibold text-[#302C29] md:inline-flex"
-              role="group"
-              aria-label="Text size and contrast controls"
+              className="hidden items-center gap-1 border-r border-white/15 pr-3 text-[10.5px] font-semibold text-white/80 md:flex"
+              aria-label="Accessibility controls"
             >
               <button
                 type="button"
                 onClick={decreaseFont}
-                aria-label="Smaller text"
-                className="cursor-pointer px-2 py-[3px] transition-colors hover:bg-[#F3E5D8] hover:text-[#D94F04]"
+                aria-label="Decrease text size"
+                className="cursor-pointer rounded px-1.5 py-0.5 hover:bg-white/10 hover:text-white"
               >
                 A−
               </button>
               <button
                 type="button"
                 onClick={resetFont}
-                aria-label="Default text size"
-                aria-pressed={fontScale === 100}
-                className={`cursor-pointer border-x border-[#E2DCD4] px-2 py-[3px] transition-colors ${
-                  fontScale === 100
-                    ? 'bg-[#FDE8D8] text-[#C84500]'
-                    : 'hover:bg-[#F3E5D8] hover:text-[#D94F04]'
+                aria-label="Reset text size"
+                className={`cursor-pointer rounded px-1.5 py-0.5 hover:bg-white/10 ${
+                  fontScale === 100 ? 'text-[#CFA962]' : 'text-white/80'
                 }`}
               >
                 A
@@ -90,230 +116,197 @@ export const Header: React.FC = () => {
               <button
                 type="button"
                 onClick={increaseFont}
-                aria-label="Larger text"
-                className="cursor-pointer px-2 py-[3px] transition-colors hover:bg-[#F3E5D8] hover:text-[#D94F04]"
+                aria-label="Increase text size"
+                className="cursor-pointer rounded px-1.5 py-0.5 hover:bg-white/10 hover:text-white"
               >
                 A+
               </button>
-              <span className="border-l border-[#E2DCD4] px-1.5 py-[3px] font-mono text-[10px] text-[#6B645E]">
-                {fontScale}%
-              </span>
               <button
                 type="button"
                 onClick={toggleContrast}
                 aria-label="Toggle high contrast"
                 aria-pressed={highContrast}
-                title="High contrast"
-                className={`inline-flex cursor-pointer items-center border-l border-[#E2DCD4] px-2 py-[4px] transition-colors ${
+                className={`ml-1 inline-flex cursor-pointer items-center justify-center rounded p-1 transition-colors ${
                   highContrast
-                    ? 'bg-[#181615] text-white'
-                    : 'hover:bg-[#F3E5D8] hover:text-[#D94F04]'
+                    ? 'bg-[#B8924A] text-[#081428]'
+                    : 'text-white/80 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <Contrast className="h-3 w-3" />
+                <Contrast className="h-3.5 w-3.5" />
               </button>
             </div>
 
-            <div className="hidden items-center gap-3 text-[#181615] sm:flex">
+            {/* Verified Public Profiles */}
+            <div className="hidden items-center gap-2 border-r border-white/15 pr-3 sm:flex">
               <a
-                href="https://instagram.com"
+                href={SITE_CONFIG.contact.socials.x}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="RISE on Instagram"
-                className="transition-colors hover:text-[#E85404]"
+                aria-label="Official X Profile"
+                className="text-white/75 transition-colors hover:text-[#CFA962]"
               >
-                <InstagramIcon className="h-[13.5px] w-[13.5px]" />
+                <XSocialIcon className="h-3 w-3" />
               </a>
               <a
-                href="https://facebook.com"
+                href={SITE_CONFIG.contact.socials.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="RISE on Facebook"
-                className="transition-colors hover:text-[#E85404]"
+                aria-label="Official LinkedIn Profile"
+                className="text-white/75 transition-colors hover:text-[#CFA962]"
               >
-                <FacebookIcon className="h-[13.5px] w-[13.5px]" />
-              </a>
-              <a
-                href={SOCIAL_LINKS.x}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Dr. Praveen Pullata / RISE on X"
-                className="transition-colors hover:text-[#E85404]"
-              >
-                <XSocialIcon className="h-[12.5px] w-[12.5px]" />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="RISE on YouTube"
-                className="transition-colors hover:text-[#E85404]"
-              >
-                <YouTubeIcon className="h-[15px] w-[15px]" />
+                <Linkedin className="h-3.5 w-3.5" />
               </a>
             </div>
-            <LanguageToggle compact />
+
+            <LanguageToggle compact tone="dark" />
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Header */}
+      {/* Main Navigation Bar */}
       <div
-        ref={navRef}
-        className="border-b border-[#EAE5DE] bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90"
+        className={`border-b bg-white/97 backdrop-blur-md transition-shadow duration-200 ${
+          scrolled ? 'border-[#D8DEE8] shadow-[0_6px_24px_-12px_rgba(11,29,58,0.16)]' : 'border-[#E2E5EC]'
+        }`}
       >
-        <div className="rise-container flex h-[74px] items-center justify-between gap-4">
-          {/* Brand + warm vertical divider */}
-          <div className="flex items-center gap-6 lg:gap-9">
-            <Link to="/" className="inline-flex items-center focus:outline-none">
-              <RiseLogo size="md" />
-            </Link>
-            <span
-              className="hidden h-9 w-[1.25px] bg-[#E3B998] lg:block"
-              aria-hidden="true"
-            />
-          </div>
+        <div className="rise-container flex h-[68px] items-center justify-between gap-4">
+          {/* Logo */}
+          <Link
+            to={localePath('/')}
+            aria-label="RISE Home"
+            className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1D3A]"
+          >
+            <RiseLogo size="sm" tone="dark" />
+          </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-6 lg:flex xl:gap-7" aria-label="Main navigation">
-            <NavLink to="/" end className={({ isActive }) => navLinkClass(isActive)}>
-              {({ isActive }) => (
-                <>
-                  {t.nav.home}
-                  {activeBar(isActive)}
-                </>
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary navigation">
+            <Link to={localePath('/')} className={navLinkCls(isActive('/'))}>
+              {t.nav.home}
+              {isActive('/') && (
+                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
               )}
-            </NavLink>
+            </Link>
 
-            <NavLink to="/about" className={({ isActive }) => navLinkClass(isActive)}>
-              {({ isActive }) => (
-                <>
-                  {t.nav.about}
-                  {activeBar(isActive)}
-                </>
-              )}
-            </NavLink>
-
-            {/* Work Dropdown */}
+            {/* About Dropdown */}
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setOpenDropdown(openDropdown === 'work' ? null : 'work')}
-                aria-expanded={openDropdown === 'work'}
-                className={`cursor-pointer ${navLinkClass(isWorkActive)}`}
+                aria-expanded={openDropdown === 'about'}
+                onClick={() => setOpenDropdown((cur) => (cur === 'about' ? null : 'about'))}
+                className={`${navLinkCls(aboutActive)} cursor-pointer`}
               >
-                {t.nav.work}
+                <span>{t.nav.about}</span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                    openDropdown === 'work' ? 'rotate-180 text-[#E85404]' : ''
+                    openDropdown === 'about' ? 'rotate-180' : ''
                   }`}
                 />
-                {activeBar(isWorkActive)}
+                {aboutActive && (
+                  <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
+                )}
               </button>
-              {openDropdown === 'work' && (
-                <div className="absolute left-0 top-full mt-3 w-72 rounded-xl border border-[#E7E1D8] bg-white p-2 shadow-xl shadow-black/8">
-                  {[
-                    { to: '/work?pillar=research', ...t.nav.workItems.research },
-                    { to: '/work?pillar=consulting', ...t.nav.workItems.consulting },
-                    { to: '/work?pillar=management', ...t.nav.workItems.management },
-                    { to: '/regions', ...t.nav.workItems.initiatives },
-                  ].map((item) => (
+              {openDropdown === 'about' && (
+                <div className="absolute left-0 top-full mt-2 w-52 overflow-hidden rounded-xl border border-[#DCE1EA] bg-white p-1.5 shadow-xl">
+                  {aboutItems.map((item) => (
                     <Link
                       key={item.to}
-                      to={item.to}
-                      className="block rounded-lg px-3.5 py-2.5 transition-colors hover:bg-[#FDF6F0]"
+                      to={localePath(item.to)}
+                      className={`block rounded-lg px-3.5 py-2.5 text-[13px] font-semibold transition-colors ${
+                        isActive(item.to)
+                          ? 'bg-[#F5EFE3] text-[#0B1D3A]'
+                          : 'text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]'
+                      }`}
                     >
-                      <div className="text-[13.5px] font-semibold text-[#141214]">
-                        {item.title}
-                      </div>
-                      <div className="mt-0.5 text-[12px] text-[#6A645F]">{item.desc}</div>
+                      {item.label}
                     </Link>
                   ))}
                 </div>
               )}
             </div>
 
-            <NavLink to="/research" className={({ isActive }) => navLinkClass(isActive)}>
-              {({ isActive }) => (
-                <>
-                  {t.nav.research}
-                  {activeBar(isActive)}
-                </>
+            <Link to={localePath('/services')} className={navLinkCls(isActive('/services'))}>
+              {t.nav.services}
+              {isActive('/services') && (
+                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
               )}
-            </NavLink>
+            </Link>
 
-            <NavLink to="/newsroom" className={({ isActive }) => navLinkClass(isActive)}>
-              {({ isActive }) => (
-                <>
-                  {t.nav.newsroom}
-                  {activeBar(isActive)}
-                </>
+            <Link to={localePath('/process')} className={navLinkCls(isActive('/process'))}>
+              {t.nav.process}
+              {isActive('/process') && (
+                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
               )}
-            </NavLink>
+            </Link>
 
-            {/* Media Dropdown */}
+            {/* Proof Dropdown */}
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setOpenDropdown(openDropdown === 'media' ? null : 'media')}
-                aria-expanded={openDropdown === 'media'}
-                className={`cursor-pointer ${navLinkClass(isMediaActive)}`}
+                aria-expanded={openDropdown === 'proof'}
+                onClick={() => setOpenDropdown((cur) => (cur === 'proof' ? null : 'proof'))}
+                className={`${navLinkCls(proofActive)} cursor-pointer`}
               >
-                {t.nav.media}
+                <span>{t.nav.proof}</span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                    openDropdown === 'media' ? 'rotate-180 text-[#E85404]' : ''
+                    openDropdown === 'proof' ? 'rotate-180' : ''
                   }`}
                 />
-                {activeBar(isMediaActive)}
+                {proofActive && (
+                  <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
+                )}
               </button>
-              {openDropdown === 'media' && (
-                <div className="absolute right-0 top-full mt-3 w-64 rounded-xl border border-[#E7E1D8] bg-white p-2 shadow-xl shadow-black/8">
-                  {[
-                    { to: '/media?tab=gallery', ...t.nav.mediaItems.gallery },
-                    { to: '/media?tab=field', ...t.nav.mediaItems.field },
-                    { to: '/newsroom', ...t.nav.mediaItems.press },
-                  ].map((item) => (
+              {openDropdown === 'proof' && (
+                <div className="absolute left-0 top-full mt-2 w-56 overflow-hidden rounded-xl border border-[#DCE1EA] bg-white p-1.5 shadow-xl">
+                  {proofItems.map((item) => (
                     <Link
                       key={item.to}
-                      to={item.to}
-                      className="block rounded-lg px-3.5 py-2.5 transition-colors hover:bg-[#FDF6F0]"
+                      to={localePath(item.to)}
+                      className={`block rounded-lg px-3.5 py-2.5 text-[13px] font-semibold transition-colors ${
+                        isActive(item.to)
+                          ? 'bg-[#F5EFE3] text-[#0B1D3A]'
+                          : 'text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]'
+                      }`}
                     >
-                      <div className="text-[13.5px] font-semibold text-[#141214]">
-                        {item.title}
-                      </div>
-                      <div className="mt-0.5 text-[12px] text-[#6A645F]">{item.desc}</div>
+                      {item.label}
                     </Link>
                   ))}
                 </div>
               )}
             </div>
 
-            <NavLink to="/contact" className={({ isActive }) => navLinkClass(isActive)}>
-              {({ isActive }) => (
-                <>
-                  {t.nav.contact}
-                  {activeBar(isActive)}
-                </>
+            <Link to={localePath('/insights')} className={navLinkCls(isActive('/insights'))}>
+              {t.nav.insights}
+              {isActive('/insights') && (
+                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
               )}
-            </NavLink>
+            </Link>
+
+            <Link to={localePath('/contact')} className={navLinkCls(isActive('/contact'))}>
+              {t.nav.contact}
+              {isActive('/contact') && (
+                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
+              )}
+            </Link>
           </nav>
 
-          {/* CTA + Mobile Menu Button */}
-          <div className="flex items-center gap-3">
+          {/* Right Actions: Persistent Request Briefing CTA + Mobile Menu Toggle */}
+          <div className="flex shrink-0 items-center gap-2.5">
             <Link
-              to="/contact"
-              className="hidden items-center gap-1.5 rounded-[7px] border border-[#E97A32] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#D95006] transition-all duration-150 hover:bg-[#E85404] hover:border-[#E85404] hover:text-white sm:inline-flex whitespace-nowrap"
+              to={localePath('/contact')}
+              className="inline-flex items-center gap-1.5 rounded-[7px] bg-[#0B1D3A] px-3.5 py-2 text-[12.5px] font-semibold text-white shadow-sm transition-colors hover:bg-[#142C52] sm:px-4 sm:py-2.5 sm:text-[13px]"
             >
-              {t.nav.getInTouch}
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <span>{t.nav.requestBriefing}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#CFA962]" />
             </Link>
 
             <button
               type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E5DFD8] text-[#1C1A19] transition-colors hover:bg-[#FAF5EF] lg:hidden"
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#D8DEE8] text-[#0B1D3A] lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -322,39 +315,81 @@ export const Header: React.FC = () => {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="border-t border-[#ECE7E0] bg-white px-6 py-4 lg:hidden">
-            <div className="flex flex-col gap-1">
-              {[
-                { to: '/', label: t.nav.home },
-                { to: '/about', label: t.nav.about },
-                { to: '/work', label: t.nav.work },
-                { to: '/research', label: t.nav.research },
-                { to: '/newsroom', label: t.nav.newsroom },
-                { to: '/media', label: t.nav.media },
-                { to: '/regions', label: t.regions.heading },
-                { to: '/get-involved', label: t.footer.links.getInvolved },
-                { to: '/contact', label: t.nav.contact },
-              ].map((item) => (
+          <nav
+            aria-label="Mobile navigation"
+            className="border-t border-[#E2E5EC] bg-white px-5 pb-6 pt-4 shadow-lg lg:hidden"
+          >
+            <div className="space-y-1">
+              <Link
+                to={localePath('/')}
+                className="block rounded-lg px-3 py-2.5 text-[14.5px] font-semibold text-[#0B1D3A] hover:bg-[#F7F6F3]"
+              >
+                {t.nav.home}
+              </Link>
+
+              <p className="px-3 pt-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                {t.nav.about}
+              </p>
+              {aboutItems.map((item) => (
                 <Link
                   key={item.to}
-                  to={item.to}
-                  className="rounded-lg px-3 py-2.5 text-[14.5px] font-semibold text-[#1E1C1B] transition-colors hover:bg-[#FDF5EE] hover:text-[#E85404]"
+                  to={localePath(item.to)}
+                  className="block rounded-lg px-3 py-2 text-[14px] font-medium text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]"
                 >
                   {item.label}
                 </Link>
               ))}
+
+              <p className="px-3 pt-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                {t.footer.advisory}
+              </p>
               <Link
-                to="/contact"
-                className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-[7px] bg-[#E85404] px-4 py-2.5 text-[14px] font-semibold text-white"
+                to={localePath('/services')}
+                className="block rounded-lg px-3 py-2 text-[14px] font-medium text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]"
               >
-                {t.nav.getInTouch}
-                <ArrowUpRight className="h-4 w-4" />
+                {t.nav.services}
               </Link>
+              <Link
+                to={localePath('/process')}
+                className="block rounded-lg px-3 py-2 text-[14px] font-medium text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]"
+              >
+                {t.nav.process}
+              </Link>
+              <Link
+                to={localePath('/insights')}
+                className="block rounded-lg px-3 py-2 text-[14px] font-medium text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]"
+              >
+                {t.nav.insights}
+              </Link>
+
+              <p className="px-3 pt-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                {t.nav.proof}
+              </p>
+              {proofItems.map((item) => (
+                <Link
+                  key={item.to}
+                  to={localePath(item.to)}
+                  className="block rounded-lg px-3 py-2 text-[14px] font-medium text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+
+              <div className="pt-3">
+                <Link
+                  to={localePath('/contact')}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B1D3A] px-4 py-3 text-[14px] font-semibold text-white"
+                >
+                  <span>{t.nav.requestBriefingFull}</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#CFA962]" />
+                </Link>
+              </div>
             </div>
-          </div>
+          </nav>
         )}
+
+        <ScrollProgressBar />
       </div>
-      <ScrollProgressBar />
     </header>
   );
 };

@@ -1,251 +1,430 @@
-import React, { useState } from 'react';
-import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Info,
+  Lock,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+  ShieldCheck,
+} from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { SERVICE_SCOPES, SITE_CONFIG } from '../config/siteFlags';
 import { useLanguage } from '../context/LanguageContext';
 
-export const ContactPage: React.FC = () => {
-  const { lang, t } = useLanguage();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [region, setRegion] = useState('Coastal Andhra');
-  const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  const [notifyEmail, setNotifyEmail] = useState('');
-  const [notified, setNotified] = useState(false);
+type SubmitState =
+  | { status: 'idle' }
+  | { status: 'submitting' }
+  | { status: 'success'; referenceId: string }
+  | { status: 'unconfigured'; message: string }
+  | { status: 'error'; message: string };
 
-  const handleSubmit = (e: React.FormEvent) => {
+export const ContactPage: React.FC = () => {
+  const { lang, localePath } = useLanguage();
+  const location = useLocation();
+
+  const [fullName, setFullName] = useState('');
+  const [designation, setDesignation] = useState('');
+  const [constituencyState, setConstituencyState] = useState('');
+  const [scope, setScope] = useState<string>(SERVICE_SCOPES[0].id);
+  const [message, setMessage] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState(''); // honeypot
+  const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' });
+
+  // Pre-select Scope of Interest from ?scope=<id>
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const qScope = params.get('scope');
+    if (qScope && SERVICE_SCOPES.some((s) => s.id === qScope)) {
+      setScope(qScope);
+    }
+  }, [location.search]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
-    setSubmitted(true);
+    if (!consent) {
+      setSubmitState({
+        status: 'error',
+        message:
+          lang === 'te'
+            ? 'దయచేసి గోప్యతా మరియు డేటా నిబంధనలకు అంగీకరించండి.'
+            : 'Please tick the confidentiality & consent checkbox before submitting.',
+      });
+      return;
+    }
+
+    setSubmitState({ status: 'submitting' });
+
+    try {
+      const res = await fetch('/api/briefing', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName,
+          designation,
+          constituencyState,
+          scope,
+          message,
+          consent,
+          website,
+          lang,
+        }),
+      });
+
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json') ? await res.json() : null;
+
+      if (res.ok && data?.ok) {
+        setSubmitState({
+          status: 'success',
+          referenceId: data.referenceId || 'RISE-BRIEF',
+        });
+        setFullName('');
+        setDesignation('');
+        setConstituencyState('');
+        setMessage('');
+        setConsent(false);
+        return;
+      }
+
+      if (res.status === 503 && data?.configured === false) {
+        setSubmitState({
+          status: 'unconfigured',
+          message:
+            lang === 'te'
+              ? 'ఈ ప్రివ్యూలో లైవ్ ఇన్‌టేక్ డెలివరీ ఇంకా కనెక్ట్ కాలేదు. RISE అధికారిక ఇమెయిల్ / Supabase క్రెడెన్షియల్స్ అందించిన వెంటనే అభ్యర్థనలు నేరుగా అందజేయబడతాయి.'
+              : 'Live intake delivery is awaiting official backend credentials (Supabase / Resend / Formspree) from RISE. Your inquiry was validated locally and has not been silently discarded.',
+        });
+        return;
+      }
+
+      // On Vite dev server (no /api serverless function locally), surface honest preview notice
+      if (res.status === 404 || !contentType.includes('application/json')) {
+        setSubmitState({
+          status: 'unconfigured',
+          message:
+            lang === 'te'
+              ? 'స్థానిక ప్రివ్యూ మోడ్: ఫారమ్ ధృవీకరణ విజయవంతమైంది. లైవ్ సమర్పణ Vercel /api/briefing ఎన్విరాన్మెంట్ కనెక్షన్ తర్వాత పనిచేస్తుంది.'
+              : 'Local preview mode: validation succeeded. Live delivery routes through Vercel /api/briefing once backend environment variables are connected.',
+        });
+        return;
+      }
+
+      setSubmitState({
+        status: 'error',
+        message:
+          data?.error ||
+          (lang === 'te'
+            ? 'అభ్యర్థన పంపడంలో సమస్య ఏర్పడింది. దయచేసి మళ్లీ ప్రయత్నించండి.'
+            : 'Unable to submit your briefing request right now. Please try again.'),
+      });
+    } catch {
+      setSubmitState({
+        status: 'unconfigured',
+        message:
+          lang === 'te'
+            ? 'కనెక్షన్ అందుబాటులో లేదు — RISE అధికారిక బ్యాకెండ్ క్రెడెన్షియల్స్ నిర్ధారణలో ఉన్నాయి.'
+            : 'Unable to reach /api/briefing in this environment. Live delivery activates once deployed with official backend credentials.',
+      });
+    }
   };
 
   return (
     <div className="bg-white">
       <PageHeader
-        eyebrow={lang === 'te' ? 'సంప్రదించండి' : 'CONTACT RISE'}
-        breadcrumb={t.nav.contact}
-        title={t.nav.getInTouch}
+        eyebrow={lang === 'te' ? 'గోప్యమైన సంప్రదింపులు' : 'Confidential Executive Desk'}
+        title={
+          lang === 'te'
+            ? 'గోప్యమైన వ్యూహాత్మక బ్రీఫింగ్ కోరండి'
+            : 'Request Confidential Strategic Briefing'
+        }
         description={
           lang === 'te'
-            ? 'పరిశోధన సహకారం, క్షేత్రస్థాయి కార్యక్రమాలు లేదా మీడియా విచారణల కోసం మా బృందాన్ని సంప్రదించండి.'
-            : 'Reach out for research collaborations, community engagement inquiries, briefings, or press requests across Andhra Pradesh.'
+            ? 'మీ నియోజకవర్గం, ఎన్నికల కాలక్రమం మరియు పరిశోధన అవసరాలను గోప్యంగా చర్చించండి.'
+            : 'Connect discreetly with RISE leadership to scope constituency diagnostics, leadership audits, or election command-centre deployments.'
         }
+        breadcrumb={lang === 'te' ? 'సంప్రదించండి' : 'Contact'}
       />
 
-      <section className="rise-container py-12">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-          {/* Contact Details */}
-          <div className="space-y-5">
-            <div className="rounded-2xl border border-[#EDE3D6] bg-[#F7F1EA] p-6 sm:p-7">
-              <h2 className="text-[20px] font-extrabold text-[#111111]">
-                {t.footer.contactUs}
-              </h2>
-              <p className="mt-2 text-[14px] leading-[1.6] text-[#4C4744]">
-                {lang === 'te'
-                  ? 'మా సమన్వయ బృందం రెండు పని దినాలలోపు మీ సందేశానికి స్పందిస్తుంది.'
-                  : 'Our regional coordination desk responds to all inquiries within two working days.'}
-              </p>
+      <section className="py-16 lg:py-24">
+        <div className="rise-container">
+          <div className="grid gap-12 lg:grid-cols-12">
+            {/* Left Confidentiality & Office Details */}
+            <div className="space-y-6 lg:col-span-4">
+              <div className="rise-navy-grid rounded-2xl border border-[#1F3B68] bg-[#0B1D3A] p-7 text-white">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#CFA962]/15 text-[#E5CB92]">
+                  <Lock className="h-5 w-5" />
+                </span>
+                <h2 className="mt-4 text-[20px] font-bold">
+                  {lang === 'te' ? 'కఠిన గోప్యతా నిబద్ధత' : 'Confidentiality Protocol'}
+                </h2>
+                <p className="mt-2.5 text-[14px] leading-[1.7] text-white/80">
+                  {SITE_CONFIG.disclaimer[lang]}
+                </p>
+                <p className="mt-3 text-[13.5px] leading-[1.68] text-white/70">
+                  {lang === 'te'
+                    ? 'ఈ ఫారమ్ ద్వారా పంపే అన్ని వివరాలు పూర్తిగా గోప్యంగా ఉంచబడతాయి మరియు ఎటువంటి మూడవ పక్షాలతో పంచుకోబడవు.'
+                    : 'All briefings, constituency names, and strategic notes are treated under strict non-disclosure protocols and are never shared externally.'}
+                </p>
+              </div>
 
-              <ul className="mt-6 space-y-4 text-[14px] text-[#2B2724]">
-                <li className="flex items-start gap-3">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#E85404] shadow-2xs">
-                    <MapPin className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <div className="font-bold">
-                      {lang === 'te' ? 'కార్యాలయం' : 'Registered Office (Vijayawada)'}
-                    </div>
-                    <div className="text-[#5C5550]">
-                      54-19-20/12C, First Floor, Road No 1, Patamatalanka, Vijayawada, Andhra Pradesh 520008
-                    </div>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#E85404] shadow-2xs">
-                    <Mail className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <div className="font-bold">
-                      {lang === 'te' ? 'ఈమెయిల్' : 'Email'}
-                    </div>
-                    <a
-                      href="mailto:info@rise.org"
-                      className="text-[#5C5550] hover:text-[#E85404]"
-                    >
-                      {t.footer.email}
-                    </a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#E85404] shadow-2xs">
-                    <Phone className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <div className="font-bold">
-                      {lang === 'te' ? 'ఫోన్' : 'Phone'}
-                    </div>
-                    <a
-                      href="tel:+910000000000"
-                      className="text-[#5C5550] hover:text-[#E85404]"
-                    >
-                      {t.footer.phone}
-                    </a>
-                  </div>
-                </li>
-              </ul>
+              <div className="rounded-2xl border border-[#DCE1EA] bg-[#F7F6F3] p-6">
+                <h3 className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                  {lang === 'te' ? 'కార్యాలయ వివరాలు' : 'Advisory Desk Coordinates'}
+                </h3>
+                <ul className="mt-4 space-y-4 text-[13.5px] text-[#3C434F]">
+                  <li className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1D3A]" />
+                    <span>{SITE_CONFIG.contact.officeAddress[lang]}</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1D3A]" />
+                    <span>{SITE_CONFIG.contact.emailDisplay}</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1D3A]" />
+                    <span>{SITE_CONFIG.contact.phoneDisplay}</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#DFD0B2] bg-[#F5EFE3]/60 p-4 text-[12.5px] leading-relaxed text-[#3C434F]">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#B8924A]" />
+                <p>
+                  {lang === 'te'
+                    ? 'తరువాతి దశల కోసం తరచుగా అడిగే ప్రశ్నలను (FAQs) చూడండి.'
+                    : 'Evaluating RISE for the first time? Review our governance and confidentiality notes in the '}
+                  <Link
+                    to={localePath('/faq')}
+                    className="font-semibold text-[#0B1D3A] underline decoration-[#B8924A] underline-offset-2"
+                  >
+                    FAQs
+                  </Link>
+                  .
+                </p>
+              </div>
             </div>
 
-            {/* Updates Notification Signup (#notify) */}
-            <div
-              id="notify"
-              className="rounded-2xl border border-[#E6E2DC] bg-white p-6 rise-card-shadow"
-            >
-              <h3 className="text-[17px] font-extrabold text-[#111111]">
-                {lang === 'te' ? 'తాజా అప్‌డేట్‌లు పొందండి' : 'Get RISE updates'}
-              </h3>
-              <p className="mt-1.5 text-[13px] leading-[1.55] text-[#554F4A]">
-                {lang === 'te'
-                  ? 'కొత్త సర్వేలు, నివేదికలు మరియు ప్రజా కార్యక్రమాల సమాచారం కోసం ఈమెయిల్ నమోదు చేసుకోండి.'
-                  : 'Receive notifications when new surveys, briefings, and community camps are announced.'}
-              </p>
-              {notified ? (
-                <div className="mt-4 flex items-center gap-2 rounded-lg bg-[#FDF0E6] px-3.5 py-2.5 text-[13px] font-semibold text-[#C84500]">
-                  <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  <span>
-                    {lang === 'te'
-                      ? `${notifyEmail} నమోదైంది.`
-                      : `Subscribed ${notifyEmail} for RISE updates.`}
-                  </span>
-                </div>
-              ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (notifyEmail.trim()) setNotified(true);
-                  }}
-                  className="mt-4 flex gap-2"
-                >
-                  <input
-                    type="email"
-                    required
-                    value={notifyEmail}
-                    onChange={(e) => setNotifyEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="min-w-0 flex-1 rounded-lg border border-[#DCD6CE] px-3 py-2 text-[13.5px] focus:border-[#E85404] focus:outline-none focus:ring-2 focus:ring-[#E85404]/15"
-                  />
+            {/* Right Confidential 5-Field Briefing Form */}
+            <div className="lg:col-span-8">
+              <div className="rounded-2xl border border-[#DCE1EA] bg-white p-7 shadow-lg sm:p-10">
+                <h2 className="text-[24px] font-bold text-[#0B1D3A]">
+                  {lang === 'te' ? 'వ్యూహాత్మక బ్రీఫింగ్ ఫారమ్' : 'Briefing Request Form'}
+                </h2>
+                <p className="mt-1.5 text-[14px] text-[#5D6675]">
+                  {lang === 'te'
+                    ? 'అన్ని ఫీల్డ్‌లు తప్పనిసరి.'
+                    : 'All five fields and confidentiality confirmation are required.'}
+                </p>
+
+                <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+                  {/* Honeypot field hidden from human visitors */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="website">Website</label>
+                    <input
+                      id="website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="fullName"
+                        className="mb-1.5 block text-[13px] font-semibold text-[#0B1D3A]"
+                      >
+                        {lang === 'te' ? 'పూర్తి పేరు *' : 'Full Name *'}
+                      </label>
+                      <input
+                        id="fullName"
+                        name="fullName"
+                        type="text"
+                        required
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        placeholder={lang === 'te' ? 'ఉదా: రామ్ కుమార్' : 'e.g., Arjun Reddy'}
+                        className="w-full rounded-lg border border-[#CFD6E2] bg-white px-4 py-3 text-[14px] text-[#0B1D3A] focus:border-[#0B1D3A] focus:outline-none focus:ring-2 focus:ring-[#B8924A]/30"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="designation"
+                        className="mb-1.5 block text-[13px] font-semibold text-[#0B1D3A]"
+                      >
+                        {lang === 'te' ? 'హోదా / పాత్ర *' : 'Designation / Role *'}
+                      </label>
+                      <input
+                        id="designation"
+                        name="designation"
+                        type="text"
+                        required
+                        value={designation}
+                        onChange={(e) => setDesignation(e.target.value)}
+                        placeholder={
+                          lang === 'te'
+                            ? 'ఉదా: ఎమ్మెల్యే / అభ్యర్థి / చీఫ్ ఆఫ్ స్టాఫ్'
+                            : 'e.g., MLA, Candidate, Campaign Director'
+                        }
+                        className="w-full rounded-lg border border-[#CFD6E2] bg-white px-4 py-3 text-[14px] text-[#0B1D3A] focus:border-[#0B1D3A] focus:outline-none focus:ring-2 focus:ring-[#B8924A]/30"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="constituencyState"
+                        className="mb-1.5 block text-[13px] font-semibold text-[#0B1D3A]"
+                      >
+                        {lang === 'te' ? 'నియోజకవర్గం / రాష్ట్రం *' : 'Constituency / State *'}
+                      </label>
+                      <input
+                        id="constituencyState"
+                        name="constituencyState"
+                        type="text"
+                        required
+                        value={constituencyState}
+                        onChange={(e) => setConstituencyState(e.target.value)}
+                        placeholder={
+                          lang === 'te'
+                            ? 'ఉదా: విజయవాడ / ఆంధ్రప్రదేశ్'
+                            : 'e.g., Vijayawada / Andhra Pradesh'
+                        }
+                        className="w-full rounded-lg border border-[#CFD6E2] bg-white px-4 py-3 text-[14px] text-[#0B1D3A] focus:border-[#0B1D3A] focus:outline-none focus:ring-2 focus:ring-[#B8924A]/30"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="scope"
+                        className="mb-1.5 block text-[13px] font-semibold text-[#0B1D3A]"
+                      >
+                        {lang === 'te' ? 'అవసరమైన సేవ *' : 'Scope of Interest *'}
+                      </label>
+                      <select
+                        id="scope"
+                        name="scope"
+                        required
+                        value={scope}
+                        onChange={(e) => setScope(e.target.value)}
+                        className="w-full rounded-lg border border-[#CFD6E2] bg-white px-4 py-3 text-[14px] text-[#0B1D3A] focus:border-[#0B1D3A] focus:outline-none focus:ring-2 focus:ring-[#B8924A]/30"
+                      >
+                        {SERVICE_SCOPES.map((s) => (
+                          <option key={s.id} value={s.id}>
+                            {lang === 'te' ? s.labelTe : s.labelEn}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="message"
+                      className="mb-1.5 block text-[13px] font-semibold text-[#0B1D3A]"
+                    >
+                      {lang === 'te' ? 'మీ సందేశం / అవసరం *' : 'Message / Briefing Context *'}
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
+                      rows={5}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder={
+                        lang === 'te'
+                          ? 'మీ కాలక్రమం, భౌగోళిక పరిధి లేదా చర్చించాల్సిన అంశాలను క్లుప్తంగా వివరించండి.'
+                          : 'Share your expected timeline, constituency scope, and preferred briefing format.'
+                      }
+                      className="w-full rounded-lg border border-[#CFD6E2] bg-white px-4 py-3 text-[14px] text-[#0B1D3A] focus:border-[#0B1D3A] focus:outline-none focus:ring-2 focus:ring-[#B8924A]/30"
+                    />
+                  </div>
+
+                  {/* Mandatory Consent Checkbox */}
+                  <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-4 text-[13px] leading-relaxed text-[#3C434F]">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      className="mt-1 h-4 w-4 accent-[#0B1D3A]"
+                    />
+                    <span>
+                      {lang === 'te'
+                        ? 'ఈ బ్రీఫింగ్ అభ్యర్థనను ప్రాసెస్ చేయడానికి నా వివరాలను గోప్యంగా ఉపయోగించేందుకు నేను అంగీకరిస్తున్నాను ('
+                        : 'I confirm that RISE may process these details confidentially solely to respond to this briefing request, in line with the '}
+                      <Link
+                        to={localePath('/privacy')}
+                        className="font-semibold text-[#0B1D3A] underline decoration-[#B8924A]"
+                      >
+                        {lang === 'te' ? 'గోప్యతా విధానం' : 'Privacy Policy'}
+                      </Link>
+                      {lang === 'te' ? ' ప్రకారం).' : '.'}
+                    </span>
+                  </label>
+
+                  {/* Honest Submission Status Banners */}
+                  {submitState.status === 'success' && (
+                    <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-[13.5px] text-emerald-950">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+                      <div>
+                        <p className="font-bold">
+                          {lang === 'te'
+                            ? 'మీ బ్రీఫింగ్ అభ్యర్థన స్వీకరించబడింది.'
+                            : 'Confidential briefing request received.'}
+                        </p>
+                        <p className="mt-0.5">
+                          Reference ID:{' '}
+                          <span className="font-mono font-semibold">{submitState.referenceId}</span>
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {submitState.status === 'unconfigured' && (
+                    <div className="flex items-start gap-3 rounded-xl border border-[#DFD0B2] bg-[#F5EFE3] p-4 text-[13.5px] text-[#0B1D3A]">
+                      <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#B8924A]" />
+                      <p>{submitState.message}</p>
+                    </div>
+                  )}
+
+                  {submitState.status === 'error' && (
+                    <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-[13.5px] text-red-900">
+                      <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
+                      <p>{submitState.message}</p>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="cursor-pointer rounded-lg bg-[#E85404] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#CF4700] whitespace-nowrap"
+                    disabled={submitState.status === 'submitting'}
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#0B1D3A] px-6 py-3.5 text-[14.5px] font-bold text-white shadow-md transition-colors hover:bg-[#142C52] disabled:opacity-65 sm:w-auto"
                   >
-                    {lang === 'te' ? 'చేరండి' : 'Subscribe'}
+                    <Send className="h-4 w-4 text-[#CFA962]" />
+                    <span>
+                      {submitState.status === 'submitting'
+                        ? lang === 'te'
+                          ? 'పంపబడుతోంది...'
+                          : 'Submitting...'
+                        : lang === 'te'
+                        ? 'గోప్యమైన అభ్యర్థన పంపండి'
+                        : 'Submit Confidential Briefing Request'}
+                    </span>
                   </button>
                 </form>
-              )}
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="rounded-2xl border border-[#E6E2DC] bg-white p-6 rise-card-shadow sm:p-8">
-            {submitted ? (
-              <div className="flex flex-col items-center py-10 text-center">
-                <CheckCircle2 className="h-12 w-12 text-[#E85404]" />
-                <h3 className="mt-4 text-[22px] font-bold text-[#141214]">
-                  {lang === 'te'
-                    ? 'మీ సందేశం విజయవంతంగా పంపబడింది'
-                    : 'Thank you for reaching out'}
-                </h3>
-                <p className="mt-2 max-w-md text-[14.5px] text-[#4C4744]">
-                  {lang === 'te'
-                    ? `ధన్యవాదాలు ${name}. మా ${region} బృందం త్వరలో మిమ్మల్ని సంప్రదిస్తుంది.`
-                    : `Thank you, ${name}. Our ${region} desk has noted your message and will respond to ${email} shortly.`}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setName('');
-                    setEmail('');
-                    setMessage('');
-                  }}
-                  className="mt-6 cursor-pointer rounded-lg border border-[#E85404] px-5 py-2 text-[13.5px] font-semibold text-[#E85404] hover:bg-[#E85404] hover:text-white"
-                >
-                  {lang === 'te' ? 'మరో సందేశం పంపండి' : 'Send another message'}
-                </button>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1.5 block text-[13px] font-semibold text-[#23201E]">
-                      {lang === 'te' ? 'పూర్తి పేరు' : 'Full name'}
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder={lang === 'te' ? 'మీ పేరు' : 'Your full name'}
-                      className="w-full rounded-lg border border-[#DCD6CE] px-3.5 py-2.5 text-[14px] focus:border-[#E85404] focus:outline-none focus:ring-2 focus:ring-[#E85404]/15"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-[13px] font-semibold text-[#23201E]">
-                      {lang === 'te' ? 'ఈమెయిల్' : 'Email address'}
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      className="w-full rounded-lg border border-[#DCD6CE] px-3.5 py-2.5 text-[14px] focus:border-[#E85404] focus:outline-none focus:ring-2 focus:ring-[#E85404]/15"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-[13px] font-semibold text-[#23201E]">
-                    {lang === 'te' ? 'ప్రాంతం' : 'Region of interest'}
-                  </label>
-                  <select
-                    value={region}
-                    onChange={(e) => setRegion(e.target.value)}
-                    className="w-full rounded-lg border border-[#DCD6CE] bg-white px-3.5 py-2.5 text-[14px] focus:border-[#E85404] focus:outline-none focus:ring-2 focus:ring-[#E85404]/15"
-                  >
-                    <option value="North Andhra">{t.regions.northAndhra.name}</option>
-                    <option value="Coastal Andhra">{t.regions.coastalAndhra.name}</option>
-                    <option value="Rayalaseema">{t.regions.rayalaseema.name}</option>
-                    <option value="Statewide">{lang === 'te' ? 'రాష్ట్రవ్యాప్తంగా' : 'Statewide / General'}</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-[13px] font-semibold text-[#23201E]">
-                    {lang === 'te' ? 'సందేశం' : 'Message'}
-                  </label>
-                  <textarea
-                    required
-                    rows={5}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder={
-                      lang === 'te'
-                        ? 'మీ వివరాలను ఇక్కడ రాయండి…'
-                        : 'Tell us how we can collaborate or support your inquiry…'
-                    }
-                    className="w-full resize-y rounded-lg border border-[#DCD6CE] px-3.5 py-2.5 text-[14px] focus:border-[#E85404] focus:outline-none focus:ring-2 focus:ring-[#E85404]/15"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-[7px] bg-[#E85404] px-6 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#CF4700]"
-                >
-                  <Send className="h-4 w-4" />
-                  {t.common.submit}
-                </button>
-              </form>
-            )}
+            </div>
           </div>
         </div>
       </section>

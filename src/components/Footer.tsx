@@ -1,173 +1,183 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Linkedin, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { RiseLogo } from './RiseLogo';
 import { LanguageToggle } from './LanguageToggle';
-import {
-  FacebookIcon,
-  InstagramIcon,
-  XSocialIcon,
-  YouTubeIcon,
-} from './BrandIcons';
+import { XSocialIcon } from './BrandIcons';
 import { useLanguage } from '../context/LanguageContext';
-import { SOCIAL_LINKS } from '../data/content';
+import { SITE_CONFIG, SITE_FLAGS } from '../config/siteFlags';
 
 export const Footer: React.FC = () => {
-  const { lang, t } = useLanguage();
+  const { lang, t, localePath } = useLanguage();
 
   return (
-    <footer className="border-t border-[#EAE5DE] bg-white">
-      <div className="rise-container py-9">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-[1.05fr_1.3fr_1.15fr_1.2fr_0.9fr_0.85fr] lg:items-start lg:gap-0">
-          {/* Col 1: Logo */}
-          <div className="lg:pr-6">
-            <Link to="/" className="inline-flex focus:outline-none">
-              <RiseLogo size="md" />
+    <footer className="border-t-2 border-[#B8924A] bg-[#0B1D3A] text-white">
+      <div className="rise-container py-14 lg:py-16">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+          {/* Brand Column */}
+          <div className="lg:col-span-4">
+            <Link to={localePath('/')} className="inline-block">
+              <RiseLogo size="md" tone="light" />
             </Link>
-          </div>
-
-          {/* Col 2: Bio */}
-          <div className="lg:border-l lg:border-[#E9E4DD] lg:px-6">
-            <p className="max-w-[230px] text-[12.5px] leading-[1.6] text-[#3F3A37]">
+            <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-white/75">
               {t.footer.bio}
             </p>
-          </div>
-
-          {/* Col 3: Quick Links */}
-          <div className="lg:border-l lg:border-[#E9E4DD] lg:px-6">
-            <h3 className="mb-2.5 text-[12.5px] font-bold text-[#141214]">
-              {t.footer.quickLinks}
-            </h3>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[12px] text-[#45403D]">
-              <Link to="/" className="hover:text-[#E85404]">
-                {t.footer.links.home}
-              </Link>
-              <Link to="/newsroom" className="hover:text-[#E85404]">
-                {t.footer.links.newsroom}
-              </Link>
-              <Link to="/about" className="hover:text-[#E85404]">
-                {t.footer.links.about}
-              </Link>
-              <Link to="/media" className="hover:text-[#E85404]">
-                {t.footer.links.media}
-              </Link>
-              <Link to="/work" className="hover:text-[#E85404]">
-                {t.footer.links.work}
-              </Link>
-              <Link to="/get-involved" className="hover:text-[#E85404] whitespace-nowrap">
-                {t.footer.links.getInvolved}
-              </Link>
-              <Link to="/research" className="hover:text-[#E85404]">
-                {t.footer.links.research}
-              </Link>
-              <Link to="/contact" className="hover:text-[#E85404]">
-                {t.footer.links.contact}
-              </Link>
+            <div className="mt-5 inline-flex items-start gap-2 rounded-lg border border-[#CFA962]/30 bg-[#071326]/70 px-3.5 py-2.5 text-[12px] leading-snug text-[#E5CB92]">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA962]" />
+              <span>{SITE_CONFIG.disclaimer[lang]}</span>
             </div>
           </div>
 
-          {/* Col 4: Contact Us */}
-          <div className="lg:border-l lg:border-[#E9E4DD] lg:px-6">
-            <h3 className="mb-2.5 text-[12.5px] font-bold text-[#141214]">
-              {t.footer.contactUs}
+          {/* Firm Links */}
+          <div className="lg:col-span-2">
+            <h3 className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#CFA962]">
+              {t.footer.quickLinks}
             </h3>
-            <ul className="space-y-1.5 text-[12px] text-[#45403D]">
-              <li className="flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#5C5652]" strokeWidth={1.7} />
-                <span>{t.footer.address}</span>
+            <ul className="mt-4 space-y-2.5 text-[13.5px] text-white/80">
+              <li>
+                <Link to={localePath('/about')} className="hover:text-[#E5CB92]">
+                  {t.nav.aboutUs}
+                </Link>
               </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-[#5C5652]" strokeWidth={1.7} />
-                <a href="mailto:info@rise.org" className="hover:text-[#E85404]">
-                  {t.footer.email}
-                </a>
+              <li>
+                <Link to={localePath('/founder')} className="hover:text-[#E5CB92]">
+                  {t.nav.founder}
+                </Link>
               </li>
-              <li className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#5C5652]" strokeWidth={1.7} />
-                <a href="tel:+910000000000" className="hover:text-[#E85404]">
-                  {t.footer.phone}
-                </a>
+              <li>
+                <Link to={localePath('/why-rise')} className="hover:text-[#E5CB92]">
+                  {t.nav.whyRise}
+                </Link>
+              </li>
+              {SITE_FLAGS.showTeam && (
+                <li>
+                  <Link to={localePath('/team')} className="hover:text-[#E5CB92]">
+                    {t.nav.team}
+                  </Link>
+                </li>
+              )}
+              <li>
+                <Link to={localePath('/media')} className="hover:text-[#E5CB92]">
+                  {t.nav.media}
+                </Link>
+              </li>
+              <li>
+                <Link to={localePath('/faq')} className="hover:text-[#E5CB92]">
+                  {t.footer.faq}
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 5: Follow Us (brand colored icons matching mockup!) */}
-          <div className="lg:border-l lg:border-[#E9E4DD] lg:px-5">
-            <h3 className="mb-3 text-[12.5px] font-bold text-[#141214]">
-              {t.footer.followUs}
+          {/* Advisory Links */}
+          <div className="lg:col-span-2">
+            <h3 className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#CFA962]">
+              {t.footer.advisory}
             </h3>
-            <div className="flex items-center gap-2.5">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="transition-transform hover:scale-110"
-              >
-                <InstagramIcon colored className="h-[19px] w-[19px]" />
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                className="transition-transform hover:scale-110"
-              >
-                <FacebookIcon colored className="h-[19px] w-[19px]" />
-              </a>
-              <a
-                href={SOCIAL_LINKS.x}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Dr. Praveen Pullata / RISE on X"
-                className="text-[#181615] transition-transform hover:scale-110"
-              >
-                <XSocialIcon className="h-[16px] w-[16px]" />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-                className="transition-transform hover:scale-110"
-              >
-                <YouTubeIcon colored className="h-[20px] w-[20px]" />
-              </a>
-            </div>
+            <ul className="mt-4 space-y-2.5 text-[13.5px] text-white/80">
+              <li>
+                <Link to={localePath('/services')} className="hover:text-[#E5CB92]">
+                  {t.nav.services}
+                </Link>
+              </li>
+              <li>
+                <Link to={localePath('/process')} className="hover:text-[#E5CB92]">
+                  {t.nav.process}
+                </Link>
+              </li>
+              <li>
+                <Link to={localePath('/track-record')} className="hover:text-[#E5CB92]">
+                  {t.nav.trackRecord}
+                </Link>
+              </li>
+              <li>
+                <Link to={localePath('/case-studies')} className="hover:text-[#E5CB92]">
+                  {t.nav.caseStudies}
+                </Link>
+              </li>
+              <li>
+                <Link to={localePath('/insights')} className="hover:text-[#E5CB92]">
+                  {t.nav.insights}
+                </Link>
+              </li>
+              <li>
+                <Link to={localePath('/contact')} className="hover:text-[#E5CB92]">
+                  {t.nav.requestBriefing}
+                </Link>
+              </li>
+            </ul>
           </div>
 
-          {/* Col 6: Language */}
-          <div className="lg:border-l lg:border-[#E9E4DD] lg:pl-5">
-            <h3 className="mb-3 text-[12.5px] font-bold text-[#141214]">
-              {t.footer.language}
+          {/* Contact & Language */}
+          <div className="lg:col-span-4">
+            <h3 className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#CFA962]">
+              {t.footer.contactUs}
             </h3>
-            <LanguageToggle compact />
+            <ul className="mt-4 space-y-3 text-[13px] text-white/80">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA962]" />
+                <span>{SITE_CONFIG.contact.officeAddress[lang]}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA962]" />
+                <span>{SITE_CONFIG.contact.emailDisplay}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA962]" />
+                <span>{SITE_CONFIG.contact.phoneDisplay}</span>
+              </li>
+            </ul>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+              <div>
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/60">
+                  {t.footer.connect}
+                </p>
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href={SITE_CONFIG.contact.socials.x}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="X profile"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white/85 transition-colors hover:border-[#CFA962] hover:text-[#CFA962]"
+                  >
+                    <XSocialIcon className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={SITE_CONFIG.contact.socials.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="LinkedIn profile"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white/85 transition-colors hover:border-[#CFA962] hover:text-[#CFA962]"
+                  >
+                    <Linkedin className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/60">
+                  {t.footer.language}
+                </p>
+                <LanguageToggle tone="dark" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Bottom Legal Bar */}
-      <div className="border-t border-[#ECE7E0] bg-[#FAF8F5]">
-        <div className="rise-container flex flex-col items-center justify-between gap-2 py-3 text-[11.5px] text-[#5B5550] sm:flex-row">
-          <p>{t.footer.copyright}</p>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link to="/faq" className="hover:text-[#E85404]">
-              FAQ
-            </Link>
-            <span className="text-[#CFC9C1]">|</span>
-            <Link to="/about#records" className="hover:text-[#E85404]">
-              {lang === 'te' ? 'సంస్థాగత రికార్డులు' : 'Corporate Records'}
-            </Link>
-            <span className="text-[#CFC9C1]">|</span>
-            <Link to="/privacy" className="hover:text-[#E85404]">
+      <div className="border-t border-white/10 bg-[#071326]">
+        <div className="rise-container flex flex-col items-center justify-between gap-3 py-4 text-[12px] text-white/65 sm:flex-row">
+          <p>{SITE_CONFIG.copyright[lang]}</p>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link to={localePath('/privacy')} className="hover:text-[#E5CB92]">
               {t.footer.privacy}
             </Link>
-            <span className="text-[#CFC9C1]">|</span>
-            <Link to="/terms" className="hover:text-[#E85404]">
-              {t.footer.terms}
+            <Link to={localePath('/disclaimer')} className="hover:text-[#E5CB92]">
+              {t.footer.disclaimerLabel}
             </Link>
-            <span className="text-[#CFC9C1]">|</span>
-            <Link to="/accessibility" className="hover:text-[#E85404]">
+            <Link to={localePath('/accessibility')} className="hover:text-[#E5CB92]">
               {t.footer.accessibility}
             </Link>
           </div>

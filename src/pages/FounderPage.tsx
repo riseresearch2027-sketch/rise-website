@@ -1,0 +1,213 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Award, Building2, Linkedin } from 'lucide-react';
+import { PageHeader } from '../components/PageHeader';
+import { XSocialIcon } from '../components/BrandIcons';
+import { LightboxModal } from '../components/Modals';
+import { ScrollReveal, SectionRule } from '../components/MotionPrimitives';
+import { AWARDS_GALLERY, FOUNDER_DATA, pick } from '../data/blueprintData';
+import { useLanguage } from '../context/LanguageContext';
+import { SITE_CONFIG } from '../config/siteFlags';
+
+export const FounderPage: React.FC = () => {
+  const { lang, localePath } = useLanguage();
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  return (
+    <div className="bg-white">
+      <PageHeader
+        eyebrow={lang === 'te' ? 'వ్యవస్థాపకుల ప్రొఫైల్' : 'Founder & Leadership'}
+        title={pick(FOUNDER_DATA.name, lang)}
+        description={pick(FOUNDER_DATA.role, lang)}
+        breadcrumb={lang === 'te' ? 'వ్యవస్థాపకులు' : 'Founder'}
+        ctaLabel={lang === 'te' ? 'వ్యవస్థాపకుల బ్రీఫింగ్ కోరండి' : 'Request Founder Briefing'}
+        ctaTo="/contact?scope=founder-briefing"
+      />
+
+      {/* Executive Profile Spread */}
+      <section className="border-b border-[#E2E5EC] py-16 lg:py-20">
+        <div className="rise-container">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+            {/* Portrait Card */}
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-[#DFD0B2] bg-[#0B1D3A] p-3 shadow-xl">
+                <img
+                  src={FOUNDER_DATA.portraitSquare}
+                  alt={pick(FOUNDER_DATA.name, lang)}
+                  className="aspect-square w-full rounded-xl object-cover object-top"
+                />
+                <div className="p-4 text-white">
+                  <p className="text-[18px] font-bold">{pick(FOUNDER_DATA.name, lang)}</p>
+                  <p className="mt-1 text-[13px] text-[#E3CFA4]">{pick(FOUNDER_DATA.role, lang)}</p>
+                  <div className="mt-4 flex items-center gap-2.5 border-t border-white/15 pt-4">
+                    <a
+                      href={SITE_CONFIG.contact.socials.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-3 py-1.5 text-[12px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
+                    >
+                      <Linkedin className="h-3.5 w-3.5" />
+                      LinkedIn
+                    </a>
+                    <a
+                      href={SITE_CONFIG.contact.socials.x}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-3 py-1.5 text-[12px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
+                    >
+                      <XSocialIcon className="h-3 w-3" />
+                      X
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bio & Guiding Philosophy */}
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-2.5">
+                <SectionRule />
+                <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+                  {lang === 'te' ? 'ప్రస్థానం & దృష్టికోణం' : 'Executive Biography'}
+                </span>
+              </div>
+
+              <blockquote className="mt-5 rounded-xl border-l-4 border-[#B8924A] bg-[#F5EFE3]/60 px-6 py-5 text-[20px] font-semibold leading-snug text-[#0B1D3A] sm:text-[23px]">
+                “{pick(FOUNDER_DATA.quote, lang)}”
+              </blockquote>
+
+              <div className="mt-6 space-y-4 text-[16px] leading-[1.78] text-[#3C434F]">
+                {FOUNDER_DATA.bio.map((p, idx) => (
+                  <p key={idx}>{pick(p, lang)}</p>
+                ))}
+              </div>
+
+              {/* Four Core Values */}
+              <div className="mt-8 grid grid-cols-2 gap-3.5">
+                {FOUNDER_DATA.coreValues.map((val, idx) => (
+                  <div
+                    key={val.en}
+                    className="rounded-xl border border-[#DCE1EA] bg-[#F7F6F3] px-4 py-3.5"
+                  >
+                    <span className="font-mono text-[11px] font-bold text-[#B8924A]">
+                      0{idx + 1}
+                    </span>
+                    <p className="mt-1 text-[14px] font-bold text-[#0B1D3A]">
+                      {pick(val, lang)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8">
+                <Link
+                  to={localePath('/contact?scope=founder-briefing')}
+                  className="inline-flex items-center gap-2 rounded-[8px] bg-[#0B1D3A] px-6 py-3.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#142C52]"
+                >
+                  <span>
+                    {lang === 'te'
+                      ? 'గోప్యమైన వ్యవస్థాపకుల బ్రీఫింగ్ కోరండి'
+                      : 'Request Confidential Founder Briefing'}
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[#CFA962]" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Awards & Honours Archive */}
+      <section className="border-b border-[#E2E5EC] bg-[#F7F6F3] py-16 lg:py-20">
+        <div className="rise-container">
+          <div className="flex items-center gap-2.5">
+            <SectionRule />
+            <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+              {lang === 'te' ? 'పురస్కారాలు & సత్కారాలు' : 'Awards & Honours'}
+            </span>
+          </div>
+          <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A]">
+            {lang === 'te'
+              ? 'అధికారిక వేడుకల ఫోటో ఆర్కైవ్'
+              : 'Verified Ceremony Archive'}
+          </h2>
+          <p className="mt-2 text-[14.5px] text-[#5D6675]">
+            {lang === 'te'
+              ? 'పూర్తి చిత్రాన్ని చూడటానికి ఏదైనా ఫోటోపై క్లిక్ చేయండి.'
+              : 'Select any photograph to inspect full ceremony details.'}
+          </p>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {AWARDS_GALLERY.map((photo, idx) => (
+              <ScrollReveal key={photo.id} delay={idx * 0.05}>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIdx(idx)}
+                  className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white text-left rise-card-shadow rise-card-shadow-hover"
+                >
+                  <div
+                    className={`aspect-[4/3] w-full overflow-hidden bg-[#0B1D3A] ${
+                      photo.contain ? 'p-3' : ''
+                    }`}
+                  >
+                    <img
+                      src={photo.image}
+                      alt={pick(photo.caption, lang)}
+                      className={`h-full w-full transition-transform duration-300 group-hover:scale-105 ${
+                        photo.contain ? 'object-contain' : 'object-cover object-top'
+                      }`}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-4">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B8924A]">
+                        <Award className="h-3.5 w-3.5" />
+                        {photo.date}
+                      </span>
+                      <p className="mt-1.5 text-[14px] font-semibold leading-snug text-[#0B1D3A]">
+                        {pick(photo.caption, lang)}
+                      </p>
+                    </div>
+                    <p className="mt-2 text-[12px] text-[#5D6675]">{pick(photo.location, lang)}</p>
+                  </div>
+                </button>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* RISE Group Footprint */}
+      <section className="py-16 lg:py-20">
+        <div className="rise-container">
+          <div className="flex items-center gap-2.5">
+            <SectionRule />
+            <h2 className="text-[26px] font-bold tracking-tight text-[#0B1D3A]">
+              {lang === 'te' ? 'RISE గ్రూప్ కార్యకలాపాలు' : 'RISE Group Footprint'}
+            </h2>
+          </div>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {FOUNDER_DATA.riseGroupFootprint.map((item) => (
+              <div key={item.title.en} className="rounded-xl border border-[#DCE1EA] bg-[#F7F6F3] p-6">
+                <Building2 className="h-5 w-5 text-[#B8924A]" />
+                <h3 className="mt-3 text-[16px] font-bold text-[#0B1D3A]">
+                  {pick(item.title, lang)}
+                </h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-[#5D6675]">
+                  {pick(item.desc, lang)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <LightboxModal
+        photos={AWARDS_GALLERY}
+        activeIndex={lightboxIdx}
+        onChangeIndex={setLightboxIdx}
+      />
+    </div>
+  );
+};

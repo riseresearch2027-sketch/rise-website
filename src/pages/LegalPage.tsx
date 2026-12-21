@@ -1,53 +1,102 @@
 import React from 'react';
+import { ShieldCheck } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { SITE_CONFIG } from '../config/siteFlags';
 import { useLanguage } from '../context/LanguageContext';
 
-export const LegalPage: React.FC<{ kind: 'privacy' | 'terms' | 'accessibility' }> = ({
-  kind,
-}) => {
-  const { lang, t } = useLanguage();
+export type LegalKind = 'privacy' | 'disclaimer' | 'terms' | 'accessibility';
 
-  const meta = {
+export const LegalPage: React.FC<{ kind: LegalKind }> = ({ kind }) => {
+  const { lang } = useLanguage();
+
+  const content = {
     privacy: {
-      title: t.footer.privacy,
+      title: lang === 'te' ? 'గోప్యతా విధానం' : 'Privacy Policy',
+      eyebrow: lang === 'te' ? 'డేటా రక్షణ & గోప్యత' : 'Data Protection',
+      desc:
+        lang === 'te'
+          ? 'గోప్యమైన బ్రీఫింగ్ అభ్యర్థనలు మరియు సందర్శకుల సమాచారాన్ని RISE ఎలా రక్షిస్తుందో వివరాలు.'
+          : 'How RISE handles confidential briefing submissions, consent, and client research materials.',
       sections: [
         {
-          heading: lang === 'te' ? 'సమాచార సేకరణ' : 'Information We Collect',
-          body:
+          h: lang === 'te' ? '1. సేకరించే సమాచారం' : '1. Information Collected',
+          p:
             lang === 'te'
-              ? 'సంప్రదింపు ఫారమ్ ద్వారా మీరు స్వచ్ఛందంగా అందించిన పేరు, ఈమెయిల్ మరియు సందేశ వివరాలను మాత్రమే మేము స్వీకరిస్తాము.'
-              : 'We collect only the contact details you voluntarily share when reaching out through our inquiry or volunteer registration forms.',
+              ? 'గోప్యమైన బ్రీఫింగ్ ఫారమ్ ద్వారా మీరు స్వచ్ఛందంగా అందించిన పేరు, హోదా, నియోజకవర్గం/రాష్ట్రం, సేవా పరిధి మరియు సందేశం మాత్రమే సేకరించబడతాయి.'
+              : 'We collect only the information you explicitly provide via our Confidential Briefing Request form: full name, designation/role, constituency/state, scope of interest, and briefing message, alongside your explicit consent confirmation.',
         },
         {
-          heading: lang === 'te' ? 'పరిశోధన డేటా గోప్యత' : 'Research Anonymization',
-          body:
+          h: lang === 'te' ? '2. వినియోగం & గోప్యత' : '2. Use & Confidentiality',
+          p:
             lang === 'te'
-              ? 'ప్రజా నివేదికలలో ఎప్పుడూ వ్యక్తిగత గుర్తింపు వివరాలు ప్రచురించబడవు; అన్ని సర్వే ప్రతిస్పందనలు అనామకంగా సంక్షిప్తీకరించబడతాయి.'
-              : 'All field surveys follow informed-consent protocols. Individual responses are strictly anonymized before analysis and publication.',
+              ? 'అన్ని నియోజకవర్గ పరిశోధనలు, ఓటర్ డేటా, అభ్యర్థి మూల్యాంకనాలు మరియు వ్యూహాత్మక మెమోలు క్లయింట్ సొంతం మరియు కఠిన గోప్యతా నియమాల కింద రక్షించబడతాయి. మేము సమాచారాన్ని మూడవ పక్షాలకు విక్రయించము.'
+              : 'All constituency research, voter data, candidate assessments, and strategic memos belong to the commissioning client and are safeguarded under strict confidentiality protocols. Submitted inquiries are never sold or shared with unauthorised third parties.',
+        },
+        {
+          h: lang === 'te' ? '3. డేటా భద్రత & నియంత్రణ' : '3. Retention & Access Requests',
+          p:
+            lang === 'te'
+              ? 'మీ వివరాలను సవరించడానికి లేదా తొలగించడానికి RISE అధికారిక గోప్యతా డెస్క్‌ను సంప్రదించవచ్చు.'
+              : 'Commissioning parties may request correction or deletion of submitted briefing inquiries via the official RISE contact channel once finalised.',
+        },
+      ],
+    },
+    disclaimer: {
+      title: lang === 'te' ? 'డిస్‌క్లెయిమర్' : 'Disclaimer',
+      eyebrow: lang === 'te' ? 'పక్షపాతరహిత ప్రకటన' : 'Non-Partisan Notice',
+      desc: SITE_CONFIG.disclaimer[lang],
+      sections: [
+        {
+          h: lang === 'te' ? 'స్వతంత్ర సలహా సంస్థ' : 'Independent Advisory Mandate',
+          p: SITE_CONFIG.disclaimer[lang],
+        },
+        {
+          h: lang === 'te' ? 'ఎన్నికల గణాంకాల గమనిక' : 'Statistical & Dossier Notes',
+          p:
+            lang === 'te'
+              ? 'ఈ వెబ్‌సైట్‌లోని ముందస్తు బ్రోచర్ గణాంకాలు తుది ప్రచురణకు ముందు అధికారిక ECI మరియు RISE రికార్డులతో ధృవీకరణకు లోబడి ఉంటాయి.'
+              : 'Figures marked with (†) are reproduced from pre-launch RISE briefing materials pending final client verification against official Election Commission of India (ECI) records and archival documentation prior to formal public release.',
+        },
+        {
+          h: lang === 'te' ? 'నమూనా డ్యాష్‌బోర్డ్ ప్రివ్యూలు' : 'Illustrative Interface Previews',
+          p:
+            lang === 'te'
+              ? 'వెబ్‌సైట్‌లో చూపిన GIS మరియు నివేదిక డ్యాష్‌బోర్డ్ చిత్రాలు పూర్తిగా ప్రదర్శన నమూనాలు మాత్రమే; వాటిలో వాస్తవ ఓటర్ లేదా క్లయింట్ డేటా లేదు.'
+              : 'Dashboard mockups, heat-map grids, and decision-product schematics displayed on this website contain purely illustrative placeholder visuals and do not represent live voter or client datasets.',
         },
       ],
     },
     terms: {
-      title: t.footer.terms,
+      title: lang === 'te' ? 'వినియోగ నిబంధనలు' : 'Terms of Use',
+      eyebrow: lang === 'te' ? 'చట్టపరమైన నోటీసు' : 'Legal Terms',
+      desc:
+        lang === 'te'
+          ? 'RISE వెబ్‌సైట్ మరియు ప్రచురిత సమాచార వినియోగ నిబంధనలు.'
+          : 'Terms governing access to RISE advisory materials and web resources.',
       sections: [
         {
-          heading: lang === 'te' ? 'విషయ వినియోగం' : 'Use of Content',
-          body:
+          h: lang === 'te' ? 'సమాచార ఉద్దేశ్యం' : 'Informational Scope',
+          p:
             lang === 'te'
-              ? 'RISE ప్రచురించిన సంక్షిప్త నివేదికలను మూలాన్ని సూచించి విద్యా మరియు పౌర అవగాహన కోసం వినియోగించవచ్చు.'
-              : 'Published briefings and public summaries may be cited for educational and civic discussion with clear attribution to RISE.',
+              ? 'ఈ వెబ్‌సైట్ RISE సేవలు మరియు పద్ధతులను పరిచయం చేయడానికి మాత్రమే ఉద్దేశించబడింది. తుది సేవా నిబంధనలు ప్రత్యేక క్లయింట్ ఒప్పందం ద్వారా నిర్ధారించబడతాయి.'
+              : 'Content on this site is provided for executive informational purposes only. Formal advisory scopes, deliverables, and confidentiality covenants are governed exclusively by executed client engagement agreements.',
         },
       ],
     },
     accessibility: {
-      title: t.footer.accessibility,
+      title: lang === 'te' ? 'యాక్సెసిబిలిటీ ప్రకటన' : 'Accessibility Statement',
+      eyebrow: lang === 'te' ? 'అందరికీ అందుబాటులో' : 'Inclusive Design',
+      desc:
+        lang === 'te'
+          ? 'అందరు పాఠకులకు స్పష్టమైన మరియు సులభమైన డిజిటల్ అనుభవాన్ని అందించడంలో RISE కట్టుబడి ఉంది.'
+          : 'RISE is committed to WCAG-aligned contrast, readable typography, keyboard navigation, and bilingual clarity.',
       sections: [
         {
-          heading: lang === 'te' ? 'అందరికీ అందుబాటులో' : 'Inclusive Digital Access',
-          body:
+          h: lang === 'te' ? 'అంతర్నిర్మిత సౌకర్యాలు' : 'Built-in Controls',
+          p:
             lang === 'te'
-              ? 'తెలుగు మరియు ఆంగ్ల భాషలలో స్పష్టమైన ఫాంట్లు, కీబోర్డ్ నావిగేషన్ మరియు తగిన రంగు వ్యత్యాసంతో ఈ వెబ్‌సైట్ రూపొందించబడింది.'
-              : 'This site provides full English and Telugu bilingual support, keyboard-accessible controls, semantic landmarks, and high-contrast typography.',
+              ? 'హెడర్‌లోని A− / A / A+ ఫాంట్ స్కేలింగ్, హై-కాంట్రాస్ట్ మోడ్, కీబోర్డ్ నావిగేషన్, స్పష్టమైన తెలుగు & ఇంగ్లీష్ ఫాంట్లు మరియు మోషన్ తగ్గింపు మద్దతు అందుబాటులో ఉన్నాయి.'
+              : 'Every page supports live font scaling (A− / A / A+), high-contrast mode, keyboard-navigable menus and modals, semantic headings, prefers-reduced-motion compliance, and full English / Telugu script legibility.',
         },
       ],
     },
@@ -56,18 +105,29 @@ export const LegalPage: React.FC<{ kind: 'privacy' | 'terms' | 'accessibility' }
   return (
     <div className="bg-white">
       <PageHeader
-        eyebrow="RISE POLICIES"
-        breadcrumb={meta.title}
-        title={meta.title}
-        description={t.footer.copyright}
+        eyebrow={content.eyebrow}
+        title={content.title}
+        description={content.desc}
+        breadcrumb={content.title}
       />
-      <section className="rise-container max-w-3xl py-12 space-y-6">
-        {meta.sections.map((s) => (
-          <div key={s.heading} className="rounded-xl border border-[#E6E2DC] bg-white p-6">
-            <h2 className="text-[19px] font-bold text-[#141214]">{s.heading}</h2>
-            <p className="mt-2.5 text-[14.5px] leading-[1.7] text-[#4C4744]">{s.body}</p>
+
+      <section className="py-16 lg:py-24">
+        <div className="rise-container max-w-4xl space-y-6">
+          <div className="flex items-start gap-3 rounded-xl border border-[#DFD0B2] bg-[#F5EFE3]/70 p-5 text-[14px] font-medium text-[#0B1D3A]">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#B8924A]" />
+            <span>{SITE_CONFIG.disclaimer[lang]}</span>
           </div>
-        ))}
+
+          {content.sections.map((sec) => (
+            <div
+              key={sec.h}
+              className="rounded-2xl border border-[#DCE1EA] bg-white p-7 rise-card-shadow"
+            >
+              <h2 className="text-[19px] font-bold text-[#0B1D3A]">{sec.h}</h2>
+              <p className="mt-3 text-[15px] leading-[1.75] text-[#3C434F]">{sec.p}</p>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

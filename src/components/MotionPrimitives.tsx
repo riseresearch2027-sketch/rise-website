@@ -1,12 +1,8 @@
 import React, { useRef } from 'react';
 import { motion, useInView, useScroll, useSpring, useTransform } from 'framer-motion';
 
-/** Editorial luxury cubic-bezier curve inspired by Awwwards SOTD sites */
 export const RISE_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-/**
- * Razor-thin GPU-scaled reading progress bar attached to the sticky header.
- */
 export const ScrollProgressBar: React.FC = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -19,16 +15,11 @@ export const ScrollProgressBar: React.FC = () => {
     <motion.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: '0% 50%' }}
-      className="h-[2.5px] w-full bg-gradient-to-r from-[#EE3A21] via-[#E85404] to-[#F78F20]"
+      className="h-[2.5px] w-full bg-gradient-to-r from-[#0B1D3A] via-[#B8924A] to-[#CFA962]"
     />
   );
 };
 
-/**
- * Clipped baseline mask reveal for display headlines — slides up cleanly
- * from inside an overflow-hidden frame. Uses useInView on the un-translated
- * outer wrapper so IntersectionObserver always fires reliably.
- */
 export const MaskReveal: React.FC<{
   children: React.ReactNode;
   delay?: number;
@@ -40,12 +31,12 @@ export const MaskReveal: React.FC<{
 
   if (onMount) {
     return (
-      <span className={`block overflow-hidden ${className}`}>
+      <span className={`block overflow-hidden pb-[0.14em] -mb-[0.14em] ${className}`}>
         <motion.span
           className="block will-change-transform"
-          initial={{ y: '108%', opacity: 0.15 }}
+          initial={{ y: '105%', opacity: 0.25 }}
           animate={{ y: '0%', opacity: 1 }}
-          transition={{ duration: 0.9, delay, ease: RISE_EASE }}
+          transition={{ duration: 0.65, delay, ease: RISE_EASE }}
         >
           {children}
         </motion.span>
@@ -54,12 +45,12 @@ export const MaskReveal: React.FC<{
   }
 
   return (
-    <span ref={wrapperRef} className={`block overflow-hidden ${className}`}>
+    <span ref={wrapperRef} className={`block overflow-hidden pb-[0.14em] -mb-[0.14em] ${className}`}>
       <motion.span
         className="block will-change-transform"
-        initial={{ y: '105%', opacity: 0.15 }}
-        animate={inView ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0.15 }}
-        transition={{ duration: 0.8, delay, ease: RISE_EASE }}
+        initial={{ y: '105%', opacity: 0.25 }}
+        animate={inView ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0.25 }}
+        transition={{ duration: 0.72, delay, ease: RISE_EASE }}
       >
         {children}
       </motion.span>
@@ -67,10 +58,6 @@ export const MaskReveal: React.FC<{
   );
 };
 
-/**
- * Subtle vertical reveal for copy blocks, cards, and staggered list items.
- * Observes the un-translated outer container so elements never get stuck invisible.
- */
 export const ScrollReveal: React.FC<{
   children: React.ReactNode;
   delay?: number;
@@ -108,9 +95,6 @@ export const ScrollReveal: React.FC<{
   );
 };
 
-/**
- * Animated orange vertical section accent bar drawing downward into place.
- */
 export const SectionRule: React.FC<{ className?: string }> = ({ className = '' }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 'some' });
@@ -119,7 +103,7 @@ export const SectionRule: React.FC<{ className?: string }> = ({ className = '' }
     <motion.span
       ref={ref}
       aria-hidden="true"
-      className={`h-[21px] w-[4px] origin-top rounded-[1px] bg-[#E85404] ${className}`}
+      className={`h-[22px] w-[3.5px] origin-top rounded-[1px] bg-[#B8924A] ${className}`}
       initial={{ scaleY: 0 }}
       animate={inView ? { scaleY: 1 } : { scaleY: 0 }}
       transition={{ duration: 0.55, ease: RISE_EASE }}
@@ -127,9 +111,6 @@ export const SectionRule: React.FC<{ className?: string }> = ({ className = '' }
   );
 };
 
-/**
- * Awwwards-style GPU clip-path curtain unveil for photography cards & grids.
- */
 export const ClipReveal: React.FC<{
   children: React.ReactNode;
   delay?: number;
@@ -143,10 +124,7 @@ export const ClipReveal: React.FC<{
     <div ref={ref} className={className}>
       <motion.div
         className="h-full w-full will-change-transform"
-        initial={{
-          clipPath: `inset(10% 0% 0% 0% round ${radius})`,
-          opacity: 0.25,
-        }}
+        initial={{ clipPath: `inset(10% 0% 0% 0% round ${radius})`, opacity: 0.25 }}
         animate={
           inView
             ? { clipPath: `inset(0% 0% 0% 0% round ${radius})`, opacity: 1 }
@@ -160,10 +138,6 @@ export const ClipReveal: React.FC<{
   );
 };
 
-/**
- * Scrubbed "Zoom-Out / Settle" frame for signature showcase cards
- * (Research banner, Regional AP map card, Mission CTA).
- */
 export const ScrollScaleFrame: React.FC<{
   children: React.ReactNode;
   className?: string;
@@ -173,9 +147,9 @@ export const ScrollScaleFrame: React.FC<{
     target: ref,
     offset: ['start 96%', 'start 42%'],
   });
-  const scale = useTransform(scrollYProgress, [0, 1], [0.965, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [28, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 0.45, 1], [0.65, 0.96, 1]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.97, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [24, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.45, 1], [0.68, 0.96, 1]);
 
   return (
     <div ref={ref} className={className}>
@@ -186,14 +160,11 @@ export const ScrollScaleFrame: React.FC<{
   );
 };
 
-/**
- * Continuous scroll-linked vertical parallax layer (GPU translateY only).
- */
 export const ParallaxDepth: React.FC<{
   children: React.ReactNode;
   offset?: number;
   className?: string;
-}> = ({ children, offset = 28, className = '' }) => {
+}> = ({ children, offset = 24, className = '' }) => {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -203,7 +174,7 @@ export const ParallaxDepth: React.FC<{
 
   return (
     <div ref={ref} className={className}>
-      <motion.div style={{ y }} className="will-change-transform">
+      <motion.div style={{ y }} className="h-full w-full will-change-transform">
         {children}
       </motion.div>
     </div>

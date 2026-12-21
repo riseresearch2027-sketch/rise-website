@@ -1,0 +1,188 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, FileCheck2 } from 'lucide-react';
+import { PageHeader } from '../components/PageHeader';
+import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
+import { ScrollReveal, SectionRule } from '../components/MotionPrimitives';
+import {
+  KEY_METRICS,
+  SURVEY_TOP_10_MLAS,
+  TRACK_RECORD_ROWS,
+  pick,
+} from '../data/blueprintData';
+import { useLanguage } from '../context/LanguageContext';
+
+export const TrackRecordPage: React.FC = () => {
+  const { lang, localePath } = useLanguage();
+
+  return (
+    <div className="bg-white">
+      <PageHeader
+        eyebrow={lang === 'te' ? 'ఫలితాలు & ఆధారాలు' : 'Proof & Track Record'}
+        title={
+          lang === 'te'
+            ? 'రాష్ట్రాల వారీగా ఎన్నికల వ్యూహాత్మక ఫలితాలు'
+            : 'Documented Election Track Record'
+        }
+        description={
+          lang === 'te'
+            ? 'ఆంధ్రప్రదేశ్, తెలంగాణ మరియు కర్ణాటకలలో వ్యూహాత్మక సలహా, సర్వే అంచనాలు మరియు నియోజకవర్గ నిఘా ఫలితాలు.'
+            : 'Headline outcomes and campaign engagement summaries across Andhra Pradesh, Telangana, and Karnataka.'
+        }
+        breadcrumb={lang === 'te' ? 'ట్రాక్ రికార్డ్' : 'Track Record'}
+        ctaLabel={lang === 'te' ? 'ఆధారాల నివేదిక కోరండి' : 'Request Evidence Pack'}
+        ctaTo="/contact?scope=evidence-pack"
+      />
+
+      {/* Five Headline Cards */}
+      <section className="border-b border-[#E2E5EC] bg-[#F7F6F3] py-14">
+        <div className="rise-container">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+            {KEY_METRICS.map((m, idx) => (
+              <ScrollReveal key={m.id} delay={idx * 0.05}>
+                <div className="flex h-full flex-col justify-between rounded-xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow">
+                  <p className="text-[32px] font-bold leading-none text-[#0B1D3A]">
+                    {m.value}
+                    <VerificationMark active={m.needsVerification} />
+                  </p>
+                  <div className="mt-4">
+                    <p className="text-[13.5px] font-bold text-[#1C1F24]">{pick(m.label, lang)}</p>
+                    <p className="mt-1 text-[12px] text-[#5D6675]">{pick(m.sublabel, lang)}</p>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+          <VerificationFootnote className="mt-5" />
+        </div>
+      </section>
+
+      {/* Results Summary Table */}
+      <section className="border-b border-[#E2E5EC] py-16 lg:py-20">
+        <div className="rise-container">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <SectionRule />
+                <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+                  {lang === 'te' ? 'ఎన్నికల ఫలితాల పట్టిక' : 'Engagement Summary'}
+                </span>
+              </div>
+              <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A]">
+                {lang === 'te' ? 'కీలక ఎన్నికల నివేదిక' : '2023–2024 Strategic Outcomes'}
+              </h2>
+            </div>
+            <Link
+              to={localePath('/case-studies')}
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
+            >
+              <span>{lang === 'te' ? 'వివరణాత్మక కేస్ స్టడీస్' : 'Inspect Case Studies'}</span>
+              <ArrowRight className="h-4 w-4 text-[#B8924A]" />
+            </Link>
+          </div>
+
+          <div className="mt-8 overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[680px] text-left text-[14px]">
+                <thead className="bg-[#0B1D3A] text-[11.5px] uppercase tracking-[0.12em] text-[#E5CB92]">
+                  <tr>
+                    <th className="px-6 py-4 font-bold">{lang === 'te' ? 'సంవత్సరం' : 'Year'}</th>
+                    <th className="px-6 py-4 font-bold">{lang === 'te' ? 'ఎన్నిక / బృందం' : 'Campaign / Cohort'}</th>
+                    <th className="px-6 py-4 font-bold">{lang === 'te' ? 'RISE పాత్ర' : 'Role'}</th>
+                    <th className="px-6 py-4 font-bold">{lang === 'te' ? 'ఫలితం' : 'Reported Outcome'}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E5EC]">
+                  {TRACK_RECORD_ROWS.map((row) => (
+                    <tr key={`${row.year}-${row.campaign.en}`} className="hover:bg-[#FAF8F4]">
+                      <td className="px-6 py-4 font-mono text-[13px] font-bold text-[#B8924A]">
+                        {row.year}
+                      </td>
+                      <td className="px-6 py-4 font-bold text-[#0B1D3A]">
+                        {pick(row.campaign, lang)}
+                      </td>
+                      <td className="px-6 py-4 text-[#3C434F]">{pick(row.role, lang)}</td>
+                      <td className="px-6 py-4 font-medium text-[#1C1F24]">
+                        {pick(row.outcome, lang)}
+                        <VerificationMark active={row.needsVerification} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Evidence Pack Callout */}
+          <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#DFD0B2] bg-[#F5EFE3]/70 p-7 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-4">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B1D3A] text-[#CFA962]">
+                <FileCheck2 className="h-5 w-5" />
+              </span>
+              <div>
+                <h3 className="text-[18px] font-bold text-[#0B1D3A]">
+                  {lang === 'te'
+                    ? 'ధృవీకరించిన ఆధారాల ప్యాక్ అందుబాటులో ఉంది'
+                    : 'Due-Diligence Evidence Pack Available Under NDA'}
+                </h3>
+                <p className="mt-1 max-w-xl text-[14px] text-[#3C434F]">
+                  {lang === 'te'
+                    ? 'అంచనా విధానం, శాంప్లింగ్ వివరాలు మరియు ధృవీకరించబడిన ఫలితాల పత్రాలను గోప్యంగా సమీక్షించడానికి అభ్యర్థించండి.'
+                    : 'Qualified political leadership and advisory teams may request a confidential briefing covering sampling methodology, ECI benchmarks, and verification records.'}
+                </p>
+              </div>
+            </div>
+            <Link
+              to={localePath('/contact?scope=evidence-pack')}
+              className="inline-flex shrink-0 items-center gap-2 rounded-[8px] bg-[#0B1D3A] px-5 py-3 text-[13.5px] font-semibold text-white hover:bg-[#142C52]"
+            >
+              <span>{lang === 'te' ? 'ఆధారాల నివేదిక కోరండి' : 'Request Evidence Pack'}</span>
+              <ArrowUpRight className="h-4 w-4 text-[#CFA962]" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Public Survey Appendix (OneIndia Telugu 15 Jun 2026) */}
+      <section className="bg-[#F7F6F3] py-16 lg:py-20">
+        <div className="rise-container">
+          <div className="flex items-center gap-2.5">
+            <SectionRule />
+            <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+              {lang === 'te' ? 'ప్రచురించబడిన సర్వే అనుబంధం' : 'Published Survey Appendix'}
+            </span>
+          </div>
+          <h2 className="mt-3 text-[26px] font-bold tracking-tight text-[#0B1D3A]">
+            {lang === 'te'
+              ? 'RISE సర్వే 2026 — ఏపీ టాప్ 10 పనితీరు ఎమ్మెల్యేలు'
+              : 'RISE Survey 2026 — Andhra Pradesh Top 10 Performing MLAs'}
+          </h2>
+          <p className="mt-2 text-[13.5px] text-[#5D6675]">
+            {lang === 'te'
+              ? 'మూలం: OneIndia Telugu (15 జూన్ 2026 ప్రచురిత కథనం).'
+              : 'Source: OneIndia Telugu (published 15 June 2026).'}
+          </p>
+
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {SURVEY_TOP_10_MLAS.map((mla) => (
+              <div
+                key={mla.rank}
+                className="rounded-xl border border-[#DCE1EA] bg-white p-4 rise-card-shadow"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#0B1D3A] font-mono text-[11.5px] font-bold text-[#CFA962]">
+                  {String(mla.rank).padStart(2, '0')}
+                </span>
+                <p className="mt-3 text-[14.5px] font-bold text-[#0B1D3A]">
+                  {lang === 'te' ? mla.nameTe : mla.name}
+                </p>
+                <p className="mt-0.5 text-[12.5px] text-[#5D6675]">
+                  {lang === 'te' ? mla.constituencyTe : mla.constituency}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};

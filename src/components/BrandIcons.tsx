@@ -96,10 +96,10 @@ export const YouTubeIcon: React.FC<{ className?: string; colored?: boolean }> = 
   </svg>
 );
 
-/** Circular outline right-arrow button seen across cards and newsroom rows */
+/** Circular outline right-arrow button seen across executive cards */
 export const CircleArrow: React.FC<{ className?: string }> = ({ className = '' }) => (
   <span
-    className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D8D3CC] bg-white text-[#232120] transition-all duration-200 group-hover:border-[#E85404] group-hover:bg-[#E85404] group-hover:text-white ${className}`}
+    className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4DAE4] bg-white text-[#0B1D3A] transition-all duration-200 group-hover:border-[#B8924A] group-hover:bg-[#0B1D3A] group-hover:text-[#CFA962] ${className}`}
     aria-hidden="true"
   >
     <svg viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5">

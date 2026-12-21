@@ -1,201 +1,199 @@
 import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { MapPin } from 'lucide-react';
+import { Award, ExternalLink, Quote } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { ClippingModal } from '../components/ClippingModal';
 import { LightboxModal } from '../components/Modals';
+import { ScrollReveal, SectionRule } from '../components/MotionPrimitives';
 import {
-  AWARDS_PHOTOS,
-  FIELD_ACTIVITIES,
-  GALLERY_PHOTOS,
-  pickText,
-  type GalleryPhoto,
-} from '../data/content';
+  AWARDS_GALLERY,
+  TESTIMONIALS_LIST,
+  VERIFIED_PRESS,
+  pick,
+} from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
+import { SITE_FLAGS } from '../config/siteFlags';
 
 export const MediaPage: React.FC = () => {
-  const { lang, t } = useLanguage();
-  const [params, setParams] = useSearchParams();
-  const tab = params.get('tab') === 'field' ? 'field' : 'gallery';
-  const regionFilter = params.get('region') || 'all';
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-
-  const extendedGallery: GalleryPhoto[] = [
-    ...AWARDS_PHOTOS,
-    ...GALLERY_PHOTOS,
-    {
-      id: 'gal-4',
-      image: '/images/hero-speaker.jpg',
-      caption: { en: 'Open community dialogue with residents in Andhra Pradesh', te: 'ఆంధ్రప్రదేశ్‌లో ప్రజా సంభాషణ' },
-      location: { en: 'Coastal Andhra, AP', te: 'కోస్తాంధ్ర, ఆం.ప్ర.' },
-      date: 'Dec 2026',
-      region: 'coastal-andhra',
-    },
-    {
-      id: 'gal-5',
-      image: '/images/field-health.jpg',
-      caption: { en: 'Preventive health consultation with senior citizens', te: 'వృద్ధులతో ఆరోగ్య సలహా కార్యక్రమం' },
-      location: { en: 'Srikakulam, AP', te: 'శ్రీకాకుళం, ఆం.ప్ర.' },
-      date: 'Dec 2026',
-      region: 'north-andhra',
-    },
-    {
-      id: 'gal-6',
-      image: '/images/field-saplings.jpg',
-      caption: { en: 'Volunteers planting saplings during community green drive', te: 'మొక్కలు నాటే కార్యక్రమంలో వాలంటీర్లు' },
-      location: { en: 'Tirupati, Rayalaseema', te: 'తిరుపతి, రాయలసీమ' },
-      date: 'Nov 2026',
-      region: 'rayalaseema',
-    },
-  ];
-
-  const filteredActivities =
-    regionFilter === 'all'
-      ? FIELD_ACTIVITIES
-      : FIELD_ACTIVITIES.filter((a) => a.region === regionFilter);
-
-  const filteredGallery =
-    regionFilter === 'all'
-      ? extendedGallery
-      : extendedGallery.filter((g) => g.region === regionFilter);
+  const { lang } = useLanguage();
+  const [pressIdx, setPressIdx] = useState<number | null>(null);
+  const [awardIdx, setAwardIdx] = useState<number | null>(null);
 
   return (
     <div className="bg-white">
       <PageHeader
-        eyebrow={lang === 'te' ? 'మీడియా & క్షేత్రస్థాయి దృశ్యాలు' : 'MEDIA & FIELD ARCHIVE'}
-        breadcrumb={lang === 'te' ? 'మీడియా' : 'Media'}
-        title={tab === 'field' ? t.inTheField.heading : t.gallery.heading}
+        eyebrow={lang === 'te' ? 'మీడియా & గుర్తింపు' : 'Media & Recognition'}
+        title={
+          lang === 'te'
+            ? 'ధృవీకరించిన ప్రెస్ కవరేజ్ & పురస్కారాలు'
+            : 'Verified Press & Awards Archive'
+        }
         description={
           lang === 'te'
-            ? 'ఆంధ్రప్రదేశ్ అంతటా మా బృందాలు నిర్వహించిన ప్రజా సంభాషణలు, ఆరోగ్య శిబిరాలు మరియు కార్యక్రమాల చిత్రాలు.'
-            : 'Visual stories from dialogues, health camps, sapling drives, and research sessions across Andhra Pradesh.'
+            ? 'ప్రచురించబడిన మీడియా కథనాలు, జాతీయ మరియు అంతర్జాతీయ పురస్కార వేడుకల ఫోటో ఆర్కైవ్.'
+            : 'Published press features and authentic ceremony records documenting RISE’s electoral research recognition.'
         }
+        breadcrumb={lang === 'te' ? 'మీడియా & పురస్కారాలు' : 'Media & Awards'}
       />
 
-      <section className="rise-container py-10">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex rounded-lg border border-[#E2DBD2] bg-[#FAF6F1] p-1">
-            <button
-              type="button"
-              onClick={() => setParams({ tab: 'gallery' })}
-              className={`cursor-pointer rounded-md px-4 py-1.5 text-[13px] font-semibold transition-colors ${
-                tab === 'gallery'
-                  ? 'bg-[#E85404] text-white'
-                  : 'text-[#3C3734] hover:text-[#E85404]'
-              }`}
-            >
-              {t.gallery.heading}
-            </button>
-            <button
-              type="button"
-              onClick={() => setParams({ tab: 'field' })}
-              className={`cursor-pointer rounded-md px-4 py-1.5 text-[13px] font-semibold transition-colors ${
-                tab === 'field'
-                  ? 'bg-[#E85404] text-white'
-                  : 'text-[#3C3734] hover:text-[#E85404]'
-              }`}
-            >
-              {t.inTheField.heading}
-            </button>
+      {/* Verified Press Coverage */}
+      <section className="border-b border-[#E2E5EC] py-16 lg:py-20">
+        <div className="rise-container">
+          <div className="flex items-center gap-2.5">
+            <SectionRule />
+            <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+              {lang === 'te' ? 'ప్రచురించిన కథనాలు' : 'Verified Press Coverage'}
+            </span>
+          </div>
+          <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A]">
+            {lang === 'te' ? 'మీడియా కథనాలు & ఫీచర్లు' : 'Press Features & Clippings'}
+          </h2>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {VERIFIED_PRESS.map((item, idx) => (
+              <ScrollReveal key={item.id} delay={idx * 0.05}>
+                <button
+                  type="button"
+                  onClick={() => setPressIdx(idx)}
+                  className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white text-left rise-card-shadow rise-card-shadow-hover"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#0B1D3A]">
+                    <img
+                      src={item.image}
+                      alt={pick(item.title, lang)}
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#B8924A]">
+                        {item.outlet} · {lang === 'te' ? item.dateTe : item.date}
+                      </p>
+                      <h3 className="mt-2 text-[15px] font-bold leading-snug text-[#0B1D3A]">
+                        {pick(item.title, lang)}
+                      </h3>
+                      <p className="mt-2 text-[13px] leading-relaxed text-[#5D6675]">
+                        {pick(item.summary, lang)}
+                      </p>
+                    </div>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0B1D3A] group-hover:text-[#B8924A]">
+                      <span>{lang === 'te' ? 'క్లిప్పింగ్ తెరవండి' : 'View details & link'}</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </button>
+              </ScrollReveal>
+            ))}
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {[
-              { key: 'all', label: t.common.all },
-              { key: 'north-andhra', label: t.regions.northAndhra.name },
-              { key: 'coastal-andhra', label: t.regions.coastalAndhra.name },
-              { key: 'rayalaseema', label: t.regions.rayalaseema.name },
-            ].map((r) => (
-              <button
-                key={r.key}
-                type="button"
-                onClick={() =>
-                  setParams(
-                    r.key === 'all' ? { tab } : { tab, region: r.key }
-                  )
-                }
-                className={`cursor-pointer rounded-full px-3.5 py-1 text-[12px] font-semibold ${
-                  regionFilter === r.key
-                    ? 'bg-[#1F1D1C] text-white'
-                    : 'border border-[#DDD7CF] text-[#4C4744] hover:border-[#1F1D1C]'
-                }`}
-              >
-                {r.label}
-              </button>
+          {!SITE_FLAGS.showUnverifiedMediaBadges && (
+            <p className="mt-6 text-[12.5px] text-[#5D6675]">
+              {lang === 'te'
+                ? 'గమనిక: ఇతర ప్రచురణల లోగోలు అసలు క్లిప్పింగ్ స్కాన్‌లు ధృవీకరించబడిన తర్వాతే జోడించబడతాయి.'
+                : 'Note: Only publications with verified live URLs or authentic ceremony documentation are shown above. Additional masthead badges remain held pending original clipping verification.'}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* Awards & Honours Photo Gallery */}
+      <section className="bg-[#F7F6F3] py-16 lg:py-20">
+        <div className="rise-container">
+          <div className="flex items-center gap-2.5">
+            <SectionRule />
+            <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+              {lang === 'te' ? 'ఫోటో ఆర్కైవ్' : 'Awards & Honours'}
+            </span>
+          </div>
+          <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A]">
+            {lang === 'te' ? 'అధికారిక వేడుకల చిత్రాలు' : 'Official Ceremony Photography'}
+          </h2>
+
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {AWARDS_GALLERY.map((photo, idx) => (
+              <ScrollReveal key={photo.id} delay={idx * 0.05}>
+                <button
+                  type="button"
+                  onClick={() => setAwardIdx(idx)}
+                  className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white text-left rise-card-shadow rise-card-shadow-hover"
+                >
+                  <div
+                    className={`aspect-[4/3] w-full overflow-hidden bg-[#0B1D3A] ${
+                      photo.contain ? 'p-3' : ''
+                    }`}
+                  >
+                    <img
+                      src={photo.image}
+                      alt={pick(photo.caption, lang)}
+                      className={`h-full w-full transition-transform duration-300 group-hover:scale-105 ${
+                        photo.contain ? 'object-contain' : 'object-cover object-top'
+                      }`}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B8924A]">
+                        <Award className="h-3.5 w-3.5" />
+                        {photo.date}
+                      </span>
+                      <p className="mt-1.5 text-[14.5px] font-semibold leading-snug text-[#0B1D3A]">
+                        {pick(photo.caption, lang)}
+                      </p>
+                    </div>
+                    <p className="mt-2.5 text-[12px] text-[#5D6675]">
+                      {pick(photo.location, lang)}
+                    </p>
+                  </div>
+                </button>
+              </ScrollReveal>
             ))}
           </div>
         </div>
-
-        {tab === 'field' ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {filteredActivities.map((act) => (
-              <article
-                key={act.id}
-                className="rise-card-shadow overflow-hidden rounded-xl border border-[#E6E2DC] bg-white"
-              >
-                <div className="aspect-[16/10] w-full overflow-hidden">
-                  <img
-                    src={act.image}
-                    alt={pickText(act.label, lang)}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="p-5">
-                  <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#E85404]">
-                    <MapPin className="h-3.5 w-3.5" />
-                    {pickText(act.location, lang)}
-                  </span>
-                  <h3 className="mt-2 text-[18px] font-bold text-[#141214]">
-                    {pickText(act.label, lang)}
-                  </h3>
-                  <p className="mt-2 text-[13.5px] leading-[1.55] text-[#4C4744]">
-                    {pickText(act.summary, lang)}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredGallery.map((photo, idx) => (
-              <button
-                key={photo.id}
-                type="button"
-                onClick={() => setLightboxIdx(idx)}
-                className="group overflow-hidden rounded-xl border border-[#E6E2DC] bg-white text-left rise-card-shadow cursor-pointer"
-              >
-                <div
-                  className={`aspect-[4/3] w-full overflow-hidden ${
-                    photo.id === 'award-wbr-cert' ? 'bg-[#101C36]' : 'bg-[#ECE6DE]'
-                  }`}
-                >
-                  <img
-                    src={photo.image}
-                    alt={pickText(photo.caption, lang)}
-                    className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
-                      photo.id === 'award-wbr-cert'
-                        ? 'object-contain'
-                        : 'object-cover object-top'
-                    }`}
-                  />
-                </div>
-                <div className="p-4">
-                  <p className="text-[13.5px] font-semibold text-[#141214] group-hover:text-[#E85404]">
-                    {pickText(photo.caption, lang)}
-                  </p>
-                  <p className="mt-1 text-[11.5px] text-[#6B645E]">
-                    {pickText(photo.location, lang)} · {photo.date}
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
-        )}
       </section>
 
+      {/* Testimonials Section — Strictly hidden while SITE_FLAGS.showTestimonials is false */}
+      {SITE_FLAGS.showTestimonials && TESTIMONIALS_LIST.length > 0 && (
+        <section className="border-t border-[#E2E5EC] bg-white py-16 lg:py-20">
+          <div className="rise-container">
+            <div className="flex items-center gap-2.5">
+              <SectionRule />
+              <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+                {lang === 'te' ? 'అభిప్రాయాలు' : 'Client Endorsements'}
+              </span>
+            </div>
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {TESTIMONIALS_LIST.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-[#DFD0B2] bg-[#F5EFE3]/60 p-6"
+                >
+                  <Quote className="h-6 w-6 text-[#B8924A]" />
+                  <p className="mt-3 text-[15px] leading-[1.7] text-[#0B1D3A]">
+                    “{pick(item.quote, lang)}”
+                  </p>
+                  <div className="mt-4 border-t border-[#DFD0B2] pt-3">
+                    <p className="text-[13.5px] font-bold text-[#0B1D3A]">
+                      {pick(item.author, lang)}
+                    </p>
+                    <p className="text-[12px] text-[#5D6675]">{pick(item.role, lang)}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <ClippingModal
+        clippings={VERIFIED_PRESS}
+        activeIndex={pressIdx}
+        onChangeIndex={setPressIdx}
+      />
       <LightboxModal
-        photos={filteredGallery}
-        activeIndex={lightboxIdx}
-        onChangeIndex={setLightboxIdx}
+        photos={AWARDS_GALLERY}
+        activeIndex={awardIdx}
+        onChangeIndex={setAwardIdx}
       />
     </div>
   );

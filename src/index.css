@@ -3,25 +3,29 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* RISE Brand Colors (sampled directly from reference mockup) */
-  --color-rise-orange: #e85404;
-  --color-rise-orange-bright: #f2620f;
-  --color-rise-orange-logo: #f0500c;
-  --color-rise-orange-hover: #cf4700;
-  --color-rise-orange-pill: #eb631e;
-  --color-rise-amber: #f4821a;
-  --color-rise-peach: #fdf8f6;
-  --color-rise-sand: #f6f0e8;
-  --color-rise-sand-deep: #eadfd1;
+  /* RISE Executive B2B Advisory Palette (PDF Blueprint Section 8) */
+  --color-rise-navy: #0b1d3a;
+  --color-rise-navy-deep: #071326;
+  --color-rise-navy-mid: #142c52;
+  --color-rise-navy-soft: #1f3b68;
 
-  --color-rise-ink: #111111;
-  --color-rise-ink-soft: #2e2b29;
-  --color-rise-body: #4a4643;
-  --color-rise-muted: #6c6763;
-  --color-rise-border: #e6e2dc;
-  --color-rise-divider-warm: #e2b895;
-  --color-rise-charcoal: #242423;
-  --color-rise-charcoal-deep: #1b1b1a;
+  --color-rise-gold: #b8924a;
+  --color-rise-gold-bright: #cfa962;
+  --color-rise-gold-hover: #9a7635;
+  --color-rise-gold-wash: #f5efe3;
+  --color-rise-gold-border: #dfd0b2;
+
+  --color-rise-ivory: #f7f6f3;
+  --color-rise-surface: #ffffff;
+  --color-rise-border: #e2e5ec;
+  --color-rise-ink: #121821;
+  --color-rise-charcoal: #1c1f24;
+  --color-rise-body: #3c434f;
+  --color-rise-muted: #5d6675;
+
+  /* Official Brand Logo Mark Swatches (preserved strictly for vector mark) */
+  --color-rise-mark-red: #ee3a21;
+  --color-rise-mark-amber: #f78f20;
 }
 
 @layer base {
@@ -29,7 +33,7 @@
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     background-color: #ffffff;
-    color: #141214;
+    color: #121821;
   }
 
   body {
@@ -37,15 +41,41 @@
   }
 }
 
-/* Full-viewport fluid container — eliminates blank side margins on wide monitors
-   while keeping balanced editorial gutters on every screen size. */
+/* Full-viewport fluid executive container with crisp balanced gutters */
 .rise-container {
   width: 100%;
   max-width: none;
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(1.25rem, 3vw, 3.5rem);
-  padding-right: clamp(1.25rem, 3vw, 3.5rem);
+  padding-left: clamp(1.25rem, 3.2vw, 4rem);
+  padding-right: clamp(1.25rem, 3.2vw, 4rem);
+}
+
+/* Refined consulting-firm elevation shadows */
+.rise-card-shadow {
+  box-shadow:
+    0 2px 10px -3px rgba(11, 29, 58, 0.06),
+    0 1px 3px rgba(11, 29, 58, 0.03);
+}
+
+.rise-card-shadow-hover {
+  transition: box-shadow 240ms ease, border-color 240ms ease, transform 240ms ease;
+}
+
+.rise-card-shadow-hover:hover {
+  box-shadow:
+    0 16px 32px -12px rgba(11, 29, 58, 0.14),
+    0 4px 12px -4px rgba(184, 146, 74, 0.16);
+  border-color: #d6c39e;
+  transform: translateY(-2px);
+}
+
+/* Subtle executive grid pattern for navy sections */
+.rise-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(207, 169, 98, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(207, 169, 98, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 /* Lenis smooth-scroll base styles */
@@ -66,29 +96,7 @@ html.lenis body {
   overflow: hidden;
 }
 
-.rise-card-shadow {
-  box-shadow: 0 2px 10px -2px rgba(20, 18, 16, 0.05), 0 1px 3px rgba(20, 18, 16, 0.03);
-}
-
-.rise-card-shadow-hover {
-  transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
-}
-
-.rise-card-shadow-hover:hover {
-  box-shadow: 0 12px 26px -10px rgba(20, 18, 16, 0.12), 0 4px 10px -4px rgba(232, 84, 4, 0.08);
-  border-color: #dfcab8;
-  transform: translateY(-2px);
-}
-
-/* 3D stacked report booklet realistic shadows */
-.report-book-shadow {
-  box-shadow:
-    -12px 16px 26px rgba(0, 0, 0, 0.45),
-    -2px 2px 6px rgba(0, 0, 0, 0.25),
-    inset 12px 0 18px -12px rgba(0, 0, 0, 0.18);
-}
-
-/* Telugu font tuning for balanced line heights */
+/* Telugu font tuning */
 html[lang="te"] {
   font-family: "Noto Sans Telugu", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
@@ -99,45 +107,18 @@ html[lang="te"] h3 {
   line-height: 1.32;
 }
 
-/* Smooth continuous ticker marquee (pauses on hover/focus) */
-@keyframes rise-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.rise-ticker-track {
-  display: flex;
-  width: max-content;
-  animation: rise-marquee 42s linear infinite;
-}
-
-.rise-ticker-wrap:hover .rise-ticker-track,
-.rise-ticker-wrap:focus-within .rise-ticker-track {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rise-ticker-track {
-    animation: none;
-  }
-}
-
-/* Accessible High-Contrast mode toggle */
+/* Accessible High-Contrast mode */
 html.rise-high-contrast body {
   filter: contrast(1.16);
 }
 
 html.rise-high-contrast a:focus-visible,
 html.rise-high-contrast button:focus-visible {
-  outline: 3px solid #111111;
+  outline: 3px solid #0b1d3a;
   outline-offset: 2px;
 }
 
 html.rise-high-contrast p,
 html.rise-high-contrast li {
-  color: #141214;
+  color: #121821;
 }
