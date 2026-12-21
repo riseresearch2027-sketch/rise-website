@@ -125,11 +125,30 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA962]" />
-                <span>{SITE_CONFIG.contact.emailDisplay}</span>
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="transition-colors hover:text-[#E5CB92]"
+                >
+                  {SITE_CONFIG.contact.emailDisplay}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA962]" />
-                <span>{SITE_CONFIG.contact.phoneDisplay}</span>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  {SITE_CONFIG.contact.phones.map((phone, idx) => (
+                    <React.Fragment key={phone.href}>
+                      <a
+                        href={phone.href}
+                        className="transition-colors hover:text-[#E5CB92]"
+                      >
+                        {phone.display}
+                      </a>
+                      {idx < SITE_CONFIG.contact.phones.length - 1 && (
+                        <span className="text-white/40">/</span>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
               </li>
             </ul>
 

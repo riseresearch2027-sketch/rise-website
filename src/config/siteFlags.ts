@@ -24,14 +24,18 @@ export const SITE_CONFIG = {
     te: 'రాజకీయ డేటా నుండి వ్యూహాత్మక నిర్ణయాల వరకు.',
   },
   siteUrl: 'https://rise-rho-two.vercel.app',
-  /** Replace placeholders once client confirms official contact channels */
+  /** Official RISE contact channels */
   contact: {
-    email: 'briefings@rise-advisory.example', // [DATA NEEDED]
-    emailDisplay: 'info@rise.org (Pending Official Confirmation)',
-    phoneDisplay: '+91 00000 00000 (Pending Official Confirmation)',
+    email: 'risepolitical@gmail.com',
+    emailDisplay: 'risepolitical@gmail.com',
+    phones: [
+      { display: '+91 91218 56555', href: 'tel:+919121856555' },
+      { display: '+91 70950 58999', href: 'tel:+917095058999' },
+    ],
+    phoneDisplay: '+91 91218 56555 / +91 70950 58999',
     officeAddress: {
-      en: 'Vijayawada, Andhra Pradesh, India (Full street address pending confirmation)',
-      te: 'విజయవాడ, ఆంధ్రప్రదేశ్, భారతదేశం (పూర్తి చిరునామా నిర్ధారణలో ఉంది)',
+      en: 'D.No. 57-15-14A, Flat No. 201, Divi Homes, New Postal Colony, Vijayawada – 520010, Andhra Pradesh',
+      te: 'ఇంటి నెం. 57-15-14A, ఫ్లాట్ నెం. 201, దివి హోమ్స్, న్యూ పోస్టల్ కాలనీ, విజయవాడ – 520010, ఆంధ్రప్రదేశ్',
     },
     mcaHqAddress: '54-19-20/12C, First Floor, Road No 1, Patamatalanka, Vijayawada (Urban), Krishna, AP 520008',
     socials: {

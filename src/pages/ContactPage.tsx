@@ -119,8 +119,8 @@ export const ContactPage: React.FC = () => {
           status: 'unconfigured',
           message:
             lang === 'te'
-              ? 'ఈ ప్రివ్యూలో లైవ్ ఇన్‌టేక్ డెలివరీ ఇంకా కనెక్ట్ కాలేదు. RISE అధికారిక ఇమెయిల్ / Supabase క్రెడెన్షియల్స్ అందించిన వెంటనే అభ్యర్థనలు నేరుగా అందజేయబడతాయి.'
-              : 'Live intake delivery is awaiting official backend credentials (Supabase / Resend / Formspree) from RISE. Your inquiry was validated locally and has not been silently discarded.',
+              ? `ఆన్‌లైన్ ఫారమ్ డెలివరీ సెటప్‌లో ఉంది. దయచేసి నేరుగా ${SITE_CONFIG.contact.emailDisplay} కు ఇమెయిల్ చేయండి లేదా ${SITE_CONFIG.contact.phoneDisplay} నంబర్లకు కాల్ చేయండి.`
+              : `Automated form delivery is being connected. In the meantime, please reach RISE directly at ${SITE_CONFIG.contact.emailDisplay} or call ${SITE_CONFIG.contact.phoneDisplay}.`,
         });
         return;
       }
@@ -206,11 +206,26 @@ export const ContactPage: React.FC = () => {
                   </li>
                   <li className="flex items-start gap-3">
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1D3A]" />
-                    <span>{SITE_CONFIG.contact.emailDisplay}</span>
+                    <a
+                      href={`mailto:${SITE_CONFIG.contact.email}`}
+                      className="font-medium text-[#0B1D3A] transition-colors hover:text-[#B8924A]"
+                    >
+                      {SITE_CONFIG.contact.emailDisplay}
+                    </a>
                   </li>
                   <li className="flex items-start gap-3">
                     <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1D3A]" />
-                    <span>{SITE_CONFIG.contact.phoneDisplay}</span>
+                    <div className="flex flex-col gap-1">
+                      {SITE_CONFIG.contact.phones.map((phone) => (
+                        <a
+                          key={phone.href}
+                          href={phone.href}
+                          className="font-medium text-[#0B1D3A] transition-colors hover:text-[#B8924A]"
+                        >
+                          {phone.display}
+                        </a>
+                      ))}
+                    </div>
                   </li>
                 </ul>
               </div>
