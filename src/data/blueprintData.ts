@@ -232,6 +232,107 @@ export const PROCESS_LOOP_VERBS: BiText[] = [
   { en: 'Correct', te: 'సవరణ' },
 ];
 
+/** Detailed 7-step continuous intelligence explanations synced to the scroll-completing circle */
+export const PROCESS_LOOP_DETAILS: {
+  step: number;
+  verb: BiText;
+  headline: BiText;
+  desc: BiText;
+  output: BiText;
+}[] = [
+  {
+    step: 1,
+    verb: { en: 'Research', te: 'పరిశోధన' },
+    headline: {
+      en: 'Ground-up voter & constituency data collection',
+      te: 'క్షేత్రస్థాయి ఓటర్ & నియోజకవర్గ సమాచార సేకరణ',
+    },
+    desc: {
+      en: 'Systematic baseline IVRS polls, face-to-face household interviews, focus groups, and historical booth-wise vote-share ingestion establish an unbiased starting point.',
+      te: 'బేస్‌లైన్ IVRS సర్వేలు, ముఖాముఖి ఇంటర్వ్యూలు, ఫోకస్ గ్రూపులు మరియు గత బూత్ స్థాయి ఓటింగ్ శాతం వివరాల సేకరణతో నిష్పాక్షిక ప్రారంభ స్థితిని నిర్మిస్తాం.',
+    },
+    output: { en: 'Baseline Dataset & Field Logs', te: 'బేస్‌లైన్ డేటాసెట్ & ఫీల్డ్ లాగ్స్' },
+  },
+  {
+    step: 2,
+    verb: { en: 'Analyse', te: 'విశ్లేషణ' },
+    headline: {
+      en: 'GIS spatial mapping & MRP statistical modelling',
+      te: 'GIS స్పేషియల్ మ్యాపింగ్ & MRP గణాంక మోడలింగ్',
+    },
+    desc: {
+      en: 'Raw field responses are converted into hyper-local constituency intelligence across all 5 tiers—State, PC, AC, Mandal/Booth, and Voter Sentiment—using GIS heat-maps and MRP modelling.',
+      te: 'సేకరించిన డేటాను GIS హీట్-మ్యాప్‌లు మరియు MRP మోడలింగ్ ద్వారా రాష్ట్రం నుండి బూత్ స్థాయి వరకు 5-స్థాయి నియోజకవర్గ నిఘాగా మారుస్తాం.',
+    },
+    output: { en: '5-Tier Intelligence & GIS Layers', te: '5-స్థాయి నిఘా & GIS లేయర్లు' },
+  },
+  {
+    step: 3,
+    verb: { en: 'Identify', te: 'గుర్తింపు' },
+    headline: {
+      en: 'Pinpoint risk zones, issues & leadership gaps',
+      te: 'రిస్క్ జోన్‌లు, సమస్యలు & నాయకత్వ లోటుపాట్ల గుర్తింపు',
+    },
+    desc: {
+      en: 'Surface swing booth clusters, anti-incumbency drivers, local grievance priorities, opposition vulnerabilities, and candidate acceptability gaps before they widen.',
+      te: 'స్వింగ్ బూత్ క్లస్టర్లు, ప్రభుత్వ వ్యతిరేకత కారణాలు, స్థానిక సమస్యల తీవ్రత, ప్రతిపక్ష బలహీనతలు మరియు అభ్యర్థి ఆమోదయోగ్యత లోపాలను ముందే గుర్తిస్తాం.',
+    },
+    output: { en: 'Risk Matrix & Issue Heat Ranking', te: 'రిస్క్ మ్యాట్రిక్స్ & సమస్యల ర్యాంకింగ్' },
+  },
+  {
+    step: 4,
+    verb: { en: 'Strategize', te: 'వ్యూహం' },
+    headline: {
+      en: 'Formulate winning narrative & resource plans',
+      te: 'విజయవంతమైన కథనం & వనరుల ప్రణాళిక రూపకల్పన',
+    },
+    desc: {
+      en: 'Translate evidence into constituency-specific messaging roadmaps, coalition outreach priorities, counter-scenario playbooks, and targeted leadership schedules.',
+      te: 'ఆధారాలను నియోజకవర్గ ఆధారిత సందేశ ప్రణాళికలు, కూటమి సమీకరణలు, ప్రతివ్యూహాలు మరియు నాయకత్వ పర్యటన రోడ్‌మ్యాప్‌లుగా మారుస్తాం.',
+    },
+    output: { en: 'Campaign Strategy Book & Playbook', te: 'ప్రచార వ్యూహ పుస్తకం & రోడ్‌మ్యాప్' },
+  },
+  {
+    step: 5,
+    verb: { en: 'Execute', te: 'అమలు' },
+    headline: {
+      en: 'Deploy command centre & field coordination',
+      te: 'కమాండ్ సెంటర్ & క్షేత్రస్థాయి సమన్వయం',
+    },
+    desc: {
+      en: 'Operationalise war-room workflows aligning field coordinators, digital spokespersons, booth teams, and rapid-response desks around one disciplined plan.',
+      te: 'వార్-రూమ్ ద్వారా క్షేత్ర సమన్వయకర్తలు, డిజిటల్ ప్రతినిధులు మరియు బూత్ బృందాలను ఒకే క్రమశిక్షణ కలిగిన ప్రణాళిక కింద అమలు చేస్తాం.',
+    },
+    output: { en: 'Live War-Room Operations', te: 'లైవ్ వార్-రూమ్ కార్యకలాపాలు' },
+  },
+  {
+    step: 6,
+    verb: { en: 'Monitor', te: 'పర్యవేక్షణ' },
+    headline: {
+      en: 'Continuous daily tracking through Election Day',
+      te: 'ఎన్నికల రోజు వరకు నిరంతర రోజువారీ పర్యవేక్షణ',
+    },
+    desc: {
+      en: 'Track shifting voter sentiment, media narratives, scheme feedback, and opposition activity via daily briefings and weekly effectiveness dashboards.',
+      te: 'రోజువారీ బ్రీఫింగ్స్ మరియు వారపు డ్యాష్‌బోర్డ్‌ల ద్వారా మారుతున్న ఓటర్ల మనోభావాలు, మీడియా కథనాలు మరియు ప్రతిపక్ష కదలికలను పర్యవేక్షిస్తాం.',
+    },
+    output: { en: 'Daily Briefings & Sentiment Alerts', te: 'రోజువారీ బ్రీఫింగ్స్ & అలర్ట్‌లు' },
+  },
+  {
+    step: 7,
+    verb: { en: 'Correct', te: 'సవరణ' },
+    headline: {
+      en: 'Rapid mid-course calibration & post-poll audit',
+      te: 'తక్షణ వ్యూహాత్మక సవరణలు & ఫలితాల అనంతర ఆడిట్',
+    },
+    desc: {
+      en: 'Close the loop: convert emerging field signals into immediate Strategic Action Memos, redeploy resources to priority booths, and feed every lesson back into the next cycle.',
+      te: 'కొత్త క్షేత్ర సంకేతాలను తక్షణ కార్యాచరణ మెమోలుగా మార్చి, ప్రాధాన్యత బూత్‌లపై దృష్టి సారిస్తూ ప్రతి ఫలితాన్ని తదుపరి చక్రంలో మెరుగుపరుస్తాం.',
+    },
+    output: { en: 'Strategic Action Memos & Audit', te: 'వ్యూహాత్మక కార్యాచరణ మెమోలు & ఆడిట్' },
+  },
+];
+
 export const PROCESS_STEPS: {
   step: number;
   name: BiText;
@@ -955,6 +1056,108 @@ export const VERIFIED_PRESS = [
     image: '/images/media/hmtv_sompeta.jpg',
     url: 'https://assets.hmtvlive.com/telugu-news/srikakulam/free-mega-cancer-screening-camp-for-women-and-men-219430',
   },
+  {
+    id: 'press-oneindia-tuni',
+    outlet: 'OneIndia Telugu',
+    date: '23 Oct 2025',
+    dateTe: '23 అక్టో 2025',
+    title: {
+      en: 'Non-Partisan Public Safety Appeal to CM Chandrababu Naidu (Tuni & Kandukuru)',
+      te: 'తుని & కందుకూరు ఘటనలపై సీఎం చంద్రబాబుకు డా. ప్రవీణ్ పుల్లట పక్షపాతరహిత సూచన',
+    },
+    summary: {
+      en: 'Public statement urging non-political administrative action on women’s safety and law & order — demonstrating RISE’s independent civic stance.',
+      te: 'రాజకీయాలకు అతీతంగా మహిళల భద్రత మరియు శాంతిభద్రతలపై తక్షణ చర్యలు కోరుతూ చేసిన బహిరంగ విజ్ఞప్తి.',
+    },
+    image: '/images/media/oneindia_tuni.jpg',
+    url: 'https://telugu.oneindia.com/news/andhra-pradesh/survey-expert-praveen-pullata-key-suggestion-to-cm-chandrababu-on-tuni-kandukuru-incidents-457153.html',
+  },
+  {
+    id: 'press-oktelugu-eg',
+    outlet: 'OK Telugu',
+    date: '07 Oct 2026',
+    dateTe: '07 అక్టో 2026',
+    title: {
+      en: 'RISE Survey: AP Local Body Elections — East Godavari Zone Mapping',
+      te: 'RISE సర్వే: ఏపీ స్థానిక సంస్థల ఎన్నికలు — ఉమ్మడి తూర్పు గోదావరి విశ్లేషణ',
+    },
+    summary: {
+      en: 'Constituency-by-constituency risk, safe, and mixed-zone assessment across Konaseema, East Godavari, and Kakinada ahead of local body polls.',
+      te: 'కోనసీమ, తూర్పు గోదావరి & కాకినాడ జిల్లాల్లో రిస్క్, సేఫ్ మరియు మిక్స్‌డ్ జోన్ల వారీగా RISE సర్వే విశ్లేషణ.',
+    },
+    image: '/images/media/oktelugu_eg.jpg',
+    url: 'https://oktelugu.com/andhra-pradesh/ap-local-body-elections-rise-praveen-pullata-east-godavari-survey-644176.html',
+  },
+];
+
+/** Curated key statements extracted from the 3 client-supplied press URLs */
+export const PRESS_STATEMENTS: {
+  id: string;
+  outlet: string;
+  date: string;
+  tag: BiText;
+  headline: BiText;
+  quote: BiText;
+  image: string;
+  url: string;
+  tier: 'press' | 'syndicated';
+  note?: BiText;
+}[] = [
+  {
+    id: 'stmt-wbr',
+    outlet: 'Daily Excelsior',
+    date: '25 Jan 2025',
+    tag: { en: 'World Book of Records', te: 'వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్' },
+    headline: {
+      en: 'Inducted into World Book of Records (UK) for Psephology & Analytics',
+      te: 'ఎన్నికల పరిశోధనలో కృషికి వరల్డ్ బుక్ ఆఫ్ రికార్డ్స్ (UK) గుర్తింపు',
+    },
+    quote: {
+      en: 'Supported by over 18,000 pages of data analytics, Dr. Praveen Pullata called the World Book of Records recognition “a rare honor and a responsibility to uphold.”',
+      te: '18,000+ పేజీల డేటా విశ్లేషణ ఆధారితంగా లభించిన ఈ గుర్తింపును “అరుదైన గౌరవం మరియు నిలబెట్టుకోవాల్సిన బాధ్యత”గా డా. ప్రవీణ్ పుల్లట పేర్కొన్నారు.',
+    },
+    image: '/images/awards/world-book-records-stage-2025.jpg',
+    url: 'https://www.dailyexcelsior.com/dr-praveen-pullata-enters-the-world-book-of-records/amp',
+    tier: 'syndicated',
+    note: {
+      en: 'Source note: Published under Daily Excelsior’s PNN syndicated press-release arrangement.',
+      te: 'గమనిక: ఇది PNN సిండికేటెడ్ ప్రెస్ రిలీజ్ కింద ప్రచురించబడింది.',
+    },
+  },
+  {
+    id: 'stmt-oneindia-tuni',
+    outlet: 'OneIndia Telugu',
+    date: '23 Oct 2025',
+    tag: { en: 'Non-Partisan Public Voice', te: 'పక్షపాతరహిత స్పందన' },
+    headline: {
+      en: 'Direct Civic Appeal to CM Chandrababu Naidu on Public Safety',
+      te: 'తుని & కందుకూరు ఘటనలపై సీఎం చంద్రబాబుకు కీలక సూచన',
+    },
+    quote: {
+      en: '“Non-Political and a Responsible Post — please examine this beyond party lines. As a citizen of Andhra Pradesh, this is the moment to act.”',
+      te: '“రాజకీయాలకు అతీతంగా పరిశీలించండి. ఆంధ్రప్రదేశ్ పౌరునిగా స్పందించాల్సిన సమయం ఇదే.”',
+    },
+    image: '/images/media/oneindia_tuni.jpg',
+    url: 'https://telugu.oneindia.com/news/andhra-pradesh/survey-expert-praveen-pullata-key-suggestion-to-cm-chandrababu-on-tuni-kandukuru-incidents-457153.html',
+    tier: 'press',
+  },
+  {
+    id: 'stmt-oktelugu-eg',
+    outlet: 'OK Telugu',
+    date: '07 Oct 2026',
+    tag: { en: 'Zone-Wise Election Survey', te: 'జోన్-వారీ సర్వే' },
+    headline: {
+      en: 'RISE Local Body Survey: Risk, Safe & Mixed Zones in East Godavari',
+      te: 'ఉమ్మడి తూర్పు గోదావరిలో రిస్క్ & సేఫ్ జోన్లపై RISE సర్వే',
+    },
+    quote: {
+      en: 'Mapped Konaseema, East Godavari, and Kakinada into Risk, Safe, and Mixed zones ahead of local body elections — flagging Razole, P. Gannavaram, and Ramachandrapuram as high-competition seats.',
+      te: 'కోనసీమ, తూర్పు గోదావరి & కాకినాడ జిల్లాలలో రాజోలు, పి. గన్నవరం, రామచంద్రాపురం సహా నియోజకవర్గాలను రిస్క్, సేఫ్ మరియు మిక్స్‌డ్ జోన్లుగా వర్గీకరించిన RISE సర్వే.',
+    },
+    image: '/images/media/oktelugu_eg.jpg',
+    url: 'https://oktelugu.com/andhra-pradesh/ap-local-body-elections-rise-praveen-pullata-east-godavari-survey-644176.html',
+    tier: 'press',
+  },
 ];
 
 /** Top 10 Performing MLAs reported in OneIndia Telugu (15 Jun 2026) */
@@ -1276,6 +1479,40 @@ export const VERIFICATION_LEDGER: LedgerRecord[] = [
     sourceName: 'The Tribune',
     date: '2025',
     url: 'https://www.tribuneindia.com/news/business/turning-strategy-into-trust-kheman-kumar-wins-et-leadership-excellence-award-2025/',
+  },
+  {
+    id: 'led-oneindia-tuni',
+    group: 'press',
+    tier: 'press',
+    status: 'verified',
+    title: {
+      en: 'Non-Partisan Public Safety Appeal on Tuni & Kandukuru Incidents',
+      te: 'తుని & కందుకూరు ఘటనలపై సీఎంకు పక్షపాతరహిత విజ్ఞప్తి',
+    },
+    claimNote: {
+      en: 'OneIndia Telugu report featuring Dr. Praveen Pullata’s “Non-Political and Responsible Post” urging action beyond party lines.',
+      te: 'రాజకీయాలకు అతీతంగా స్పందించాలని కోరిన కథనం — OneIndia Telugu.',
+    },
+    sourceName: 'OneIndia Telugu',
+    date: '23 Oct 2025',
+    url: 'https://telugu.oneindia.com/news/andhra-pradesh/survey-expert-praveen-pullata-key-suggestion-to-cm-chandrababu-on-tuni-kandukuru-incidents-457153.html',
+  },
+  {
+    id: 'led-oktelugu-eg',
+    group: 'press',
+    tier: 'press',
+    status: 'verified',
+    title: {
+      en: 'RISE Survey: East Godavari Local Body Election Zone Mapping',
+      te: 'RISE సర్వే: ఉమ్మడి తూర్పు గోదావరి స్థానిక సంస్థల జోన్ విశ్లేషణ',
+    },
+    claimNote: {
+      en: 'OK Telugu coverage summarizing RISE’s Risk / Safe / Mixed zone breakdown across Konaseema, East Godavari, and Kakinada.',
+      te: 'కోనసీమ, తూర్పు గోదావరి & కాకినాడ జోన్ల వారీగా RISE సర్వే విశ్లేషణ — OK Telugu.',
+    },
+    sourceName: 'OK Telugu',
+    date: '07 Oct 2026',
+    url: 'https://oktelugu.com/andhra-pradesh/ap-local-body-elections-rise-praveen-pullata-east-godavari-survey-644176.html',
   },
 ];
 

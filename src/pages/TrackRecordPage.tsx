@@ -28,7 +28,7 @@ export const TrackRecordPage: React.FC = () => {
   return (
     <div className="bg-white">
       <PageHeader
-        eyebrow={lang === 'te' ? 'ఫలితాలు & ఆధారాలు' : 'Proof & Track Record'}
+        eyebrow={lang === 'te' ? 'ఫలితాలు & ట్రాక్ రికార్డ్' : 'Results & Track Record'}
         title={
           lang === 'te'
             ? 'రాష్ట్రాల వారీగా ఎన్నికల వ్యూహాత్మక ఫలితాలు'

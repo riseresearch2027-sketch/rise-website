@@ -35,10 +35,11 @@ export const SITE_CONFIG = {
     },
     mcaHqAddress: '54-19-20/12C, First Floor, Road No 1, Patamatalanka, Vijayawada (Urban), Krishna, AP 520008',
     socials: {
-      x: 'https://x.com/praveenpullata',
+      facebook: 'https://www.facebook.com/prawinbabup/',
+      x: 'https://x.com/praveenpullata?lang=en',
+      instagram: 'https://www.instagram.com/praveenpullata/',
       linkedin: 'https://in.linkedin.com/in/praveenpullata',
-      teapaw: 'https://www.teapaw.org/praveenpullata',
-      nitter: 'https://nitter.cf/praveenpullata',
+      youtube: 'https://www.youtube.com/@PraveenPullata',
     },
   },
   disclaimer: {

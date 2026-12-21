@@ -53,7 +53,7 @@ export const translations: Record<Lang, Translations> = {
       whyRise: 'Why Choose RISE',
       services: 'Services',
       process: 'Our Process',
-      proof: 'Proof',
+      proof: 'Results',
       trackRecord: 'Track Record',
       caseStudies: 'Case Studies',
       verification: 'Verification & Sources',

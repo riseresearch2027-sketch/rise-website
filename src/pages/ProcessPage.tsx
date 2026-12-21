@@ -6,7 +6,6 @@ import { ProcessLoopGraphic } from '../components/ProcessLoopGraphic';
 import {
   MaskReveal,
   ScrollRuleDraw,
-  ScrollScaleFrame,
   SectionRule,
   SpotlightCard,
   StaggerGroup,
@@ -37,12 +36,10 @@ export const ProcessPage: React.FC = () => {
         ctaTo="/contact"
       />
 
-      {/* 7-Verb Continuous Loop Graphic */}
+      {/* Scroll-Linked Sticky 7-Step Circular Process Stage */}
       <section className="border-b border-[#E2E5EC] bg-[#F7F6F3] py-14 lg:py-20">
         <div className="rise-container">
-          <ScrollScaleFrame>
-            <ProcessLoopGraphic />
-          </ScrollScaleFrame>
+          <ProcessLoopGraphic />
         </div>
       </section>
 

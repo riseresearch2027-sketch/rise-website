@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, Layers, Target } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
-import { DashboardMockup } from '../components/DashboardMockup';
+import { SrikakulamGisMap } from '../components/SrikakulamGisMap';
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
 import { VerificationPill } from '../components/VerificationPill';
 import { ScrollScaleFrame, SectionRule, SpotlightCard } from '../components/MotionPrimitives';
@@ -15,7 +15,7 @@ export const CaseStudiesPage: React.FC = () => {
   return (
     <div className="bg-white">
       <PageHeader
-        eyebrow={lang === 'te' ? 'విజయగాథలు & కేస్ స్టడీస్' : 'Proof · Case Studies'}
+        eyebrow={lang === 'te' ? 'ఫలితాలు & కేస్ స్టడీస్' : 'Results · Case Studies'}
         title={
           lang === 'te'
             ? 'సవాలు నుండి వ్యూహాత్మక ఫలితం వరకు'
@@ -102,10 +102,10 @@ export const CaseStudiesPage: React.FC = () => {
                       <div className="mt-7">
                         <p className="mb-3 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#5D6675]">
                           {lang === 'te'
-                            ? 'నిఘా డ్యాష్‌బోర్డ్ నిర్మాణ నమూనా'
-                            : 'Illustrative Dashboard Framework'}
+                            ? 'శ్రీకాకుళం జిల్లా ఇంటరాక్టివ్ GIS స్పేషియల్ లేయర్'
+                            : 'Interactive Srikakulam District GIS Spatial Layer'}
                         </p>
-                        <DashboardMockup />
+                        <SrikakulamGisMap />
                       </div>
                     )}
 

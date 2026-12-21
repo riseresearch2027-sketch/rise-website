@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Linkedin, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { RiseLogo } from './RiseLogo';
 import { LanguageToggle } from './LanguageToggle';
-import { XSocialIcon } from './BrandIcons';
+import { FacebookIcon, InstagramIcon, XSocialIcon, YouTubeIcon } from './BrandIcons';
 import { useLanguage } from '../context/LanguageContext';
 import { SITE_CONFIG, SITE_FLAGS } from '../config/siteFlags';
 
@@ -138,24 +138,51 @@ export const Footer: React.FC = () => {
                 <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/60">
                   {t.footer.connect}
                 </p>
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={SITE_CONFIG.contact.socials.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook profile"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white/85 transition-colors hover:border-[#CFA962] hover:text-[#CFA962]"
+                  >
+                    <FacebookIcon className="h-3.5 w-3.5" />
+                  </a>
                   <a
                     href={SITE_CONFIG.contact.socials.x}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label="X profile"
                     className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white/85 transition-colors hover:border-[#CFA962] hover:text-[#CFA962]"
                   >
                     <XSocialIcon className="h-3.5 w-3.5" />
                   </a>
                   <a
+                    href={SITE_CONFIG.contact.socials.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram profile"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white/85 transition-colors hover:border-[#CFA962] hover:text-[#CFA962]"
+                  >
+                    <InstagramIcon className="h-3.5 w-3.5" />
+                  </a>
+                  <a
                     href={SITE_CONFIG.contact.socials.linkedin}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label="LinkedIn profile"
                     className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white/85 transition-colors hover:border-[#CFA962] hover:text-[#CFA962]"
                   >
                     <Linkedin className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={SITE_CONFIG.contact.socials.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube channel"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white/85 transition-colors hover:border-[#CFA962] hover:text-[#CFA962]"
+                  >
+                    <YouTubeIcon className="h-4 w-4" />
                   </a>
                 </div>
               </div>

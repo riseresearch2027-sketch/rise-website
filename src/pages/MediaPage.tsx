@@ -3,6 +3,7 @@ import { Award, ExternalLink, Quote } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { ClippingModal } from '../components/ClippingModal';
 import { LightboxModal } from '../components/Modals';
+import { TierBadge } from '../components/VerificationPill';
 import {
   ClipReveal,
   MaskReveal,
@@ -14,6 +15,7 @@ import {
 } from '../components/MotionPrimitives';
 import {
   AWARDS_GALLERY,
+  PRESS_STATEMENTS,
   TESTIMONIALS_LIST,
   VERIFIED_PRESS,
   pick,
@@ -42,6 +44,76 @@ export const MediaPage: React.FC = () => {
         }
         breadcrumb={lang === 'te' ? 'మీడియా & పురస్కారాలు' : 'Media & Awards'}
       />
+
+      {/* Featured Key Statements from Client-Verified Press Reports */}
+      <section className="border-b border-[#E2E5EC] bg-[#F7F6F3] py-16 lg:py-20">
+        <div className="rise-container">
+          <div className="flex items-center gap-2.5">
+            <SectionRule />
+            <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+              {lang === 'te' ? 'ప్రముఖ మీడియా ప్రకటనలు' : 'Featured Press Statements'}
+            </span>
+          </div>
+          <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A]">
+            <MaskReveal>
+              {lang === 'te'
+                ? 'డా. ప్రవీణ్ పుల్లట & RISE కీలక మీడియా ప్రస్తావనలు'
+                : 'Selected Public Statements & Survey Reports'}
+            </MaskReveal>
+          </h2>
+
+          <ScrollRuleDraw className="mt-6" tone="gold" />
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+            {PRESS_STATEMENTS.map((stmt) => (
+              <SpotlightCard
+                key={stmt.id}
+                className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow rise-card-shadow-hover"
+              >
+                <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#E2E5EC] bg-[#0B1D3A]">
+                  <img
+                    src={stmt.image}
+                    alt={pick(stmt.headline, lang)}
+                    className="h-full w-full object-cover object-top"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <TierBadge tier={stmt.tier} />
+                      <span className="font-mono text-[11px] text-[#5D6675]">{stmt.date}</span>
+                    </div>
+                    <p className="mt-3 text-[11px] font-bold uppercase tracking-wider text-[#B8924A]">
+                      {stmt.outlet} · {pick(stmt.tag, lang)}
+                    </p>
+                    <h3 className="mt-1.5 text-[16.5px] font-bold leading-snug text-[#0B1D3A]">
+                      {pick(stmt.headline, lang)}
+                    </h3>
+                    <blockquote className="mt-3 border-l-2 border-[#B8924A] pl-3.5 text-[13.5px] italic leading-[1.68] text-[#3C434F]">
+                      {pick(stmt.quote, lang)}
+                    </blockquote>
+                    {stmt.note && (
+                      <p className="mt-3 rounded-lg bg-[#F7F6F3] px-3 py-2 text-[11.5px] text-[#5D6675]">
+                        {pick(stmt.note, lang)}
+                      </p>
+                    )}
+                  </div>
+                  <a
+                    href={stmt.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-1.5 border-t border-[#E2E5EC] pt-4 text-[13px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
+                  >
+                    <span>{lang === 'te' ? 'అసలు కథనం తెరవండి' : 'Read original article'}</span>
+                    <ExternalLink className="h-3.5 w-3.5 text-[#B8924A]" />
+                  </a>
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Verified Press Coverage */}
       <section className="border-b border-[#E2E5EC] py-16 lg:py-20">

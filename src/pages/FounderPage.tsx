@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Award, Building2, Linkedin } from 'lucide-react';
+import { ArrowUpRight, Award, Building2, ExternalLink, Linkedin } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { VerificationPill } from '../components/VerificationPill';
-import { XSocialIcon } from '../components/BrandIcons';
+import { FacebookIcon, InstagramIcon, XSocialIcon, YouTubeIcon } from '../components/BrandIcons';
 import { LightboxModal } from '../components/Modals';
 import {
   ClipReveal,
@@ -46,24 +46,51 @@ export const FounderPage: React.FC = () => {
                 <div className="p-4 text-white">
                   <p className="text-[18px] font-bold">{pick(FOUNDER_DATA.name, lang)}</p>
                   <p className="mt-1 text-[13px] text-[#E3CFA4]">{pick(FOUNDER_DATA.role, lang)}</p>
-                  <div className="mt-4 flex items-center gap-2.5 border-t border-white/15 pt-4">
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/15 pt-4">
+                    <a
+                      href={SITE_CONFIG.contact.socials.facebook}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
+                    >
+                      <FacebookIcon className="h-3.5 w-3.5" />
+                      Facebook
+                    </a>
+                    <a
+                      href={SITE_CONFIG.contact.socials.x}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
+                    >
+                      <XSocialIcon className="h-3 w-3" />
+                      X
+                    </a>
+                    <a
+                      href={SITE_CONFIG.contact.socials.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
+                    >
+                      <InstagramIcon className="h-3.5 w-3.5" />
+                      Instagram
+                    </a>
                     <a
                       href={SITE_CONFIG.contact.socials.linkedin}
                       target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-3 py-1.5 text-[12px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
                     >
                       <Linkedin className="h-3.5 w-3.5" />
                       LinkedIn
                     </a>
                     <a
-                      href={SITE_CONFIG.contact.socials.x}
+                      href={SITE_CONFIG.contact.socials.youtube}
                       target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-3 py-1.5 text-[12px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:border-[#CFA962] hover:text-[#CFA962]"
                     >
-                      <XSocialIcon className="h-3 w-3" />
-                      X
+                      <YouTubeIcon className="h-3.5 w-3.5" />
+                      YouTube
                     </a>
                   </div>
                 </div>
@@ -104,6 +131,35 @@ export const FounderPage: React.FC = () => {
                     </p>
                   </div>
                 ))}
+              </div>
+
+              {/* Verified Non-Partisan Civic Statement (OneIndia Telugu, 23 Oct 2025) */}
+              <div className="mt-8 flex flex-col gap-4 overflow-hidden rounded-2xl border border-[#DFD0B2] bg-[#FAF7F0] p-5 sm:flex-row sm:items-center">
+                <img
+                  src="/images/media/oneindia_tuni.jpg"
+                  alt="OneIndia Telugu civic safety report featuring Dr. Praveen Pullata"
+                  className="h-24 w-full shrink-0 rounded-xl object-cover object-top sm:h-24 sm:w-36"
+                  loading="lazy"
+                />
+                <div>
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                    OneIndia Telugu · 23 Oct 2025
+                  </p>
+                  <p className="mt-1 text-[13.5px] italic leading-relaxed text-[#0B1D3A]">
+                    {lang === 'te'
+                      ? '“రాజకీయాలకు అతీతంగా పరిశీలించండి. ఆంధ్రప్రదేశ్ పౌరునిగా స్పందించాల్సిన సమయం ఇదే.”'
+                      : '“Non-Political and a Responsible Post — please examine this beyond party lines.”'}
+                  </p>
+                  <a
+                    href="https://telugu.oneindia.com/news/andhra-pradesh/survey-expert-praveen-pullata-key-suggestion-to-cm-chandrababu-on-tuni-kandukuru-incidents-457153.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1 text-[12px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
+                  >
+                    <span>{lang === 'te' ? 'పూర్తి కథనం చదవండి' : 'Read OneIndia report'}</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
               </div>
 
               <div className="mt-8">

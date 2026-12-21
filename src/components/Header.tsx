@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Contrast, Linkedin, Menu, X } from 'lucide-react';
 import { RiseLogo } from './RiseLogo';
 import { LanguageToggle } from './LanguageToggle';
-import { XSocialIcon } from './BrandIcons';
+import { FacebookIcon, InstagramIcon, XSocialIcon, YouTubeIcon } from './BrandIcons';
 import { ScrollProgressBar } from './MotionPrimitives';
 import { useLanguage } from '../context/LanguageContext';
 import { useAccessibility } from '../context/AccessibilityContext';
@@ -137,25 +137,52 @@ export const Header: React.FC = () => {
               </button>
             </div>
 
-            {/* Verified Public Profiles */}
-            <div className="hidden items-center gap-2 border-r border-white/15 pr-3 sm:flex">
+            {/* Verified Public Profiles (all 5 client-supplied links) */}
+            <div className="hidden items-center gap-2.5 border-r border-white/15 pr-3 sm:flex">
+              <a
+                href={SITE_CONFIG.contact.socials.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Official Facebook Profile"
+                className="text-white/75 transition-colors hover:text-[#CFA962]"
+              >
+                <FacebookIcon className="h-3.5 w-3.5" />
+              </a>
               <a
                 href={SITE_CONFIG.contact.socials.x}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Official X Profile"
                 className="text-white/75 transition-colors hover:text-[#CFA962]"
               >
                 <XSocialIcon className="h-3 w-3" />
               </a>
               <a
+                href={SITE_CONFIG.contact.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Official Instagram Profile"
+                className="text-white/75 transition-colors hover:text-[#CFA962]"
+              >
+                <InstagramIcon className="h-3.5 w-3.5" />
+              </a>
+              <a
                 href={SITE_CONFIG.contact.socials.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Official LinkedIn Profile"
                 className="text-white/75 transition-colors hover:text-[#CFA962]"
               >
                 <Linkedin className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={SITE_CONFIG.contact.socials.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Official YouTube Channel"
+                className="text-white/75 transition-colors hover:text-[#CFA962]"
+              >
+                <YouTubeIcon className="h-4 w-4" />
               </a>
             </div>
 
