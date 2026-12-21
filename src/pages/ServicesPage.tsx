@@ -11,7 +11,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
-import { ScrollReveal } from '../components/MotionPrimitives';
+import { ScrollScaleFrame, SpotlightCard } from '../components/MotionPrimitives';
 import { SERVICE_MODULES, pick } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -103,11 +103,12 @@ export const ServicesPage: React.FC = () => {
             const Icon = ICONS[origIdx] ?? MapIcon;
 
             return (
-              <ScrollReveal key={mod.id} y={20}>
-                <article
-                  id={mod.id}
-                  className="scroll-mt-44 overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow"
-                >
+              <ScrollScaleFrame key={mod.id}>
+                <SpotlightCard className="rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow">
+                  <article
+                    id={mod.id}
+                    className="scroll-mt-44 overflow-hidden"
+                  >
                   <div className="grid lg:grid-cols-12">
                     {/* Navy Header Column */}
                     <div className="rise-navy-grid flex flex-col justify-between bg-[#0B1D3A] p-7 text-white lg:col-span-4 lg:p-8">
@@ -181,8 +182,9 @@ export const ServicesPage: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                </article>
-              </ScrollReveal>
+                  </article>
+                </SpotlightCard>
+              </ScrollScaleFrame>
             );
           })}
         </div>

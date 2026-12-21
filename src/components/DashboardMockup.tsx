@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Activity, Layers, MapPin, ShieldCheck, TrendingUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -44,7 +45,10 @@ export const DashboardMockup: React.FC<DashboardMockupProps> = ({
       {/* Window Header */}
       <div className="flex items-center justify-between border-b border-white/10 bg-[#061021]/90 px-4 py-2.5">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#CFA962]" />
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#CFA962] opacity-70" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#CFA962]" />
+          </span>
           <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#E5CB92]">
             {lang === 'te' ? 'RISE నిఘా వేదిక · GIS & MRP' : 'RISE Intelligence · GIS & MRP'}
           </span>
@@ -92,15 +96,18 @@ export const DashboardMockup: React.FC<DashboardMockupProps> = ({
             </span>
           </div>
           <div className="grid grid-cols-6 gap-1.5 rounded-lg border border-white/10 bg-[#0B1D3A]/80 p-2">
-            {BOOTH_CELLS.map((cell) => (
-              <div
+            {BOOTH_CELLS.map((cell, idx) => (
+              <motion.div
                 key={cell.id}
+                initial={{ opacity: 0, scale: 0.78 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.36, delay: 0.28 + idx * 0.018, ease: [0.16, 1, 0.3, 1] }}
                 className={`flex h-7 items-center justify-center rounded-[4px] border text-[9px] font-mono font-semibold transition-transform hover:scale-105 ${LEVEL_COLORS[cell.level]} ${
                   cell.level >= 3 ? 'text-[#081428]' : 'text-white/80'
                 }`}
               >
                 {cell.id.replace('B', '')}
-              </div>
+              </motion.div>
             ))}
           </div>
           <div className="mt-2 flex items-center justify-between text-[9.5px] text-white/55">
@@ -136,15 +143,26 @@ export const DashboardMockup: React.FC<DashboardMockupProps> = ({
                 d="M0 50 L30 45 L60 47 L90 34 L120 26 L150 21 L180 12 L180 66 L0 66 Z"
                 fill="url(#dashGoldArea)"
               />
-              <path
+              <motion.path
                 d="M0 50 L30 45 L60 47 L90 34 L120 26 L150 21 L180 12"
                 fill="none"
                 stroke="#CFA962"
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                initial={{ pathLength: 0, opacity: 0.4 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 1.25, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
               />
-              <circle cx="180" cy="12" r="3.5" fill="#E5CB92" />
+              <motion.circle
+                cx="180"
+                cy="12"
+                r="3.5"
+                fill="#E5CB92"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.35, delay: 1.55 }}
+              />
             </svg>
           </div>
 

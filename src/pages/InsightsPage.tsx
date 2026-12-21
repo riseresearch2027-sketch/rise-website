@@ -4,7 +4,14 @@ import { ArrowRight, ExternalLink, Info, Mail } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { DecisionProductMockup } from '../components/DecisionProductMockups';
 import { ClippingModal } from '../components/ClippingModal';
-import { ScrollReveal, SectionRule } from '../components/MotionPrimitives';
+import {
+  MaskReveal,
+  ScrollRuleDraw,
+  SectionRule,
+  SpotlightCard,
+  StaggerGroup,
+  StaggerItem,
+} from '../components/MotionPrimitives';
 import { DECISION_PRODUCTS, VERIFIED_PRESS, pick } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -50,15 +57,19 @@ export const InsightsPage: React.FC = () => {
             </span>
           </div>
           <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A] sm:text-[36px]">
-            {lang === 'te'
-              ? 'ప్రతి వ్యూహాత్మక దశకు ప్రత్యేక నివేదికలు'
-              : 'Outputs tailored for rapid executive action'}
+            <MaskReveal>
+              {lang === 'te'
+                ? 'ప్రతి వ్యూహాత్మక దశకు ప్రత్యేక నివేదికలు'
+                : 'Outputs tailored for rapid executive action'}
+            </MaskReveal>
           </h2>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {DECISION_PRODUCTS.map((prod, idx) => (
-              <ScrollReveal key={prod.id} delay={idx * 0.05} y={18}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow rise-card-shadow-hover">
+          <ScrollRuleDraw className="mt-6" tone="gold" />
+
+          <StaggerGroup className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
+            {DECISION_PRODUCTS.map((prod) => (
+              <StaggerItem key={prod.id}>
+                <SpotlightCard className="flex h-full flex-col justify-between rounded-2xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow rise-card-shadow-hover">
                   <div>
                     <DecisionProductMockup type={prod.visualType} />
                     <div className="mt-5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
@@ -81,12 +92,13 @@ export const InsightsPage: React.FC = () => {
                     <span>{lang === 'te' ? 'నమూనా ఫార్మాట్ కోరండి' : 'Request redacted sample'}</span>
                     <ArrowRight className="h-3.5 w-3.5 text-[#B8924A]" />
                   </Link>
-                </div>
-              </ScrollReveal>
+                </SpotlightCard>
+              </StaggerItem>
             ))}
 
             {/* Executive Briefings Signup Card */}
-            <div className="rise-navy-grid flex flex-col justify-between rounded-2xl border border-[#1F3B68] bg-[#0B1D3A] p-6 text-white">
+            <StaggerItem>
+              <SpotlightCard tone="dark" className="rise-navy-grid flex h-full flex-col justify-between rounded-2xl border border-[#1F3B68] bg-[#0B1D3A] p-6 text-white">
               <div>
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#CFA962]/20 text-[#E5CB92]">
                   <Mail className="h-5 w-5" />
@@ -129,8 +141,9 @@ export const InsightsPage: React.FC = () => {
                   </p>
                 )}
               </form>
-            </div>
-          </div>
+              </SpotlightCard>
+            </StaggerItem>
+          </StaggerGroup>
         </div>
       </section>
 

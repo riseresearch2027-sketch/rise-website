@@ -3,7 +3,15 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, ExternalLink, ShieldCheck } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { StrategicLensesGraphic } from '../components/StrategicLensesGraphic';
-import { ScrollReveal, SectionRule } from '../components/MotionPrimitives';
+import {
+  MaskReveal,
+  ScrollRuleDraw,
+  ScrollScaleFrame,
+  SectionRule,
+  SpotlightCard,
+  StaggerGroup,
+  StaggerItem,
+} from '../components/MotionPrimitives';
 import { FOUNDER_DATA, MCA_RECORDS, pick } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 import { SITE_CONFIG } from '../config/siteFlags';
@@ -83,7 +91,9 @@ export const AboutPage: React.FC = () => {
       {/* Interactive 5 Strategic Lenses + 5-Tier Intelligence Stack */}
       <section className="border-b border-[#E2E5EC] bg-[#F7F6F3] py-16 lg:py-20">
         <div className="rise-container">
-          <StrategicLensesGraphic />
+          <ScrollScaleFrame>
+            <StrategicLensesGraphic />
+          </ScrollScaleFrame>
         </div>
       </section>
 
@@ -99,7 +109,9 @@ export const AboutPage: React.FC = () => {
                 </span>
               </div>
               <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A]">
-                {lang === 'te' ? 'RISE గ్రూప్ & కార్పొరేట్ రికార్డులు' : 'Broader Group Initiatives & Corporate Filings'}
+                <MaskReveal>
+                  {lang === 'te' ? 'RISE గ్రూప్ & కార్పొరేట్ రికార్డులు' : 'Broader Group Initiatives & Corporate Filings'}
+                </MaskReveal>
               </h2>
             </div>
             <Link
@@ -111,10 +123,12 @@ export const AboutPage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {FOUNDER_DATA.riseGroupFootprint.map((item, idx) => (
-              <ScrollReveal key={item.title.en} delay={idx * 0.06}>
-                <div className="h-full rounded-xl border border-[#DCE1EA] bg-[#F7F6F3] p-6">
+          <ScrollRuleDraw className="mt-6" tone="gold" />
+
+          <StaggerGroup className="mt-7 grid gap-5 md:grid-cols-3" stagger={0.075}>
+            {FOUNDER_DATA.riseGroupFootprint.map((item) => (
+              <StaggerItem key={item.title.en}>
+                <SpotlightCard className="h-full rounded-xl border border-[#DCE1EA] bg-[#F7F6F3] p-6 rise-card-shadow-hover">
                   <Building2 className="h-5 w-5 text-[#B8924A]" />
                   <h3 className="mt-3 text-[16.5px] font-bold text-[#0B1D3A]">
                     {pick(item.title, lang)}
@@ -122,10 +136,10 @@ export const AboutPage: React.FC = () => {
                   <p className="mt-2 text-[14px] leading-relaxed text-[#5D6675]">
                     {pick(item.desc, lang)}
                   </p>
-                </div>
-              </ScrollReveal>
+                </SpotlightCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
 
           {/* Public MCA Registry Table */}
           <div className="mt-12 overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow">

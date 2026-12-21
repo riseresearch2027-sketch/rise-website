@@ -4,7 +4,7 @@ import { ArrowUpRight, CheckCircle2, Layers, Target } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { DashboardMockup } from '../components/DashboardMockup';
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
-import { ScrollReveal, SectionRule } from '../components/MotionPrimitives';
+import { ScrollScaleFrame, SectionRule, SpotlightCard } from '../components/MotionPrimitives';
 import { CASE_STUDIES, pick } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -32,9 +32,10 @@ export const CaseStudiesPage: React.FC = () => {
 
       <section className="py-16 lg:py-24">
         <div className="rise-container space-y-12">
-          {CASE_STUDIES.map((cs, idx) => (
-            <ScrollReveal key={cs.id} delay={idx * 0.08} y={20}>
-              <article className="overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow">
+          {CASE_STUDIES.map((cs) => (
+            <ScrollScaleFrame key={cs.id}>
+              <SpotlightCard className="overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow">
+                <article>
                 <div className="grid lg:grid-cols-12">
                   {/* Left Navy Summary Column */}
                   <div className="rise-navy-grid flex flex-col justify-between bg-[#0B1D3A] p-7 text-white lg:col-span-4 lg:p-9">
@@ -125,8 +126,9 @@ export const CaseStudiesPage: React.FC = () => {
                     </div>
                   </div>
                 </div>
-              </article>
-            </ScrollReveal>
+                </article>
+              </SpotlightCard>
+            </ScrollScaleFrame>
           ))}
 
           <VerificationFootnote />

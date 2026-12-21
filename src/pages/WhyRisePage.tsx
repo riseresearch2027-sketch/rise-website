@@ -2,7 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, MinusCircle } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
-import { ScrollReveal, SectionRule } from '../components/MotionPrimitives';
+import {
+  MaskReveal,
+  ScrollRuleDraw,
+  ScrollScaleFrame,
+  SectionRule,
+  SpotlightCard,
+} from '../components/MotionPrimitives';
 import { COMPARISON_ROWS, pick } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -41,12 +47,16 @@ export const WhyRisePage: React.FC = () => {
             </span>
           </div>
           <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A] sm:text-[36px]">
-            {lang === 'te'
-              ? 'స్టాటిక్ పోలింగ్ vs. RISE నిరంతర నిఘా'
-              : 'Static Polling vs. RISE Continuous Intelligence'}
+            <MaskReveal>
+              {lang === 'te'
+                ? 'స్టాటిక్ పోలింగ్ vs. RISE నిరంతర నిఘా'
+                : 'Static Polling vs. RISE Continuous Intelligence'}
+            </MaskReveal>
           </h2>
 
-          <ScrollReveal className="mt-10">
+          <ScrollRuleDraw className="mt-6" tone="gold" />
+
+          <ScrollScaleFrame className="mt-8">
             <div className="overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[700px] text-left">
@@ -87,10 +97,12 @@ export const WhyRisePage: React.FC = () => {
                 </table>
               </div>
             </div>
-          </ScrollReveal>
+          </ScrollScaleFrame>
 
           {/* CTA Band */}
-          <div className="mt-12 rise-navy-grid flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#1F3B68] bg-[#0B1D3A] p-8 text-white sm:p-10 lg:flex-row lg:items-center">
+          <ScrollScaleFrame className="mt-12">
+            <SpotlightCard tone="dark" className="rise-navy-grid rounded-2xl border border-[#1F3B68] bg-[#0B1D3A] p-8 text-white sm:p-10">
+              <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
                 {lang === 'te' ? 'పారదర్శక సమీక్ష' : 'Comparative Due Diligence'}
@@ -117,7 +129,9 @@ export const WhyRisePage: React.FC = () => {
               </span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
-          </div>
+              </div>
+            </SpotlightCard>
+          </ScrollScaleFrame>
         </div>
       </section>
     </div>

@@ -3,7 +3,16 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, FileCheck2 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
-import { ScrollReveal, SectionRule } from '../components/MotionPrimitives';
+import {
+  AnimatedMetric,
+  MaskReveal,
+  ScrollRuleDraw,
+  ScrollScaleFrame,
+  SectionRule,
+  SpotlightCard,
+  StaggerGroup,
+  StaggerItem,
+} from '../components/MotionPrimitives';
 import {
   KEY_METRICS,
   SURVEY_TOP_10_MLAS,
@@ -37,22 +46,23 @@ export const TrackRecordPage: React.FC = () => {
       {/* Five Headline Cards */}
       <section className="border-b border-[#E2E5EC] bg-[#F7F6F3] py-14">
         <div className="rise-container">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {KEY_METRICS.map((m, idx) => (
-              <ScrollReveal key={m.id} delay={idx * 0.05}>
-                <div className="flex h-full flex-col justify-between rounded-xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow">
-                  <p className="text-[32px] font-bold leading-none text-[#0B1D3A]">
-                    {m.value}
+          <StaggerGroup className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5" stagger={0.07}>
+            {KEY_METRICS.map((m) => (
+              <StaggerItem key={m.id}>
+                <SpotlightCard className="flex h-full flex-col justify-between rounded-xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow rise-card-shadow-hover">
+                  <div className="h-[2px] w-10 rounded-full bg-gradient-to-r from-[#B8924A] to-[#E5CB92]" />
+                  <p className="mt-4 text-[32px] font-bold leading-none text-[#0B1D3A]">
+                    <AnimatedMetric value={m.value} />
                     <VerificationMark active={m.needsVerification} />
                   </p>
                   <div className="mt-4">
                     <p className="text-[13.5px] font-bold text-[#1C1F24]">{pick(m.label, lang)}</p>
                     <p className="mt-1 text-[12px] text-[#5D6675]">{pick(m.sublabel, lang)}</p>
                   </div>
-                </div>
-              </ScrollReveal>
+                </SpotlightCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
           <VerificationFootnote className="mt-5" />
         </div>
       </section>
@@ -69,7 +79,9 @@ export const TrackRecordPage: React.FC = () => {
                 </span>
               </div>
               <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A]">
-                {lang === 'te' ? 'కీలక ఎన్నికల నివేదిక' : '2023–2024 Strategic Outcomes'}
+                <MaskReveal>
+                  {lang === 'te' ? 'కీలక ఎన్నికల నివేదిక' : '2023–2024 Strategic Outcomes'}
+                </MaskReveal>
               </h2>
             </div>
             <Link
@@ -81,7 +93,10 @@ export const TrackRecordPage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="mt-8 overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow">
+          <ScrollRuleDraw className="mt-6" tone="gold" />
+
+          <ScrollScaleFrame className="mt-7">
+            <div className="overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[680px] text-left text-[14px]">
                 <thead className="bg-[#0B1D3A] text-[11.5px] uppercase tracking-[0.12em] text-[#E5CB92]">
@@ -112,6 +127,7 @@ export const TrackRecordPage: React.FC = () => {
               </table>
             </div>
           </div>
+          </ScrollScaleFrame>
 
           {/* Evidence Pack Callout */}
           <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#DFD0B2] bg-[#F5EFE3]/70 p-7 sm:flex-row sm:items-center">
@@ -163,24 +179,23 @@ export const TrackRecordPage: React.FC = () => {
               : 'Source: OneIndia Telugu (published 15 June 2026).'}
           </p>
 
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <StaggerGroup className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" stagger={0.045}>
             {SURVEY_TOP_10_MLAS.map((mla) => (
-              <div
-                key={mla.rank}
-                className="rounded-xl border border-[#DCE1EA] bg-white p-4 rise-card-shadow"
-              >
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#0B1D3A] font-mono text-[11.5px] font-bold text-[#CFA962]">
-                  {String(mla.rank).padStart(2, '0')}
-                </span>
-                <p className="mt-3 text-[14.5px] font-bold text-[#0B1D3A]">
-                  {lang === 'te' ? mla.nameTe : mla.name}
-                </p>
-                <p className="mt-0.5 text-[12.5px] text-[#5D6675]">
-                  {lang === 'te' ? mla.constituencyTe : mla.constituency}
-                </p>
-              </div>
+              <StaggerItem key={mla.rank}>
+                <SpotlightCard className="h-full rounded-xl border border-[#DCE1EA] bg-white p-4 rise-card-shadow rise-card-shadow-hover">
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#0B1D3A] font-mono text-[11.5px] font-bold text-[#CFA962]">
+                    {String(mla.rank).padStart(2, '0')}
+                  </span>
+                  <p className="mt-3 text-[14.5px] font-bold text-[#0B1D3A]">
+                    {lang === 'te' ? mla.nameTe : mla.name}
+                  </p>
+                  <p className="mt-0.5 text-[12.5px] text-[#5D6675]">
+                    {lang === 'te' ? mla.constituencyTe : mla.constituency}
+                  </p>
+                </SpotlightCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
     </div>

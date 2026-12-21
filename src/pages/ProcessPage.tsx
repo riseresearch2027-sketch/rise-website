@@ -3,7 +3,15 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { ProcessLoopGraphic } from '../components/ProcessLoopGraphic';
-import { ScrollReveal, SectionRule } from '../components/MotionPrimitives';
+import {
+  MaskReveal,
+  ScrollRuleDraw,
+  ScrollScaleFrame,
+  SectionRule,
+  SpotlightCard,
+  StaggerGroup,
+  StaggerItem,
+} from '../components/MotionPrimitives';
 import { PROCESS_STEPS, pick } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -32,7 +40,9 @@ export const ProcessPage: React.FC = () => {
       {/* 7-Verb Continuous Loop Graphic */}
       <section className="border-b border-[#E2E5EC] bg-[#F7F6F3] py-14 lg:py-20">
         <div className="rise-container">
-          <ProcessLoopGraphic />
+          <ScrollScaleFrame>
+            <ProcessLoopGraphic />
+          </ScrollScaleFrame>
         </div>
       </section>
 
@@ -46,15 +56,19 @@ export const ProcessPage: React.FC = () => {
             </span>
           </div>
           <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A] sm:text-[36px]">
-            {lang === 'te'
-              ? 'ప్రతి దశలో ఏం జరుగుతుంది & మీకు ఏమి లభిస్తుంది'
-              : 'What happens at each stage — and what you receive'}
+            <MaskReveal>
+              {lang === 'te'
+                ? 'ప్రతి దశలో ఏం జరుగుతుంది & మీకు ఏమి లభిస్తుంది'
+                : 'What happens at each stage — and what you receive'}
+            </MaskReveal>
           </h2>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {PROCESS_STEPS.map((item, idx) => (
-              <ScrollReveal key={item.step} delay={idx * 0.05} y={18}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-[#DCE1EA] bg-white p-6 rise-card-shadow rise-card-shadow-hover">
+          <ScrollRuleDraw className="mt-6" tone="gold" />
+
+          <StaggerGroup className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.075}>
+            {PROCESS_STEPS.map((item) => (
+              <StaggerItem key={item.step}>
+                <SpotlightCard className="flex h-full flex-col justify-between rounded-2xl border border-[#DCE1EA] bg-white p-6 rise-card-shadow rise-card-shadow-hover">
                   <div>
                     <div className="flex items-center justify-between border-b border-[#E2E5EC] pb-4">
                       <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1D3A] font-mono text-[13px] font-bold text-[#CFA962]">
@@ -86,10 +100,10 @@ export const ProcessPage: React.FC = () => {
                       {pick(item.clientReceives, lang)}
                     </p>
                   </div>
-                </div>
-              </ScrollReveal>
+                </SpotlightCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
 
           <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#1F3B68] bg-[#0B1D3A] p-8 text-white sm:flex-row sm:items-center">
             <div>

@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -17,13 +18,21 @@ import {
 } from 'lucide-react';
 import { DashboardMockup } from '../components/DashboardMockup';
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
+import { RiseWatermark } from '../components/RiseLogo';
 import {
+  AnimatedMetric,
   ClipReveal,
   MaskReveal,
   ParallaxDepth,
   ScrollReveal,
+  ScrollRuleDraw,
   ScrollScaleFrame,
+  ScrollWatermarkDrift,
+  ScrollWordReveal,
   SectionRule,
+  SpotlightCard,
+  StaggerGroup,
+  StaggerItem,
 } from '../components/MotionPrimitives';
 import {
   AWARDS_GALLERY,
@@ -39,27 +48,47 @@ const SERVICE_ICONS = [MapIcon, BarChart3, UserCheck, Compass, MessageSquareText
 
 export const HomePage: React.FC = () => {
   const { lang, localePath } = useLanguage();
-
   const featuredAwards = [AWARDS_GALLERY[0], AWARDS_GALLERY[2], AWARDS_GALLERY[3]];
+
+  // Multi-plane continuous scroll choreography inside the Hero
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroCopyY = useTransform(heroProgress, [0, 1], [0, -34]);
+  const heroCopyOpacity = useTransform(heroProgress, [0, 0.85], [1, 0.65]);
+  const heroDashY = useTransform(heroProgress, [0, 1], [0, -48]);
+  const heroPortraitY = useTransform(heroProgress, [0, 1], [0, 26]);
+  const heroPortraitScale = useTransform(heroProgress, [0, 1], [1, 1.035]);
+  const heroGlowX = useTransform(heroProgress, [0, 1], [0, -45]);
+  const heroGlowY = useTransform(heroProgress, [0, 1], [0, 52]);
 
   return (
     <div className="bg-white">
-      {/* 1. HERO — Executive Deep Navy + Dr. Pullata Portrait + GIS Dashboard Preview */}
-      <section className="rise-navy-grid relative overflow-hidden border-b border-[#1F3B68] bg-[#0B1D3A] text-white">
-        {/* Ambient radial depth */}
-        <div
+      {/* 1. HERO — Multi-Plane Depth Parallax + Dr. Pullata Cutout + GIS Dashboard */}
+      <section
+        ref={heroRef}
+        className="rise-navy-grid relative overflow-hidden border-b border-[#1F3B68] bg-[#0B1D3A] text-white"
+      >
+        {/* Scroll-drifting ambient gold depth glow */}
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 right-0 h-[520px] w-[520px] rounded-full bg-[#CFA962]/10 blur-[110px]"
+          style={{ x: heroGlowX, y: heroGlowY }}
+          className="pointer-events-none absolute -top-28 right-0 h-[520px] w-[520px] rounded-full bg-[#CFA962]/12 blur-[110px] will-change-transform"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#CFA962]/50 to-transparent"
+          className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#CFA962]/55 to-transparent"
         />
 
         <div className="rise-container relative py-14 sm:py-16 lg:py-0">
           <div className="grid items-center gap-10 lg:min-h-[590px] lg:grid-cols-12 lg:gap-8">
-            {/* Left Copy Column */}
-            <div className="relative z-10 lg:col-span-5 lg:py-14">
+            {/* Left Copy Plane */}
+            <motion.div
+              style={{ y: heroCopyY, opacity: heroCopyOpacity }}
+              className="relative z-10 will-change-transform lg:col-span-5 lg:py-14"
+            >
               <ScrollReveal onMount y={10}>
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#CFA962]/35 bg-[#CFA962]/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#E5CB92]">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#CFA962]" />
@@ -92,7 +121,7 @@ export const HomePage: React.FC = () => {
                 <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <Link
                     to={localePath('/contact')}
-                    className="inline-flex items-center gap-2 rounded-[8px] bg-[#B8924A] px-6 py-3.5 text-[14px] font-bold text-[#081428] shadow-lg transition-colors hover:bg-[#CFA962]"
+                    className="inline-flex items-center gap-2 rounded-[8px] bg-[#B8924A] px-6 py-3.5 text-[14px] font-bold text-[#081428] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#CFA962] hover:shadow-[0_14px_30px_-10px_rgba(207,169,98,0.45)]"
                   >
                     <span>
                       {lang === 'te'
@@ -103,7 +132,7 @@ export const HomePage: React.FC = () => {
                   </Link>
                   <Link
                     to={localePath('/services')}
-                    className="inline-flex items-center gap-2 rounded-[8px] border border-white/25 bg-white/5 px-5 py-3.5 text-[14px] font-semibold text-white transition-colors hover:border-[#CFA962] hover:bg-white/10"
+                    className="inline-flex items-center gap-2 rounded-[8px] border border-white/25 bg-white/5 px-5 py-3.5 text-[14px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CFA962] hover:bg-white/10"
                   >
                     <span>{lang === 'te' ? 'సేవలను చూడండి' : 'Explore Our Services'}</span>
                     <ArrowRight className="h-4 w-4 text-[#CFA962]" />
@@ -128,23 +157,26 @@ export const HomePage: React.FC = () => {
                   </span>
                 </div>
               </ScrollReveal>
-            </div>
+            </motion.div>
 
-            {/* Right Visual Column: Side-by-side GIS Dashboard + Dr. Pullata Executive Cutout (zero face overlap) */}
+            {/* Right Visual Column: Side-by-side GIS Dashboard + Dr. Pullata Executive Cutout (zero overlap) */}
             <div className="relative lg:col-span-7 lg:self-end">
               <div className="flex flex-col items-center gap-6 md:flex-row md:items-end md:justify-center lg:gap-5 lg:pt-8">
-                {/* Compact GIS Dashboard Preview */}
-                <ScrollReveal
-                  onMount
-                  delay={0.18}
-                  y={18}
-                  className="w-full max-w-[360px] shrink-0 md:mb-10 lg:w-[48%] xl:max-w-[390px]"
+                {/* Elevated Dashboard Parallax Plane */}
+                <motion.div
+                  style={{ y: heroDashY }}
+                  className="w-full max-w-[360px] shrink-0 will-change-transform md:mb-10 lg:w-[48%] xl:max-w-[390px]"
                 >
-                  <DashboardMockup compact />
-                </ScrollReveal>
+                  <ScrollReveal onMount delay={0.18} y={22}>
+                    <DashboardMockup compact />
+                  </ScrollReveal>
+                </motion.div>
 
-                {/* Founder Executive Cutout Portrait */}
-                <div className="relative flex w-full flex-1 justify-center md:justify-end">
+                {/* Founder Executive Cutout Parallax Plane */}
+                <motion.div
+                  style={{ y: heroPortraitY, scale: heroPortraitScale }}
+                  className="relative flex w-full flex-1 origin-bottom justify-center will-change-transform md:justify-end"
+                >
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-4 bottom-0 h-[72%] rounded-t-full bg-gradient-to-t from-[#18345E]/70 via-[#12284C]/30 to-transparent"
@@ -164,16 +196,24 @@ export const HomePage: React.FC = () => {
                       {lang === 'te' ? 'వ్యవస్థాపకులు & CMD, RISE గ్రూప్' : 'Founder & CMD, RISE Group'}
                     </p>
                   </div>
-                </div>
+                </motion.div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. WHO WE ARE — Executive Positioning Spread */}
-      <section className="border-b border-[#E2E5EC] bg-white py-16 lg:py-24">
-        <div className="rise-container">
+      {/* 2. WHO WE ARE — Word-Sweep Editorial Statement + Ambient Watermark */}
+      <section className="relative overflow-hidden border-b border-[#E2E5EC] bg-white py-16 lg:py-24">
+        <ScrollWatermarkDrift
+          className="absolute -left-16 bottom-6 hidden opacity-[0.045] lg:block"
+          rotateRange={[-12, 10]}
+          yRange={[26, -26]}
+        >
+          <RiseWatermark className="h-64 w-64" stroke="#0B1D3A" strokeWidth={2} />
+        </ScrollWatermarkDrift>
+
+        <div className="rise-container relative">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
               <div className="flex items-center gap-2.5">
@@ -183,70 +223,88 @@ export const HomePage: React.FC = () => {
                 </span>
               </div>
               <h2 className="mt-4 text-[30px] font-bold leading-[1.18] tracking-[-0.02em] text-[#0B1D3A] sm:text-[38px]">
-                {lang === 'te'
-                  ? 'ఊహాగానాలకు బదులు శాస్త్రీయ ఎన్నికల నిఘా'
-                  : 'Empirical certainty in a high-stakes electoral environment'}
+                <MaskReveal>
+                  {lang === 'te'
+                    ? 'ఊహాగానాలకు బదులు శాస్త్రీయ ఎన్నికల నిఘా'
+                    : 'Empirical certainty in a high-stakes electoral environment'}
+                </MaskReveal>
               </h2>
-              <p className="mt-5 text-[16px] leading-[1.75] text-[#3C434F]">
-                {lang === 'te'
-                  ? 'ఆధునిక ఎన్నికల్లో కేవలం అంచనాలు లేదా తాత్కాలిక సర్వేలు సరిపోవు. RISE పరిశోధన, GIS స్పేషియల్ మ్యాపింగ్, MRP మోడలింగ్ మరియు నిరంతర వార్-రూమ్ పర్యవేక్షణను ఒకే వ్యూహాత్మక వ్యవస్థగా అందిస్తుంది.'
-                  : 'Modern campaigns cannot afford delayed snapshots or gut-feel politics. RISE operates at the intersection of psephology, spatial data engineering, and grassroots intelligence—turning continuous voter signals into disciplined strategic action.'}
-              </p>
 
-              <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-4">
-                  <Layers className="h-5 w-5 text-[#B8924A]" />
-                  <h3 className="mt-2.5 text-[14.5px] font-bold text-[#0B1D3A]">
-                    {lang === 'te' ? 'నిరంతర నిఘా' : 'Continuous Intelligence'}
-                  </h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-[#5D6675]">
-                    {lang === 'te'
-                      ? 'బేస్‌లైన్ నుండి పోలింగ్ రోజు వరకు లైవ్ ట్రాకింగ్.'
-                      : 'Living voter & booth tracking through Election Day.'}
-                  </p>
-                </div>
-                <div className="rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-4">
-                  <Target className="h-5 w-5 text-[#B8924A]" />
-                  <h3 className="mt-2.5 text-[14.5px] font-bold text-[#0B1D3A]">
-                    {lang === 'te' ? 'పక్షపాతరహిత నిబద్ధత' : 'Strict Neutrality'}
-                  </h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-[#5D6675]">
-                    {lang === 'te'
-                      ? 'పార్టీలకు అతీతంగా స్వతంత్ర, గోప్యమైన సలహా.'
-                      : 'Non-partisan research safeguarded by NDA protocols.'}
-                  </p>
-                </div>
-              </div>
+              <ScrollRuleDraw className="my-5" tone="gold" />
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  to={localePath('/about')}
-                  className="inline-flex items-center gap-2 rounded-[7px] bg-[#0B1D3A] px-5 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#142C52]"
-                >
-                  <span>{lang === 'te' ? 'RISE గురించి తెలుసుకోండి' : 'About RISE'}</span>
-                  <ArrowRight className="h-4 w-4 text-[#CFA962]" />
-                </Link>
-                <Link
-                  to={localePath('/founder')}
-                  className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
-                >
-                  <span>{lang === 'te' ? 'వ్యవస్థాపకుల ప్రొఫైల్' : 'Meet the Founder'}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+              <ScrollReveal delay={0.08} y={18}>
+                <p className="text-[16px] leading-[1.75] text-[#3C434F]">
+                  {lang === 'te'
+                    ? 'ఆధునిక ఎన్నికల్లో కేవలం అంచనాలు లేదా తాత్కాలిక సర్వేలు సరిపోవు. RISE పరిశోధన, GIS స్పేషియల్ మ్యాపింగ్, MRP మోడలింగ్ మరియు నిరంతర వార్-రూమ్ పర్యవేక్షణను ఒకే వ్యూహాత్మక వ్యవస్థగా అందిస్తుంది.'
+                    : 'Modern campaigns cannot afford delayed snapshots or gut-feel politics. RISE operates at the intersection of psephology, spatial data engineering, and grassroots intelligence—turning continuous voter signals into disciplined strategic action.'}
+                </p>
+              </ScrollReveal>
+
+              <StaggerGroup className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2" stagger={0.09}>
+                <StaggerItem>
+                  <SpotlightCard className="h-full rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-4 transition-colors hover:border-[#D6C39E]">
+                    <Layers className="h-5 w-5 text-[#B8924A]" />
+                    <h3 className="mt-2.5 text-[14.5px] font-bold text-[#0B1D3A]">
+                      {lang === 'te' ? 'నిరంతర నిఘా' : 'Continuous Intelligence'}
+                    </h3>
+                    <p className="mt-1 text-[13px] leading-relaxed text-[#5D6675]">
+                      {lang === 'te'
+                        ? 'బేస్‌లైన్ నుండి పోలింగ్ రోజు వరకు లైవ్ ట్రాకింగ్.'
+                        : 'Living voter & booth tracking through Election Day.'}
+                    </p>
+                  </SpotlightCard>
+                </StaggerItem>
+                <StaggerItem>
+                  <SpotlightCard className="h-full rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-4 transition-colors hover:border-[#D6C39E]">
+                    <Target className="h-5 w-5 text-[#B8924A]" />
+                    <h3 className="mt-2.5 text-[14.5px] font-bold text-[#0B1D3A]">
+                      {lang === 'te' ? 'పక్షపాతరహిత నిబద్ధత' : 'Strict Neutrality'}
+                    </h3>
+                    <p className="mt-1 text-[13px] leading-relaxed text-[#5D6675]">
+                      {lang === 'te'
+                        ? 'పార్టీలకు అతీతంగా స్వతంత్ర, గోప్యమైన సలహా.'
+                        : 'Non-partisan research safeguarded by NDA protocols.'}
+                    </p>
+                  </SpotlightCard>
+                </StaggerItem>
+              </StaggerGroup>
+
+              <ScrollReveal delay={0.14} y={14}>
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <Link
+                    to={localePath('/about')}
+                    className="inline-flex items-center gap-2 rounded-[7px] bg-[#0B1D3A] px-5 py-2.5 text-[13.5px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#142C52]"
+                  >
+                    <span>{lang === 'te' ? 'RISE గురించి తెలుసుకోండి' : 'About RISE'}</span>
+                    <ArrowRight className="h-4 w-4 text-[#CFA962]" />
+                  </Link>
+                  <Link
+                    to={localePath('/founder')}
+                    className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] transition-colors hover:text-[#B8924A]"
+                  >
+                    <span>{lang === 'te' ? 'వ్యవస్థాపకుల ప్రొఫైల్' : 'Meet the Founder'}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </ScrollReveal>
             </div>
 
-            {/* Right Quote & Philosophy Card */}
+            {/* Right Quote & Word-Sweep Philosophy Card */}
             <div className="lg:col-span-6">
               <ScrollScaleFrame>
-                <div className="rise-navy-grid rounded-2xl border border-[#1F3B68] bg-[#0B1D3A] p-8 text-white shadow-xl sm:p-10">
+                <SpotlightCard
+                  tone="dark"
+                  className="rise-navy-grid rounded-2xl border border-[#1F3B68] bg-[#0B1D3A] p-8 text-white shadow-xl sm:p-10"
+                >
                   <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
                     {lang === 'te' ? 'వ్యవస్థాపకుల తత్వం' : 'Founding Ethos'}
                   </p>
-                  <blockquote className="mt-4 text-[22px] font-semibold leading-[1.45] text-white sm:text-[26px]">
-                    “{pick(FOUNDER_DATA.quote, lang)}”
-                  </blockquote>
-                  <div className="mt-6 flex items-center gap-4 border-t border-white/12 pt-5">
+                  <ScrollWordReveal
+                    text={`“${pick(FOUNDER_DATA.quote, lang)}”`}
+                    className="mt-4 text-[22px] font-semibold leading-[1.45] text-white sm:text-[27px]"
+                  />
+                  <ScrollRuleDraw tone="light" className="my-6" />
+                  <div className="flex items-center gap-4">
                     <img
                       src={FOUNDER_DATA.portraitSquare}
                       alt={pick(FOUNDER_DATA.name, lang)}
@@ -261,38 +319,41 @@ export const HomePage: React.FC = () => {
                       </p>
                     </div>
                   </div>
-                </div>
+                </SpotlightCard>
               </ScrollScaleFrame>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. FIVE KEY NUMBERS STRIP */}
+      {/* 3. FIVE KEY NUMBERS STRIP — Odometer Counting Metrics + Spotlight Cards */}
       <section className="border-b border-[#DFD0B2] bg-[#F7F6F3] py-14 lg:py-16">
         <div className="rise-container">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div className="flex items-center gap-2.5">
               <SectionRule />
               <h2 className="text-[22px] font-bold tracking-tight text-[#0B1D3A] sm:text-[26px]">
-                {lang === 'te' ? 'ప్రభావవంతమైన గణాంకాలు' : 'Track Record at a Glance'}
+                <MaskReveal>
+                  {lang === 'te' ? 'ప్రభావవంతమైన గణాంకాలు' : 'Track Record at a Glance'}
+                </MaskReveal>
               </h2>
             </div>
             <Link
               to={localePath('/track-record')}
-              className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
+              className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
             >
               <span>{lang === 'te' ? 'పూర్తి ట్రాక్ రికార్డ్ చూడండి' : 'View full Track Record'}</span>
-              <ArrowRight className="h-4 w-4 text-[#B8924A]" />
+              <ArrowRight className="h-4 w-4 text-[#B8924A] transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {KEY_METRICS.map((item, idx) => (
-              <ScrollReveal key={item.id} delay={idx * 0.05} y={16}>
-                <div className="flex h-full flex-col justify-between rounded-xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow rise-card-shadow-hover">
-                  <p className="text-[32px] font-bold leading-none tracking-[-0.03em] text-[#0B1D3A] sm:text-[36px]">
-                    {item.value}
+          <StaggerGroup className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5" stagger={0.07}>
+            {KEY_METRICS.map((item) => (
+              <StaggerItem key={item.id}>
+                <SpotlightCard className="flex h-full flex-col justify-between rounded-xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow rise-card-shadow-hover">
+                  <div className="h-[2px] w-10 rounded-full bg-gradient-to-r from-[#B8924A] to-[#E5CB92]" />
+                  <p className="mt-4 text-[32px] font-bold leading-none tracking-[-0.03em] text-[#0B1D3A] sm:text-[36px]">
+                    <AnimatedMetric value={item.value} />
                     <VerificationMark active={item.needsVerification} />
                   </p>
                   <div className="mt-4">
@@ -303,18 +364,26 @@ export const HomePage: React.FC = () => {
                       {pick(item.sublabel, lang)}
                     </p>
                   </div>
-                </div>
-              </ScrollReveal>
+                </SpotlightCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
 
           <VerificationFootnote className="mt-5" />
         </div>
       </section>
 
-      {/* 4. SIX INTEGRATED SERVICE CARDS */}
-      <section className="border-b border-[#E2E5EC] bg-white py-16 lg:py-24">
-        <div className="rise-container">
+      {/* 4. SIX INTEGRATED SERVICE CARDS — Choreographed Stagger + Gold Cursor Sheen */}
+      <section className="relative overflow-hidden border-b border-[#E2E5EC] bg-white py-16 lg:py-24">
+        <ScrollWatermarkDrift
+          className="absolute -right-20 top-12 hidden opacity-[0.04] lg:block"
+          rotateRange={[6, -12]}
+          yRange={[-24, 30]}
+        >
+          <RiseWatermark className="h-72 w-72" stroke="#B8924A" strokeWidth={2} />
+        </ScrollWatermarkDrift>
+
+        <div className="rise-container relative">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <div className="flex items-center gap-2.5">
@@ -324,59 +393,65 @@ export const HomePage: React.FC = () => {
                 </span>
               </div>
               <h2 className="mt-3 text-[30px] font-bold tracking-[-0.02em] text-[#0B1D3A] sm:text-[36px]">
-                {lang === 'te'
-                  ? 'ఆరు కీలక రాజకీయ నిఘా విభాగాలు'
-                  : 'Six modules engineered for winning clarity'}
+                <MaskReveal>
+                  {lang === 'te'
+                    ? 'ఆరు కీలక రాజకీయ నిఘా విభాగాలు'
+                    : 'Six modules engineered for winning clarity'}
+                </MaskReveal>
               </h2>
             </div>
 
             <Link
               to={localePath('/services')}
-              className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
+              className="group inline-flex shrink-0 items-center gap-1.5 text-[14px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
             >
               <span>{lang === 'te' ? 'అన్ని సేవలు వివరాలు' : 'Explore all six services'}</span>
-              <ArrowRight className="h-4 w-4 text-[#B8924A]" />
+              <ArrowRight className="h-4 w-4 text-[#B8924A] transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ScrollRuleDraw className="mt-7" tone="gold" />
+
+          <StaggerGroup className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3" stagger={0.075}>
             {SERVICE_MODULES.map((mod, idx) => {
               const Icon = SERVICE_ICONS[idx] ?? Layers;
               return (
-                <ScrollReveal key={mod.id} delay={idx * 0.05} y={18}>
-                  <Link
-                    to={localePath(`/services#${mod.id}`)}
-                    className="group flex h-full flex-col justify-between rounded-2xl border border-[#DCE1EA] bg-white p-6 rise-card-shadow rise-card-shadow-hover"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#DFD0B2] bg-[#F5EFE3]/70 text-[#0B1D3A] transition-colors group-hover:border-[#0B1D3A] group-hover:bg-[#0B1D3A] group-hover:text-[#CFA962]">
-                          <Icon className="h-5 w-5" />
-                        </span>
-                        <span className="font-mono text-[12px] font-bold text-[#B8924A]">
-                          {mod.code}
-                        </span>
+                <StaggerItem key={mod.id}>
+                  <SpotlightCard className="h-full rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow rise-card-shadow-hover">
+                    <Link
+                      to={localePath(`/services#${mod.id}`)}
+                      className="group flex h-full flex-col justify-between p-6"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#DFD0B2] bg-[#F5EFE3]/70 text-[#0B1D3A] transition-all duration-300 group-hover:scale-105 group-hover:border-[#0B1D3A] group-hover:bg-[#0B1D3A] group-hover:text-[#CFA962]">
+                            <Icon className="h-5 w-5" />
+                          </span>
+                          <span className="font-mono text-[12px] font-bold text-[#B8924A]">
+                            {mod.code}
+                          </span>
+                        </div>
+                        <h3 className="mt-5 text-[18px] font-bold leading-snug text-[#0B1D3A] transition-colors group-hover:text-[#142C52]">
+                          {pick(mod.title, lang)}
+                        </h3>
+                        <p className="mt-2.5 text-[14px] leading-[1.65] text-[#5D6675]">
+                          {pick(mod.shortDesc, lang)}
+                        </p>
                       </div>
-                      <h3 className="mt-5 text-[18px] font-bold leading-snug text-[#0B1D3A] group-hover:text-[#142C52]">
-                        {pick(mod.title, lang)}
-                      </h3>
-                      <p className="mt-2.5 text-[14px] leading-[1.65] text-[#5D6675]">
-                        {pick(mod.shortDesc, lang)}
-                      </p>
-                    </div>
-                    <div className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0B1D3A] group-hover:text-[#B8924A]">
-                      <span>{lang === 'te' ? 'వివరాలు & డెలివరబుల్స్' : 'View deliverables'}</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                    </div>
-                  </Link>
-                </ScrollReveal>
+                      <div className="mt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0B1D3A] group-hover:text-[#B8924A]">
+                        <span>{lang === 'te' ? 'వివరాలు & డెలివరబుల్స్' : 'View deliverables'}</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1.5" />
+                      </div>
+                    </Link>
+                  </SpotlightCard>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
-      {/* 5. ACHIEVEMENTS & RECOGNITION PREVIEW (Verified Client Awards Only) */}
+      {/* 5. ACHIEVEMENTS & RECOGNITION PREVIEW — Shutter ClipReveal + Parallax Images */}
       <section className="border-b border-[#E2E5EC] bg-[#F7F6F3] py-16 lg:py-24">
         <div className="rise-container">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -388,64 +463,70 @@ export const HomePage: React.FC = () => {
                 </span>
               </div>
               <h2 className="mt-3 text-[30px] font-bold tracking-[-0.02em] text-[#0B1D3A] sm:text-[36px]">
-                {lang === 'te'
-                  ? 'జాతీయ & అంతర్జాతీయ గౌరవాలు'
-                  : 'Recognised for electoral research excellence'}
+                <MaskReveal>
+                  {lang === 'te'
+                    ? 'జాతీయ & అంతర్జాతీయ గౌరవాలు'
+                    : 'Recognised for electoral research excellence'}
+                </MaskReveal>
               </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 to={localePath('/case-studies')}
-                className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
+                className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
               >
                 <span>{lang === 'te' ? 'కేస్ స్టడీస్' : 'Case Studies'}</span>
-                <ArrowRight className="h-4 w-4 text-[#B8924A]" />
+                <ArrowRight className="h-4 w-4 text-[#B8924A] transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to={localePath('/media')}
-                className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
+                className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
               >
                 <span>{lang === 'te' ? 'అన్ని పురస్కారాలు & మీడియా' : 'All Awards & Media'}</span>
-                <ArrowRight className="h-4 w-4 text-[#B8924A]" />
+                <ArrowRight className="h-4 w-4 text-[#B8924A] transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <ScrollRuleDraw className="mt-7" tone="gold" />
+
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
             {featuredAwards.map((award, idx) => (
-              <ClipReveal key={award.id} delay={idx * 0.08}>
-                <Link
-                  to={localePath('/media')}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow rise-card-shadow-hover"
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B1D3A]">
-                    <ParallaxDepth offset={6} className="absolute inset-0 h-full w-full">
-                      <img
-                        src={award.image}
-                        alt={pick(award.caption, lang)}
-                        className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
-                          award.contain ? 'object-contain p-3' : 'object-cover object-top'
-                        }`}
-                        loading="lazy"
-                      />
-                    </ParallaxDepth>
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B8924A]">
-                        <Award className="h-3.5 w-3.5" />
-                        {award.date}
-                      </span>
-                      <p className="mt-2 text-[14.5px] font-semibold leading-snug text-[#0B1D3A]">
-                        {pick(award.caption, lang)}
+              <ClipReveal key={award.id} delay={idx * 0.1}>
+                <SpotlightCard className="h-full rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow rise-card-shadow-hover">
+                  <Link
+                    to={localePath('/media')}
+                    className="group flex h-full flex-col overflow-hidden"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B1D3A]">
+                      <ParallaxDepth offset={8} className="absolute inset-0 h-full w-full">
+                        <img
+                          src={award.image}
+                          alt={pick(award.caption, lang)}
+                          className={`h-full w-full transition-transform duration-700 ease-out group-hover:scale-105 ${
+                            award.contain ? 'object-contain p-3' : 'object-cover object-top'
+                          }`}
+                          loading="lazy"
+                        />
+                      </ParallaxDepth>
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B8924A]">
+                          <Award className="h-3.5 w-3.5" />
+                          {award.date}
+                        </span>
+                        <p className="mt-2 text-[14.5px] font-semibold leading-snug text-[#0B1D3A]">
+                          {pick(award.caption, lang)}
+                        </p>
+                      </div>
+                      <p className="mt-3 text-[12px] text-[#5D6675]">
+                        {pick(award.location, lang)}
                       </p>
                     </div>
-                    <p className="mt-3 text-[12px] text-[#5D6675]">
-                      {pick(award.location, lang)}
-                    </p>
-                  </div>
-                </Link>
+                  </Link>
+                </SpotlightCard>
               </ClipReveal>
             ))}
           </div>
@@ -460,44 +541,59 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. FINAL CTA BAND — Deep Navy + Gold Executive Conversion */}
-      <section className="rise-navy-grid bg-[#0B1D3A] py-16 text-white lg:py-20">
-        <div className="rise-container">
-          <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-[#CFA962]/35 bg-[#071326]/85 p-8 shadow-2xl sm:p-12 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
-              <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
-                {lang === 'te' ? 'గోప్యమైన వ్యూహాత్మక సంప్రదింపులు' : 'Confidential Executive Consultation'}
-              </p>
-              <h2 className="mt-3 text-[28px] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[36px]">
-                {lang === 'te'
-                  ? 'మీ నియోజకవర్గ డేటాను వ్యూహాత్మక ఆధిక్యంగా మార్చుకోండి'
-                  : 'Turn ground signals into decisive electoral strategy'}
-              </h2>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-white/75">
-                {SITE_CONFIG.disclaimer[lang]}
-              </p>
-            </div>
+      {/* 6. FINAL CTA BAND — Architectural Scale Arrival */}
+      <section className="rise-navy-grid relative overflow-hidden bg-[#0B1D3A] py-16 text-white lg:py-20">
+        <ScrollWatermarkDrift
+          className="absolute -right-12 -bottom-10 hidden opacity-[0.07] lg:block"
+          rotateRange={[-6, 14]}
+          yRange={[20, -24]}
+        >
+          <RiseWatermark className="h-64 w-64" stroke="#CFA962" strokeWidth={2.2} />
+        </ScrollWatermarkDrift>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-3.5">
-              <Link
-                to={localePath('/contact')}
-                className="inline-flex items-center gap-2 rounded-[8px] bg-[#B8924A] px-6 py-3.5 text-[14px] font-bold text-[#081428] shadow-lg transition-colors hover:bg-[#CFA962]"
-              >
-                <span>
-                  {lang === 'te'
-                    ? 'గోప్యమైన బ్రీఫింగ్ కోరండి'
-                    : 'Request Confidential Strategic Briefing'}
-                </span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to={localePath('/why-rise')}
-                className="inline-flex items-center gap-1.5 rounded-[8px] border border-white/25 px-5 py-3.5 text-[14px] font-semibold text-white hover:border-[#CFA962]"
-              >
-                <span>{lang === 'te' ? 'RISE ఎందుకు?' : 'Why Choose RISE'}</span>
-              </Link>
-            </div>
-          </div>
+        <div className="rise-container relative">
+          <ScrollScaleFrame>
+            <SpotlightCard
+              tone="dark"
+              className="rounded-2xl border border-[#CFA962]/35 bg-[#071326]/88 p-8 shadow-2xl sm:p-12"
+            >
+              <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+                <div className="max-w-2xl">
+                  <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
+                    {lang === 'te' ? 'గోప్యమైన వ్యూహాత్మక సంప్రదింపులు' : 'Confidential Executive Consultation'}
+                  </p>
+                  <h2 className="mt-3 text-[28px] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[36px]">
+                    {lang === 'te'
+                      ? 'మీ నియోజకవర్గ డేటాను వ్యూహాత్మక ఆధిక్యంగా మార్చుకోండి'
+                      : 'Turn ground signals into decisive electoral strategy'}
+                  </h2>
+                  <p className="mt-3 text-[15.5px] leading-relaxed text-white/75">
+                    {SITE_CONFIG.disclaimer[lang]}
+                  </p>
+                </div>
+
+                <div className="flex shrink-0 flex-wrap items-center gap-3.5">
+                  <Link
+                    to={localePath('/contact')}
+                    className="inline-flex items-center gap-2 rounded-[8px] bg-[#B8924A] px-6 py-3.5 text-[14px] font-bold text-[#081428] shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#CFA962]"
+                  >
+                    <span>
+                      {lang === 'te'
+                        ? 'గోప్యమైన బ్రీఫింగ్ కోరండి'
+                        : 'Request Confidential Strategic Briefing'}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                  <Link
+                    to={localePath('/why-rise')}
+                    className="inline-flex items-center gap-1.5 rounded-[8px] border border-white/25 px-5 py-3.5 text-[14px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-[#CFA962]"
+                  >
+                    <span>{lang === 'te' ? 'RISE ఎందుకు?' : 'Why Choose RISE'}</span>
+                  </Link>
+                </div>
+              </div>
+            </SpotlightCard>
+          </ScrollScaleFrame>
         </div>
       </section>
     </div>

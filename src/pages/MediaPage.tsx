@@ -3,7 +3,15 @@ import { Award, ExternalLink, Quote } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { ClippingModal } from '../components/ClippingModal';
 import { LightboxModal } from '../components/Modals';
-import { ScrollReveal, SectionRule } from '../components/MotionPrimitives';
+import {
+  ClipReveal,
+  MaskReveal,
+  ScrollRuleDraw,
+  SectionRule,
+  SpotlightCard,
+  StaggerGroup,
+  StaggerItem,
+} from '../components/MotionPrimitives';
 import {
   AWARDS_GALLERY,
   TESTIMONIALS_LIST,
@@ -45,17 +53,22 @@ export const MediaPage: React.FC = () => {
             </span>
           </div>
           <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A]">
-            {lang === 'te' ? 'మీడియా కథనాలు & ఫీచర్లు' : 'Press Features & Clippings'}
+            <MaskReveal>
+              {lang === 'te' ? 'మీడియా కథనాలు & ఫీచర్లు' : 'Press Features & Clippings'}
+            </MaskReveal>
           </h2>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <ScrollRuleDraw className="mt-6" tone="gold" />
+
+          <StaggerGroup className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4" stagger={0.065}>
             {VERIFIED_PRESS.map((item, idx) => (
-              <ScrollReveal key={item.id} delay={idx * 0.05}>
-                <button
-                  type="button"
-                  onClick={() => setPressIdx(idx)}
-                  className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white text-left rise-card-shadow rise-card-shadow-hover"
-                >
+              <StaggerItem key={item.id}>
+                <SpotlightCard className="h-full rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow rise-card-shadow-hover">
+                  <button
+                    type="button"
+                    onClick={() => setPressIdx(idx)}
+                    className="group flex h-full w-full cursor-pointer flex-col overflow-hidden text-left"
+                  >
                   <div className="aspect-[16/10] w-full overflow-hidden bg-[#0B1D3A]">
                     <img
                       src={item.image}
@@ -82,9 +95,10 @@ export const MediaPage: React.FC = () => {
                     </span>
                   </div>
                 </button>
-              </ScrollReveal>
+                </SpotlightCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
 
           {!SITE_FLAGS.showUnverifiedMediaBadges && (
             <p className="mt-6 text-[12.5px] text-[#5D6675]">
@@ -106,17 +120,22 @@ export const MediaPage: React.FC = () => {
             </span>
           </div>
           <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A]">
-            {lang === 'te' ? 'అధికారిక వేడుకల చిత్రాలు' : 'Official Ceremony Photography'}
+            <MaskReveal>
+              {lang === 'te' ? 'అధికారిక వేడుకల చిత్రాలు' : 'Official Ceremony Photography'}
+            </MaskReveal>
           </h2>
+
+          <ScrollRuleDraw className="mt-6" tone="gold" />
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {AWARDS_GALLERY.map((photo, idx) => (
-              <ScrollReveal key={photo.id} delay={idx * 0.05}>
-                <button
-                  type="button"
-                  onClick={() => setAwardIdx(idx)}
-                  className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white text-left rise-card-shadow rise-card-shadow-hover"
-                >
+              <ClipReveal key={photo.id} delay={idx * 0.06}>
+                <SpotlightCard className="h-full rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow rise-card-shadow-hover">
+                  <button
+                    type="button"
+                    onClick={() => setAwardIdx(idx)}
+                    className="group flex h-full w-full cursor-pointer flex-col overflow-hidden text-left"
+                  >
                   <div
                     className={`aspect-[4/3] w-full overflow-hidden bg-[#0B1D3A] ${
                       photo.contain ? 'p-3' : ''
@@ -146,7 +165,8 @@ export const MediaPage: React.FC = () => {
                     </p>
                   </div>
                 </button>
-              </ScrollReveal>
+                </SpotlightCard>
+              </ClipReveal>
             ))}
           </div>
         </div>

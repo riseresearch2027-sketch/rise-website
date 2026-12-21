@@ -20,14 +20,15 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({ 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
+    // Silky damped executive inertia (desktop wheel smoothed, native touch crisp)
     const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 0.92,
+      syncTouch: false,
+      touchMultiplier: 1.3,
       orientation: 'vertical',
       gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
     });
     lenisRef.current = lenis;
 
@@ -57,7 +58,7 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({ 
     const el = document.getElementById(id);
     if (!el) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: -110 });
+      lenisRef.current.scrollTo(el, { offset: -112, duration: 1.15 });
     } else {
       el.scrollIntoView({ behavior: 'smooth' });
     }

@@ -8,6 +8,7 @@ import { SmoothScrollProvider, useSmoothScroll } from './components/SmoothScroll
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
+import { GoldScrollRail } from './components/MotionPrimitives';
 
 // Code-split every route for snappy initial load
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
@@ -123,6 +124,7 @@ const AppShell: React.FC = () => (
       </Suspense>
     </main>
     <Footer />
+    <GoldScrollRail />
     <ScrollToTopButton />
     <MobileBriefingBar />
   </div>

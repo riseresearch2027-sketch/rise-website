@@ -4,7 +4,13 @@ import { ArrowUpRight, Award, Building2, Linkedin } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { XSocialIcon } from '../components/BrandIcons';
 import { LightboxModal } from '../components/Modals';
-import { ScrollReveal, SectionRule } from '../components/MotionPrimitives';
+import {
+  ClipReveal,
+  MaskReveal,
+  ScrollRuleDraw,
+  SectionRule,
+  SpotlightCard,
+} from '../components/MotionPrimitives';
 import { AWARDS_GALLERY, FOUNDER_DATA, pick } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 import { SITE_CONFIG } from '../config/siteFlags';
@@ -127,9 +133,11 @@ export const FounderPage: React.FC = () => {
             </span>
           </div>
           <h2 className="mt-3 text-[28px] font-bold tracking-tight text-[#0B1D3A]">
-            {lang === 'te'
-              ? 'అధికారిక వేడుకల ఫోటో ఆర్కైవ్'
-              : 'Verified Ceremony Archive'}
+            <MaskReveal>
+              {lang === 'te'
+                ? 'అధికారిక వేడుకల ఫోటో ఆర్కైవ్'
+                : 'Verified Ceremony Archive'}
+            </MaskReveal>
           </h2>
           <p className="mt-2 text-[14.5px] text-[#5D6675]">
             {lang === 'te'
@@ -137,14 +145,17 @@ export const FounderPage: React.FC = () => {
               : 'Select any photograph to inspect full ceremony details.'}
           </p>
 
+          <ScrollRuleDraw className="mt-6" tone="gold" />
+
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {AWARDS_GALLERY.map((photo, idx) => (
-              <ScrollReveal key={photo.id} delay={idx * 0.05}>
-                <button
-                  type="button"
-                  onClick={() => setLightboxIdx(idx)}
-                  className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white text-left rise-card-shadow rise-card-shadow-hover"
-                >
+              <ClipReveal key={photo.id} delay={idx * 0.06}>
+                <SpotlightCard className="h-full rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow rise-card-shadow-hover">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIdx(idx)}
+                    className="group flex h-full w-full cursor-pointer flex-col overflow-hidden text-left"
+                  >
                   <div
                     className={`aspect-[4/3] w-full overflow-hidden bg-[#0B1D3A] ${
                       photo.contain ? 'p-3' : ''
@@ -171,8 +182,9 @@ export const FounderPage: React.FC = () => {
                     </div>
                     <p className="mt-2 text-[12px] text-[#5D6675]">{pick(photo.location, lang)}</p>
                   </div>
-                </button>
-              </ScrollReveal>
+                  </button>
+                </SpotlightCard>
+              </ClipReveal>
             ))}
           </div>
         </div>
