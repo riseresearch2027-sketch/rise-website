@@ -17,8 +17,12 @@
 interface BriefingPayload {
   fullName?: string;
   designation?: string;
+  roleType?: string;
   constituencyState?: string;
+  electionType?: string;
+  engagementMode?: string;
   scope?: string;
+  requestEvidencePack?: boolean;
   message?: string;
   consent?: boolean;
   website?: string; // honeypot
@@ -74,8 +78,12 @@ export default async function handler(req: VercelReq, res: VercelRes) {
 
   const fullName = cleanText(raw.fullName, 140);
   const designation = cleanText(raw.designation, 140);
+  const roleType = cleanText(raw.roleType, 80);
   const constituencyState = cleanText(raw.constituencyState, 160);
+  const electionType = cleanText(raw.electionType, 80);
+  const engagementMode = cleanText(raw.engagementMode, 80);
   const scope = cleanText(raw.scope, 100);
+  const requestEvidencePack = Boolean(raw.requestEvidencePack);
   const message = cleanText(raw.message, 4000);
   const consent = Boolean(raw.consent);
   const lang = raw.lang === 'te' ? 'te' : 'en';
@@ -172,9 +180,13 @@ export default async function handler(req: VercelReq, res: VercelRes) {
             `Submitted: ${submittedAt}`,
             `Language: ${lang}`,
             `Full Name: ${fullName}`,
+            `Enquirer Category: ${roleType || 'Not specified'}`,
             `Designation / Role: ${designation}`,
             `Constituency / State: ${constituencyState}`,
+            `Election Type: ${electionType || 'Not specified'}`,
+            `Engagement Mode: ${engagementMode || 'Not specified'}`,
             `Scope of Interest: ${scope}`,
+            `Requested Evidence Pack (NDA): ${requestEvidencePack ? 'Yes' : 'No'}`,
             `Consent Confirmed: Yes`,
             '',
             'Briefing Message:',
@@ -204,9 +216,13 @@ export default async function handler(req: VercelReq, res: VercelRes) {
         body: JSON.stringify({
           referenceId,
           fullName,
+          roleType,
           designation,
           constituencyState,
+          electionType,
+          engagementMode,
           scope,
+          requestEvidencePack,
           message,
           consent,
           lang,

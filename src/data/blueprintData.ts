@@ -101,12 +101,12 @@ export const SERVICE_MODULES: ServiceModule[] = [
       te: 'ప్రజాభిప్రాయ & ఎన్నికల పరిశోధన',
     },
     shortDesc: {
-      en: 'IVRS, ground surveys, focus groups & MRP hyper-local voter estimation.',
-      te: 'IVRS, క్షేత్రస్థాయి సర్వేలు, ఫోకస్ గ్రూపులు & MRP ఓటర్ల అంచనా.',
+      en: 'Opinion, pre-poll, exit, post-poll & local body surveys with MRP voter modelling.',
+      te: 'ఒపీనియన్, ప్రీ-పోల్, ఎగ్జిట్, పోస్ట్-పోల్ & స్థానిక సంస్థల సర్వేలు మరియు MRP మోడలింగ్.',
     },
     whatItIs: {
-      en: 'Continuous voter sentiment tracking through IVRS, ground surveys, face-to-face interviews and focus groups, combined with Multilevel Regression with Poststratification (MRP) to estimate hyper-local voter intention.',
-      te: 'IVRS, క్షేత్రస్థాయి సర్వేలు, ముఖాముఖి ఇంటర్వ్యూలు, ఫోకస్ గ్రూపులు మరియు MRP మోడలింగ్ ద్వారా స్థానిక స్థాయిలో ఓటర్ల మనోభావాలను ఖచ్చితంగా అంచనా వేసే విధానం.',
+      en: 'Structured voter opinion studies across opinion polls, pre-poll baselines, exit polls, post-poll reviews, local body elections and by-elections—combining IVRS, face-to-face field interviews and focus groups with MRP hyper-local estimation.',
+      te: 'ఒపీనియన్ పోల్స్, ప్రీ-పోల్, ఎగ్జిట్ పోల్స్, పోస్ట్-పోల్ విశ్లేషణలు, స్థానిక సంస్థల మరియు ఉప ఎన్నికల కోసం IVRS, ముఖాముఖి ఇంటర్వ్యూలు, ఫోకస్ గ్రూపులు మరియు MRP మోడలింగ్ ద్వారా స్థానిక స్థాయి ఓటర్ల మనోభావాలను ఖచ్చితంగా అంచనా వేసే సర్వే విధానం.',
     },
     whoItIsFor: {
       en: 'Party leadership testing issue messaging and tracking real-time sentiment shifts.',
@@ -204,16 +204,16 @@ export const SERVICE_MODULES: ServiceModule[] = [
     code: '06',
     image: '/images/services/war-room.jpg',
     title: {
-      en: 'Election Command Centre & War Room',
-      te: 'ఎన్నికల కమాండ్ సెంటర్ & వార్ రూమ్',
+      en: 'Campaign Design, Command Centre & War Room',
+      te: 'ప్రచార రూపకల్పన, కమాండ్ సెంటర్ & వార్ రూమ్',
     },
     shortDesc: {
-      en: 'Daily briefings, live field escalation & campaign execution command system.',
-      te: 'రోజువారీ బ్రీఫింగ్స్, క్షేత్రస్థాయి సమన్వయం & ప్రచార పర్యవేక్షణ వ్యవస్థ.',
+      en: 'End-to-end campaign design, field coordination, daily briefings & war-room oversight.',
+      te: 'పూర్తి స్థాయి ప్రచార రూపకల్పన, క్షేత్ర సమన్వయం, రోజువారీ బ్రీఫింగ్స్ & వార్ రూమ్.',
     },
     whatItIs: {
-      en: 'Daily, weekly and monthly command architecture with real-time monitoring, field feedback processing, rapid escalation and disciplined campaign execution oversight.',
-      te: 'రోజువారీ, వారపు మరియు నెలవారీ కమాండ్ నిర్మాణంతో రియల్-టైమ్ పర్యవేక్షణ, క్షేత్ర సమాచార విశ్లేషణ, తక్షణ స్పందన మరియు ప్రచార అమలు పర్యవేక్షణ.',
+      en: 'Integrated campaign design and daily, weekly and monthly command architecture—uniting war-room design, field-team and volunteer coordination, digital and issue-based campaigns, rapid escalation and disciplined execution tracking.',
+      te: 'వార్-రూమ్ రూపకల్పన, క్షేత్ర మరియు వాలంటీర్ బృందాల సమన్వయం, డిజిటల్ మరియు సమస్య-ఆధారిత ప్రచారాలు, రియల్-టైమ్ పర్యవేక్షణ మరియు తక్షణ స్పందనను ఏకం చేసే పూర్తి స్థాయి ప్రచార నిర్వహణ వ్యవస్థ.',
     },
     whoItIsFor: {
       en: 'Senior leadership and central election campaign command teams.',
@@ -1525,3 +1525,263 @@ export const VERIFICATION_LEDGER: LedgerRecord[] = [
 
 /** Placeholder Testimonials (hidden by SITE_FLAGS.showTestimonials = false) */
 export const TESTIMONIALS_LIST: { quote: BiText; author: BiText; role: BiText }[] = [];
+
+/** Phase 1 — Who We Serve (clear B2B entry points for parties & MP/MLA aspirants) */
+export interface AudienceCard {
+  id: string;
+  roleParam: string;
+  scopeParam: string;
+  tag: BiText;
+  title: BiText;
+  summary: BiText;
+  points: BiText[];
+  cta: BiText;
+}
+
+export const WHO_WE_SERVE: AudienceCard[] = [
+  {
+    id: 'parties',
+    roleParam: 'party-leadership',
+    scopeParam: 'public-opinion',
+    tag: { en: 'State & Regional Level', te: 'రాష్ట్ర & ప్రాంతీయ స్థాయి' },
+    title: { en: 'Political Parties', te: 'రాజకీయ పార్టీలు' },
+    summary: {
+      en: 'Centralized intelligence, state-wide survey tracking, ticket evaluation, and integrated campaign architecture.',
+      te: 'కేంద్రీకృత నిఘా, రాష్ట్రవ్యాప్త సర్వే ట్రాకింగ్, అభ్యర్థి మూల్యాంకనం మరియు సమగ్ర ప్రచార నిర్మాణం.',
+    },
+    points: [
+      { en: 'Multi-district opinion & alliance impact studies', te: 'జిల్లాల వారీగా ప్రజాభిప్రాయ & పొత్తుల అధ్యయనాలు' },
+      { en: 'Candidate acceptability & nomination screening', te: 'అభ్యర్థి ఆమోదయోగ్యత & టికెట్ పరిశీలన' },
+      { en: 'Central war-room & narrative alignment', te: 'కేంద్ర వార్-రూమ్ & కథన సమన్వయం' },
+    ],
+    cta: { en: 'Engage for Your Party', te: 'పార్టీ అవసరాల కోసం సంప్రదించండి' },
+  },
+  {
+    id: 'representatives',
+    roleParam: 'sitting-representative',
+    scopeParam: 'leadership-audits',
+    tag: { en: 'Governance & Re-Election', te: 'పాలన & పునఃఎన్నిక' },
+    title: { en: 'Sitting MLAs & MPs', te: 'సిట్టింగ్ ఎమ్మెల్యేలు & ఎంపీలు' },
+    summary: {
+      en: 'Honest ground feedback on public perception, welfare delivery, local grievances, and early anti-incumbency alerts.',
+      te: 'ప్రజాభిప్రాయం, పథకాల అమలు, స్థానిక సమస్యలు మరియు ప్రభుత్వ వ్యతిరేకతపై ముందస్తు నిష్పాక్షిక నివేదికలు.',
+    },
+    points: [
+      { en: 'Periodic MLA / MP performance scorecards', te: 'నిరంతర ఎమ్మెల్యే / ఎంపీ పనితీరు స్కోర్‌కార్డులు' },
+      { en: 'Mandal & booth-level grievance heat maps', te: 'మండలం & బూత్ స్థాయి సమస్యల హీట్-మ్యాప్‌లు' },
+      { en: 'Targeted outreach & image recalibration', te: 'లక్ష్య ఆధారిత ప్రజా సంపర్కం & ప్రణాళిక' },
+    ],
+    cta: { en: 'Request Performance Audit', te: 'పనితీరు ఆడిట్ కోరండి' },
+  },
+  {
+    id: 'aspirants',
+    roleParam: 'contesting-aspirant',
+    scopeParam: 'constituency-intelligence',
+    tag: { en: 'Constituency Entry & Win', te: 'నియోజకవర్గ ప్రవేశం & విజయం' },
+    title: { en: 'MP / MLA Aspirants & Teams', te: 'ఎంపీ / ఎమ్మెల్యే ఆశావహులు & బృందాలు' },
+    summary: {
+      en: 'Clear constituency baseline, winning vote-math, positioning strategy, and structured campaign design from day one.',
+      te: 'నియోజకవర్గ స్పష్టమైన స్థితి, గెలుపు సమీకరణాలు, పొజిషనింగ్ వ్యూహం మరియు మొదటి రోజు నుండే ప్రచార రూపకల్పన.',
+    },
+    points: [
+      { en: 'Pre-election baseline & competitor dossier', te: 'ఎన్నికల ముందస్తు బేస్‌లైన్ & ప్రత్యర్థి విశ్లేషణ' },
+      { en: 'GIS booth targeting & volunteer roadmaps', te: 'GIS బూత్ లక్ష్యాలు & వాలంటీర్ రోడ్‌మ్యాప్‌లు' },
+      { en: 'Digital, door-to-door & issue-led campaigns', te: 'డిజిటల్, ఇంటింటి & సమస్య-ఆధారిత ప్రచారం' },
+    ],
+    cta: { en: 'Plan Your Constituency', te: 'మీ నియోజకవర్గ ప్రణాళిక' },
+  },
+];
+
+/** Phase 1 — Integrated Strategy Equation (from RISE Political Dossier) */
+export const INTEGRATED_STRATEGY_EQUATION: {
+  inputs: BiText[];
+  result: BiText;
+} = {
+  inputs: [
+    { en: 'Political Data', te: 'రాజకీయ డేటా' },
+    { en: 'Ground Intelligence', te: 'క్షేత్రస్థాయి నిఘా' },
+    { en: 'Public Issues', te: 'ప్రజా సమస్యలు' },
+    { en: 'Leadership Assessment', te: 'నాయకత్వ మూల్యాంకనం' },
+    { en: 'Voter Sentiment', te: 'ఓటర్ల మనోభావం' },
+    { en: 'Booth Organization', te: 'బూత్ నిర్మాణం' },
+  ],
+  result: { en: 'Winning Election Strategy', te: 'విజయవంతమైన ఎన్నికల వ్యూహం' },
+};
+
+/** Phase 1 — 4 Clear Engagement Modes (from RISE Group Client-Ready Brochure p.7) */
+export interface EngagementModeItem {
+  id: 'diagnostic' | 'continuous' | 'election-cycle' | 'command-centre';
+  code: string;
+  title: BiText;
+  cadence: BiText;
+  summary: BiText;
+  bestFor: BiText;
+  scopeParam: string;
+}
+
+export const ENGAGEMENT_MODES_DATA: EngagementModeItem[] = [
+  {
+    id: 'diagnostic',
+    code: '01',
+    title: { en: 'Diagnostic', te: 'డయాగ్నస్టిక్' },
+    cadence: { en: 'Rapid 1-Time Sprint', te: 'త్వరిత ఒకసారి సమీక్ష' },
+    summary: {
+      en: 'Focused baseline study answering one critical question: where do you stand right now, and what must change first?',
+      te: 'మీ ప్రస్తుత స్థితి ఏమిటి మరియు మొదట ఏమి మార్చాలి అనే కీలక ప్రశ్నకు సమాధానమిచ్చే త్వరిత బేస్‌లైన్ అధ్యయనం.',
+    },
+    bestFor: {
+      en: 'First-time aspirants, ticket evaluation, or single-seat reality checks.',
+      te: 'కొత్త ఆశావహులు, టికెట్ మూల్యాంకనం లేదా ఒక నియోజకవర్గ వాస్తవ పరిస్థితి అంచనా.',
+    },
+    scopeParam: 'constituency-intelligence',
+  },
+  {
+    id: 'continuous',
+    code: '02',
+    title: { en: 'Continuous', te: 'కంటిన్యూయస్' },
+    cadence: { en: 'Monthly / Quarterly Cadence', te: 'నెలవారీ / త్రైమాసిక విశ్లేషణ' },
+    summary: {
+      en: 'Recurring voter sentiment waves, issue heat trackers, and leadership feedback so trends are spotted months early.',
+      te: 'ఓటర్ల మనోభావ మార్పులను నెలల ముందే గుర్తించేందుకు నిరంతర సర్వేలు, సమస్యల ట్రాకర్లు మరియు నాయకత్వ ఫీడ్‌బ్యాక్.',
+    },
+    bestFor: {
+      en: 'Sitting MLAs, MPs, and party units building steady long-term momentum.',
+      te: 'సిట్టింగ్ ఎమ్మెల్యేలు, ఎంపీలు మరియు దీర్ఘకాలిక బలాన్ని పెంచుకునే పార్టీ విభాగాలు.',
+    },
+    scopeParam: 'public-opinion',
+  },
+  {
+    id: 'election-cycle',
+    code: '03',
+    title: { en: 'Election Cycle', te: 'ఎన్నికల చక్రం' },
+    cadence: { en: 'Baseline to Polling Day', te: 'బేస్‌లైన్ నుండి పోలింగ్ వరకు' },
+    summary: {
+      en: 'Full-cycle partnership linking research, GIS targeting, narrative planning, candidate positioning, and booth execution.',
+      te: 'పరిశోధన, GIS టార్గెటింగ్, కథన ప్రణాళిక, అభ్యర్థి పొజిషనింగ్ మరియు బూత్ అమలును అనుసంధానించే పూర్తి-చక్ర భాగస్వామ్యం.',
+    },
+    bestFor: {
+      en: 'Assembly, Lok Sabha, and local body campaigns seeking end-to-end discipline.',
+      te: 'అసెంబ్లీ, లోక్‌సభ మరియు స్థానిక సంస్థల ఎన్నికల పూర్తి స్థాయి క్రమశిక్షణ కోసం.',
+    },
+    scopeParam: 'war-room',
+  },
+  {
+    id: 'command-centre',
+    code: '04',
+    title: { en: 'Command Centre', te: 'కమాండ్ సెంటర్' },
+    cadence: { en: 'Daily War-Room Support', te: 'రోజువారీ వార్-రూమ్ మద్దతు' },
+    summary: {
+      en: 'High-cadence election war room combining daily briefs, live field feedback, escalation alerts, and rapid course correction.',
+      te: 'రోజువారీ బ్రీఫ్స్, లైవ్ ఫీల్డ్ ఫీడ్‌బ్యాక్, తక్షణ అలర్ట్‌లు మరియు సత్వర సవరణలతో కూడిన అత్యుత్తమ ఎన్నికల వార్ రూమ్.',
+    },
+    bestFor: {
+      en: 'Peak campaign windows, multi-seat clusters, and high-stakes battlegrounds.',
+      te: 'ప్రధాన ప్రచార సమయం, బహుళ నియోజకవర్గాలు మరియు కీలక పోటీ స్థానాల కోసం.',
+    },
+    scopeParam: 'war-room',
+  },
+];
+
+/** Phase 1 — Survey Types (from aaraa.org benchmark + RISE research scope) */
+export const SURVEY_TYPES_DATA: {
+  id: string;
+  label: BiText;
+  detail: BiText;
+}[] = [
+  {
+    id: 'opinion-poll',
+    label: { en: 'Opinion Polls', te: 'ఒపీనియన్ పోల్స్' },
+    detail: { en: 'Mood, issues & alliance preference baseline', te: 'ప్రజా మూడ్, సమస్యలు & పొత్తుల ఆదరణ' },
+  },
+  {
+    id: 'pre-poll',
+    label: { en: 'Pre-Poll Surveys', te: 'ప్రీ-పోల్ సర్వేలు' },
+    detail: { en: 'Seat-level vote share & swing estimation', te: 'నియోజకవర్గ ఓటు శాతం & స్వింగ్ అంచనా' },
+  },
+  {
+    id: 'exit-poll',
+    label: { en: 'Exit Polls', te: 'ఎగ్జిట్ పోల్స్' },
+    detail: { en: 'Structured polling-day voter sample reads', te: 'పోలింగ్ రోజు వ్యవస్థీకృత ఓటర్ల నమూనా' },
+  },
+  {
+    id: 'post-poll',
+    label: { en: 'Post-Poll Analysis', te: 'పోస్ట్-పోల్ విశ్లేషణ' },
+    detail: { en: 'Reasons behind vote shift & turnout gaps', te: 'ఓట్ల మార్పులు & పోలింగ్ వ్యత్యాసాల సమీక్ష' },
+  },
+  {
+    id: 'local-body',
+    label: { en: 'Local Body Surveys', te: 'స్థానిక సంస్థల సర్వేలు' },
+    detail: { en: 'Municipal, ZPTC, MPTC & ward zone mapping', te: 'మున్సిపల్, జెడ్పీటీసీ, ఎంపీటీసీ & వార్డ్ మ్యాపింగ్' },
+  },
+  {
+    id: 'by-election',
+    label: { en: 'By-Election Studies', te: 'ఉప ఎన్నికల అధ్యయనాలు' },
+    detail: { en: 'Rapid-turnaround single-seat deep dives', te: 'ఒకే నియోజకవర్గంపై త్వరిత లోతైన అధ్యయనం' },
+  },
+];
+
+/** Phase 1 — What Our Surveys Measure (6 plain-English checklist points) */
+export const SURVEY_DIMENSIONS_DATA: BiText[] = [
+  { en: 'Public mood, trust & direction of satisfaction', te: 'ప్రజా మూడ్, విశ్వాసం & సంతృప్తి స్థాయి' },
+  { en: 'Top hyper-local grievances & ward priorities', te: 'ప్రధాన స్థానిక సమస్యలు & వార్డు ప్రాధాన్యతలు' },
+  { en: 'Welfare scheme reach & governance delivery', te: 'సంక్షేమ పథకాల లబ్ధి & పాలన పనితీరు' },
+  { en: 'Candidate recall, image & acceptability index', te: 'అభ్యర్థి గుర్తింపు, ఇమేజ్ & ఆమోదయోగ్యత' },
+  { en: 'Undecided, silent & persuadable swing blocs', te: 'నిర్ణయం తీసుకోని & మారే అవకాశం ఉన్న ఓటర్లు' },
+  { en: 'Demographic, age, gender & community coalitions', te: 'సామాజిక, వయస్సు, మహిళా & వర్గ సమీకరణలు' },
+];
+
+/** Phase 1 — Campaign Design & Management Pillars (from RISE Dossier p.6-7) */
+export const CAMPAIGN_DESIGN_PILLARS: {
+  id: string;
+  title: BiText;
+  desc: BiText;
+}[] = [
+  {
+    id: 'war-room-design',
+    title: { en: 'War-Room Design & Setup', te: 'వార్-రూమ్ రూపకల్పన & ఏర్పాటు' },
+    desc: {
+      en: 'Centralized workflows, escalation paths, and daily leadership briefing decks.',
+      te: 'కేంద్రీకృత వర్క్‌ఫ్లోలు, తక్షణ అలర్ట్‌లు మరియు రోజువారీ నాయకత్వ బ్రీఫింగ్స్.',
+    },
+  },
+  {
+    id: 'field-coordination',
+    title: { en: 'Field & Booth Coordination', te: 'క్షేత్ర & బూత్ సమన్వయం' },
+    desc: {
+      en: 'Structured mandal, cluster, and booth-level plans aligned with ground priorities.',
+      te: 'మండలం, క్లస్టర్ మరియు బూత్ స్థాయిలో స్పష్టమైన కార్యాచరణ ప్రణాళికలు.',
+    },
+  },
+  {
+    id: 'volunteer-planning',
+    title: { en: 'Volunteer Network Planning', te: 'వాలంటీర్ నెట్‌వర్క్ ప్రణాళిక' },
+    desc: {
+      en: 'Clear tasking, coverage tracking, and feedback loops for outreach teams.',
+      te: 'ప్రచార బృందాలకు స్పష్టమైన బాధ్యతలు, కవరేజ్ ట్రాకింగ్ మరియు ఫీడ్‌బ్యాక్.',
+    },
+  },
+  {
+    id: 'issue-digital-campaigns',
+    title: { en: 'Issue-Based & Digital Campaigns', te: 'సమస్య-ఆధారిత & డిజిటల్ ప్రచారాలు' },
+    desc: {
+      en: 'Focused campaign themes linking local concerns across offline and digital channels.',
+      te: 'స్థానిక సమస్యలను ఆఫ్‌లైన్ మరియు డిజిటల్ మాధ్యమాలతో కలిపే ప్రచార థీమ్స్.',
+    },
+  },
+  {
+    id: 'candidate-positioning',
+    title: { en: 'Candidate Positioning & Narrative', te: 'అభ్యర్థి పొజిషనింగ్ & కథనం' },
+    desc: {
+      en: 'Evidence-backed messaging, manifesto inputs, and spokesperson talking points.',
+      te: 'ఆధారాలతో కూడిన సందేశాలు, మేనిఫెస్టో ఇన్‌పుట్స్ మరియు కీలక ప్రసంగ అంశాలు.',
+    },
+  },
+  {
+    id: 'feedback-monitoring',
+    title: { en: 'Feedback & Course Correction', te: 'ఫీడ్‌బ్యాక్ & తక్షణ సవరణలు' },
+    desc: {
+      en: 'Weekly effectiveness reviews so resources move quickly to where votes matter most.',
+      te: 'వనరులను అత్యంత కీలక ప్రాంతాలకు మళ్లించేందుకు వారపు ప్రభావ సమీక్షలు.',
+    },
+  },
+];

@@ -12,7 +12,13 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
-import { SERVICE_SCOPES, SITE_CONFIG } from '../config/siteFlags';
+import {
+  ELECTION_TYPES,
+  ENGAGEMENT_MODES,
+  ENQUIRER_ROLES,
+  SERVICE_SCOPES,
+  SITE_CONFIG,
+} from '../config/siteFlags';
 import { useLanguage } from '../context/LanguageContext';
 
 type SubmitState =
@@ -27,20 +33,32 @@ export const ContactPage: React.FC = () => {
   const location = useLocation();
 
   const [fullName, setFullName] = useState('');
+  const [roleType, setRoleType] = useState<string>(ENQUIRER_ROLES[0].id);
   const [designation, setDesignation] = useState('');
   const [constituencyState, setConstituencyState] = useState('');
+  const [electionType, setElectionType] = useState<string>(ELECTION_TYPES[0].id);
+  const [engagementMode, setEngagementMode] = useState<string>('unsure');
   const [scope, setScope] = useState<string>(SERVICE_SCOPES[0].id);
+  const [requestEvidencePack, setRequestEvidencePack] = useState(false);
   const [message, setMessage] = useState('');
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(''); // honeypot
   const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' });
 
-  // Pre-select Scope of Interest from ?scope=<id>
+  // Pre-select Scope, Role & Engagement Mode from URL query params (?scope=...&role=...&mode=...)
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const qScope = params.get('scope');
+    const qRole = params.get('role');
+    const qMode = params.get('mode');
     if (qScope && SERVICE_SCOPES.some((s) => s.id === qScope)) {
       setScope(qScope);
+    }
+    if (qRole && ENQUIRER_ROLES.some((r) => r.id === qRole)) {
+      setRoleType(qRole);
+    }
+    if (qMode && ENGAGEMENT_MODES.some((m) => m.id === qMode)) {
+      setEngagementMode(qMode);
     }
   }, [location.search]);
 
@@ -65,9 +83,13 @@ export const ContactPage: React.FC = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fullName,
+          roleType,
           designation,
           constituencyState,
+          electionType,
+          engagementMode,
           scope,
+          requestEvidencePack,
           message,
           consent,
           website,
@@ -86,6 +108,7 @@ export const ContactPage: React.FC = () => {
         setFullName('');
         setDesignation('');
         setConstituencyState('');
+        setRequestEvidencePack(false);
         setMessage('');
         setConsent(false);
         return;
@@ -217,8 +240,8 @@ export const ContactPage: React.FC = () => {
                 </h2>
                 <p className="mt-1.5 text-[14px] text-[#5D6675]">
                   {lang === 'te'
-                    ? 'అన్ని ఫీల్డ్‌లు తప్పనిసరి.'
-                    : 'All five fields and confidentiality confirmation are required.'}
+                    ? 'మీ నియోజకవర్గం మరియు అవసరానికి తగ్గ బ్రీఫింగ్ సిద్ధం చేసేందుకు వివరాలను పూరించండి.'
+                    : 'Share a few details so RISE can prepare a focused, confidential briefing for your mandate.'}
                 </p>
 
                 <form onSubmit={handleSubmit} className="mt-7 space-y-5">
@@ -234,6 +257,54 @@ export const ContactPage: React.FC = () => {
                       value={website}
                       onChange={(e) => setWebsite(e.target.value)}
                     />
+                  </div>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="roleType"
+                        className="mb-1.5 block text-[13px] font-semibold text-[#0B1D3A]"
+                      >
+                        {lang === 'te' ? 'మీరు ఎవరి తరఫున సంప్రదిస్తున్నారు? *' : 'Enquiring As *'}
+                      </label>
+                      <select
+                        id="roleType"
+                        name="roleType"
+                        required
+                        value={roleType}
+                        onChange={(e) => setRoleType(e.target.value)}
+                        className="w-full rounded-lg border border-[#CFD6E2] bg-white px-4 py-3 text-[14px] text-[#0B1D3A] focus:border-[#0B1D3A] focus:outline-none focus:ring-2 focus:ring-[#B8924A]/30"
+                      >
+                        {ENQUIRER_ROLES.map((r) => (
+                          <option key={r.id} value={r.id}>
+                            {lang === 'te' ? r.labelTe : r.labelEn}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="electionType"
+                        className="mb-1.5 block text-[13px] font-semibold text-[#0B1D3A]"
+                      >
+                        {lang === 'te' ? 'ఎన్నికల రకం *' : 'Election / Study Type *'}
+                      </label>
+                      <select
+                        id="electionType"
+                        name="electionType"
+                        required
+                        value={electionType}
+                        onChange={(e) => setElectionType(e.target.value)}
+                        className="w-full rounded-lg border border-[#CFD6E2] bg-white px-4 py-3 text-[14px] text-[#0B1D3A] focus:border-[#0B1D3A] focus:outline-none focus:ring-2 focus:ring-[#B8924A]/30"
+                      >
+                        {ELECTION_TYPES.map((t) => (
+                          <option key={t.id} value={t.id}>
+                            {lang === 'te' ? t.labelTe : t.labelEn}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
@@ -309,7 +380,7 @@ export const ContactPage: React.FC = () => {
                         htmlFor="scope"
                         className="mb-1.5 block text-[13px] font-semibold text-[#0B1D3A]"
                       >
-                        {lang === 'te' ? 'అవసరమైన సేవ *' : 'Scope of Interest *'}
+                        {lang === 'te' ? 'అవసరమైన సేవ *' : 'Primary Service Needed *'}
                       </label>
                       <select
                         id="scope"
@@ -326,6 +397,28 @@ export const ContactPage: React.FC = () => {
                         ))}
                       </select>
                     </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="engagementMode"
+                      className="mb-1.5 block text-[13px] font-semibold text-[#0B1D3A]"
+                    >
+                      {lang === 'te' ? 'పనిచేసే విధానం (ఐచ్ఛికం)' : 'Preferred Engagement Mode'}
+                    </label>
+                    <select
+                      id="engagementMode"
+                      name="engagementMode"
+                      value={engagementMode}
+                      onChange={(e) => setEngagementMode(e.target.value)}
+                      className="w-full rounded-lg border border-[#CFD6E2] bg-white px-4 py-3 text-[14px] text-[#0B1D3A] focus:border-[#0B1D3A] focus:outline-none focus:ring-2 focus:ring-[#B8924A]/30"
+                    >
+                      {ENGAGEMENT_MODES.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {lang === 'te' ? m.labelTe : m.labelEn}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   <div>
@@ -350,6 +443,21 @@ export const ContactPage: React.FC = () => {
                       className="w-full rounded-lg border border-[#CFD6E2] bg-white px-4 py-3 text-[14px] text-[#0B1D3A] focus:border-[#0B1D3A] focus:outline-none focus:ring-2 focus:ring-[#B8924A]/30"
                     />
                   </div>
+
+                  {/* Optional Evidence Pack Annexure Checkbox */}
+                  <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#DFD0B2] bg-[#F5EFE3]/55 p-4 text-[13px] leading-relaxed text-[#0B1D3A]">
+                    <input
+                      type="checkbox"
+                      checked={requestEvidencePack}
+                      onChange={(e) => setRequestEvidencePack(e.target.checked)}
+                      className="mt-1 h-4 w-4 accent-[#B8924A]"
+                    />
+                    <span>
+                      {lang === 'te'
+                        ? 'NDA ఒప్పందం కింద గోప్యమైన RISE ఆధారాల ప్యాక్ / పద్ధతి వివరాలను కూడా పంచుకోండి.'
+                        : 'Also include the confidential RISE Evidence Pack & methodology summary (shared under NDA).'}
+                    </span>
+                  </label>
 
                   {/* Mandatory Consent Checkbox */}
                   <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-4 text-[13px] leading-relaxed text-[#3C434F]">

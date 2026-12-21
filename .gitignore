@@ -24,3 +24,6 @@ Thumbs.db
 
 # Raw duplicate client video exports (canonical copy lives at public/videos/rise-featured-reel.mp4)
 public/Images_from_client/*.mp4
+
+# Client-supplied reference PDFs & confidential briefing dossiers (keep local only)
+public/Required_document/

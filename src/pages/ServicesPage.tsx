@@ -1,18 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
+  ArrowRight,
   ArrowUpRight,
   BarChart3,
   CheckCircle2,
+  ClipboardList,
   Compass,
   Map as MapIcon,
   MessageSquareText,
   Radio,
+  Target,
   UserCheck,
 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { ScrollScaleFrame, SpotlightCard } from '../components/MotionPrimitives';
-import { SERVICE_MODULES, pick } from '../data/blueprintData';
+import {
+  CAMPAIGN_DESIGN_PILLARS,
+  ENGAGEMENT_MODES_DATA,
+  INTEGRATED_STRATEGY_EQUATION,
+  SERVICE_MODULES,
+  SURVEY_DIMENSIONS_DATA,
+  SURVEY_TYPES_DATA,
+  pick,
+} from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 
 const ICONS = [MapIcon, BarChart3, UserCheck, Compass, MessageSquareText, Radio];
@@ -56,6 +67,31 @@ export const ServicesPage: React.FC = () => {
         ctaLabel={lang === 'te' ? 'ప్రత్యేక బ్రీఫింగ్ కోరండి' : 'Request Scope Briefing'}
         ctaTo="/contact"
       />
+
+      {/* Plain-English Strategy Formula Overview */}
+      <section className="border-b border-[#DFD0B2] bg-[#F7F6F3] py-8">
+        <div className="rise-container">
+          <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#B8924A]">
+            {lang === 'te' ? 'సమగ్ర ఎన్నికల వ్యూహం ఎలా రూపొందుతుంది' : 'How Everything Connects'}
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px] font-semibold text-[#0B1D3A]">
+            {INTEGRATED_STRATEGY_EQUATION.inputs.map((inp, idx) => (
+              <React.Fragment key={inp.en}>
+                <span className="rounded-lg border border-[#DCE1EA] bg-white px-3 py-1.5 shadow-2xs">
+                  {pick(inp, lang)}
+                </span>
+                {idx < INTEGRATED_STRATEGY_EQUATION.inputs.length - 1 && (
+                  <span className="font-bold text-[#B8924A]">+</span>
+                )}
+              </React.Fragment>
+            ))}
+            <span className="font-bold text-[#B8924A]">=</span>
+            <span className="rounded-lg border border-[#B8924A] bg-[#0B1D3A] px-3.5 py-1.5 font-bold text-[#E5CB92]">
+              {pick(INTEGRATED_STRATEGY_EQUATION.result, lang)}
+            </span>
+          </div>
+        </div>
+      </section>
 
       {/* Filter Bar */}
       <section className="sticky top-[104px] z-20 border-b border-[#E2E5EC] bg-white/95 py-4 backdrop-blur-md">
@@ -198,6 +234,77 @@ export const ServicesPage: React.FC = () => {
                           ))}
                         </ul>
                       </div>
+
+                      {/* Module 02 Extra: Explicit Survey Types + What Our Surveys Measure */}
+                      {mod.id === 'public-opinion' && (
+                        <div className="space-y-5 border-t border-[#E2E5EC] pt-6 sm:col-span-2">
+                          <div>
+                            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                              <ClipboardList className="h-3.5 w-3.5" />
+                              {lang === 'te' ? 'మేము నిర్వహించే సర్వే రకాలు' : 'Survey Types We Conduct'}
+                            </p>
+                            <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                              {SURVEY_TYPES_DATA.map((st) => (
+                                <div
+                                  key={st.id}
+                                  className="rounded-lg border border-[#DCE1EA] bg-white px-3.5 py-2.5"
+                                >
+                                  <p className="text-[13px] font-bold text-[#0B1D3A]">
+                                    {pick(st.label, lang)}
+                                  </p>
+                                  <p className="mt-0.5 text-[11.5px] leading-snug text-[#5D6675]">
+                                    {pick(st.detail, lang)}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="rounded-xl border border-[#DCE1EA] bg-[#F7F6F3] p-5">
+                            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B1D3A]">
+                              {lang === 'te' ? 'మా సర్వేలు ఏమి కొలుస్తాయి' : 'What Our Surveys Measure'}
+                            </p>
+                            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                              {SURVEY_DIMENSIONS_DATA.map((dim) => (
+                                <div
+                                  key={dim.en}
+                                  className="flex items-start gap-2 text-[13px] text-[#1C1F24]"
+                                >
+                                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B8924A]" />
+                                  <span>{pick(dim, lang)}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Module 06 Extra: Campaign Design & Management Capabilities */}
+                      {mod.id === 'war-room' && (
+                        <div className="border-t border-[#E2E5EC] pt-6 sm:col-span-2">
+                          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                            <Target className="h-3.5 w-3.5" />
+                            {lang === 'te'
+                              ? 'ప్రచార రూపకల్పన & నిర్వహణ విభాగాలు'
+                              : 'Campaign Design & Management Capabilities'}
+                          </p>
+                          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                            {CAMPAIGN_DESIGN_PILLARS.map((cap) => (
+                              <div
+                                key={cap.id}
+                                className="rounded-lg border border-[#DCE1EA] bg-[#F7F6F3] p-3.5"
+                              >
+                                <p className="text-[13px] font-bold text-[#0B1D3A]">
+                                  {pick(cap.title, lang)}
+                                </p>
+                                <p className="mt-1 text-[12px] leading-snug text-[#5D6675]">
+                                  {pick(cap.desc, lang)}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
                   </article>
@@ -205,6 +312,70 @@ export const ServicesPage: React.FC = () => {
               </ScrollScaleFrame>
             );
           })}
+        </div>
+      </section>
+
+      {/* 4 Engagement Modes Section */}
+      <section
+        id="engagement-modes"
+        className="scroll-mt-32 border-t border-[#1F3B68] bg-[#0B1D3A] py-16 text-white lg:py-20"
+      >
+        <div className="rise-container">
+          <div className="max-w-2xl">
+            <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
+              {lang === 'te' ? 'ప్రారంభించడం సులభం' : 'Engagement Models'}
+            </span>
+            <h2 className="mt-2.5 text-[28px] font-bold tracking-[-0.02em] text-white sm:text-[34px]">
+              {lang === 'te'
+                ? 'మీ ఎన్నికల దశకు తగ్గ నాలుగు సేవా నమూనాలు'
+                : 'Choose the right level of support'}
+            </h2>
+            <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/78">
+              {lang === 'te'
+                ? 'ఒకే నియోజకవర్గ త్వరిత సమీక్షతో ప్రారంభించండి లేదా పూర్తి-చక్ర ఎన్నికల వార్ రూమ్‌ను ఏర్పాటు చేసుకోండి.'
+                : 'Start small with a single-seat Diagnostic or scale seamlessly into full Election Cycle and daily Command Centre support.'}
+            </p>
+          </div>
+
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {ENGAGEMENT_MODES_DATA.map((mode) => (
+              <div
+                key={mode.id}
+                className="flex flex-col justify-between rounded-2xl border border-[#CFA962]/30 bg-[#071326]/90 p-6"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[13px] font-bold text-[#CFA962]">
+                      {mode.code}
+                    </span>
+                    <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#E3CFA4]">
+                      {pick(mode.cadence, lang)}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-[19px] font-bold text-white">
+                    {pick(mode.title, lang)}
+                  </h3>
+                  <p className="mt-2 text-[13.5px] leading-[1.65] text-white/78">
+                    {pick(mode.summary, lang)}
+                  </p>
+                  <p className="mt-4 border-t border-white/12 pt-3 text-[12px] text-[#E3CFA4]">
+                    <span className="font-bold text-[#CFA962]">
+                      {lang === 'te' ? 'సరైనది: ' : 'Best for: '}
+                    </span>
+                    {pick(mode.bestFor, lang)}
+                  </p>
+                </div>
+
+                <Link
+                  to={localePath(`/contact?mode=${mode.id}&scope=${mode.scopeParam}`)}
+                  className="group mt-5 inline-flex items-center gap-1.5 text-[13px] font-bold text-[#CFA962] hover:text-white"
+                >
+                  <span>{lang === 'te' ? 'బ్రీఫింగ్ కోరండి' : 'Request briefing'}</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>
