@@ -5,7 +5,7 @@ import { PageHeader } from '../components/PageHeader';
 import { SrikakulamGisMap } from '../components/SrikakulamGisMap';
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
 import { VerificationPill } from '../components/VerificationPill';
-import { ScrollScaleFrame, SectionRule, SpotlightCard } from '../components/MotionPrimitives';
+import { ScrollReveal, SectionRule, SpotlightCard } from '../components/MotionPrimitives';
 import { CASE_STUDIES, pick } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -34,119 +34,133 @@ export const CaseStudiesPage: React.FC = () => {
       <section className="py-16 lg:py-24">
         <div className="rise-container space-y-12">
           {CASE_STUDIES.map((cs) => (
-            <ScrollScaleFrame key={cs.id}>
+            <ScrollReveal key={cs.id} y={20}>
               <SpotlightCard className="overflow-hidden rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow">
                 <article>
-                <div className="grid lg:grid-cols-12">
-                  {/* Left Navy Summary Column */}
-                  <div className="rise-navy-grid flex flex-col justify-between bg-[#0B1D3A] p-7 text-white lg:col-span-4 lg:p-9">
-                    <div>
-                      <span className="inline-flex items-center rounded-full border border-[#CFA962]/35 bg-[#CFA962]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#E5CB92]">
-                        {pick(cs.tag, lang)}
-                      </span>
-                      <h2 className="mt-4 text-[26px] font-bold leading-snug text-white">
-                        {pick(cs.title, lang)}
-                      </h2>
-                      <p className="mt-2 font-mono text-[12px] text-white/60">
-                        {cs.year}
-                      </p>
+                  {/* Top Summary Band: Navy Identity Left + Challenge/Approach/Outcome Right */}
+                  <div className="grid lg:grid-cols-12">
+                    <div className="rise-navy-grid flex flex-col justify-start gap-6 bg-[#0B1D3A] p-7 text-white lg:col-span-4 lg:p-9">
+                      <div>
+                        <span className="inline-flex items-center rounded-full border border-[#CFA962]/35 bg-[#CFA962]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#E5CB92]">
+                          {pick(cs.tag, lang)}
+                        </span>
+                        <h2 className="mt-4 text-[26px] font-bold leading-snug text-white">
+                          {pick(cs.title, lang)}
+                        </h2>
+                        <p className="mt-2 font-mono text-[12px] text-white/70">
+                          {cs.year}
+                        </p>
+                      </div>
+
+                      <div className="rounded-xl border border-[#CFA962]/40 bg-[#071326]/80 p-5">
+                        <p className="text-[40px] font-bold leading-none tracking-tight text-[#CFA962]">
+                          {cs.metric}
+                          <VerificationMark active={cs.needsVerification} />
+                        </p>
+                        <p className="mt-2 text-[13px] font-medium text-white/85">
+                          {pick(cs.metricLabel, lang)}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="mt-8 rounded-xl border border-[#CFA962]/30 bg-[#071326]/75 p-5">
-                      <p className="text-[38px] font-bold leading-none tracking-tight text-[#CFA962]">
-                        {cs.metric}
-                        <VerificationMark active={cs.needsVerification} />
-                      </p>
-                      <p className="mt-2 text-[13px] font-medium text-white/80">
-                        {pick(cs.metricLabel, lang)}
-                      </p>
+                    <div className="flex flex-col justify-between p-7 lg:col-span-8 lg:p-9">
+                      <div className="grid gap-5 md:grid-cols-3">
+                        <div className="rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-5">
+                          <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                            <Target className="h-4 w-4" />
+                            <span>{lang === 'te' ? 'సవాలు' : 'Challenge'}</span>
+                          </div>
+                          <p className="mt-3 text-[14px] leading-[1.68] text-[#3C434F]">
+                            {pick(cs.challenge, lang)}
+                          </p>
+                        </div>
+
+                        <div className="rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-5">
+                          <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0B1D3A]">
+                            <Layers className="h-4 w-4 text-[#B8924A]" />
+                            <span>{lang === 'te' ? 'విధానం' : 'Approach'}</span>
+                          </div>
+                          <p className="mt-3 text-[14px] leading-[1.68] text-[#3C434F]">
+                            {pick(cs.approach, lang)}
+                          </p>
+                        </div>
+
+                        <div className="rounded-xl border border-[#DFD0B2] bg-[#F5EFE3]/65 p-5">
+                          <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0B1D3A]">
+                            <CheckCircle2 className="h-4 w-4 text-[#B8924A]" />
+                            <span>{lang === 'te' ? 'ఫలితం' : 'Outcome'}</span>
+                          </div>
+                          <p className="mt-3 text-[14px] font-medium leading-[1.68] text-[#1C1F24]">
+                            {pick(cs.outcome, lang)}
+                            <VerificationMark active={cs.needsVerification} />
+                          </p>
+                        </div>
+                      </div>
+
+                      {cs.sources && cs.sources.length > 0 && (
+                        <div className="mt-6 flex flex-wrap items-center gap-2 rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] px-4 py-3">
+                          <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0B1D3A]">
+                            {lang === 'te' ? 'పబ్లిక్ ఆధారాలు:' : 'Public Verification:'}
+                          </span>
+                          {cs.sources.map((src) => (
+                            <VerificationPill
+                              key={src.url}
+                              label={src.label}
+                              url={src.url}
+                              tag={src.tag}
+                              tier={src.tier}
+                            />
+                          ))}
+                        </div>
+                      )}
+
+                      {cs.id !== 'srikakulam-pilot' && (
+                        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E5EC] pt-5">
+                          <span className="text-[12.5px] text-[#5D6675]">
+                            {lang === 'te'
+                              ? 'వివరణాత్మక పత్రాలు గోప్య బ్రీఫింగ్‌లో భాగంగా మాత్రమే అందించబడతాయి.'
+                              : 'Detailed constituency dossiers are shared strictly during NDA-protected briefings.'}
+                          </span>
+                          <Link
+                            to={localePath('/contact?scope=evidence-pack')}
+                            className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
+                          >
+                            <span>
+                              {lang === 'te' ? 'గోప్యమైన సమీక్ష కోరండి' : 'Request Confidential Review'}
+                            </span>
+                            <ArrowUpRight className="h-4 w-4 text-[#B8924A]" />
+                          </Link>
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  {/* Right Challenge / Approach / Outcome Content */}
-                  <div className="p-7 lg:col-span-8 lg:p-9">
-                    <div className="grid gap-6 md:grid-cols-3">
-                      <div className="rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-5">
-                        <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
-                          <Target className="h-4 w-4" />
-                          <span>{lang === 'te' ? 'సవాలు' : 'Challenge'}</span>
-                        </div>
-                        <p className="mt-3 text-[14px] leading-[1.68] text-[#3C434F]">
-                          {pick(cs.challenge, lang)}
-                        </p>
-                      </div>
-
-                      <div className="rounded-xl border border-[#E2E5EC] bg-[#F7F6F3] p-5">
-                        <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0B1D3A]">
-                          <Layers className="h-4 w-4 text-[#B8924A]" />
-                          <span>{lang === 'te' ? 'విధానం' : 'Approach'}</span>
-                        </div>
-                        <p className="mt-3 text-[14px] leading-[1.68] text-[#3C434F]">
-                          {pick(cs.approach, lang)}
-                        </p>
-                      </div>
-
-                      <div className="rounded-xl border border-[#DFD0B2] bg-[#F5EFE3]/65 p-5">
-                        <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0B1D3A]">
-                          <CheckCircle2 className="h-4 w-4 text-[#B8924A]" />
-                          <span>{lang === 'te' ? 'ఫలితం' : 'Outcome'}</span>
-                        </div>
-                        <p className="mt-3 text-[14px] font-medium leading-[1.68] text-[#1C1F24]">
-                          {pick(cs.outcome, lang)}
-                          <VerificationMark active={cs.needsVerification} />
-                        </p>
-                      </div>
-                    </div>
-
-                    {cs.id === 'srikakulam-pilot' && (
-                      <div className="mt-7">
-                        <p className="mb-3 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#5D6675]">
+                  {/* Full-Width Interactive GIS Layer for Srikakulam (zero empty sidebar gap) */}
+                  {cs.id === 'srikakulam-pilot' && (
+                    <div className="border-t border-[#E2E5EC] bg-[#F7F6F3] p-6 sm:p-8 lg:p-9">
+                      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                        <p className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0B1D3A]">
+                          <span className="h-[2px] w-5 bg-[#B8924A]" />
                           {lang === 'te'
                             ? 'శ్రీకాకుళం జిల్లా ఇంటరాక్టివ్ GIS స్పేషియల్ లేయర్'
                             : 'Interactive Srikakulam District GIS Spatial Layer'}
                         </p>
-                        <SrikakulamGisMap />
+                        <Link
+                          to={localePath('/contact?scope=evidence-pack')}
+                          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
+                        >
+                          <span>
+                            {lang === 'te' ? 'గోప్యమైన సమీక్ష కోరండి' : 'Request Confidential Review'}
+                          </span>
+                          <ArrowUpRight className="h-4 w-4 text-[#B8924A]" />
+                        </Link>
                       </div>
-                    )}
-
-                    {cs.sources && cs.sources.length > 0 && (
-                      <div className="mt-6 flex flex-wrap items-center gap-2 rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] px-4 py-3">
-                        <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0B1D3A]">
-                          {lang === 'te' ? 'పబ్లిక్ ఆధారాలు:' : 'Public Verification:'}
-                        </span>
-                        {cs.sources.map((src) => (
-                          <VerificationPill
-                            key={src.url}
-                            label={src.label}
-                            url={src.url}
-                            tag={src.tag}
-                            tier={src.tier}
-                          />
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E5EC] pt-5">
-                      <span className="text-[12.5px] text-[#5D6675]">
-                        {lang === 'te'
-                          ? 'వివరణాత్మక పత్రాలు గోప్య బ్రీఫింగ్‌లో భాగంగా మాత్రమే అందించబడతాయి.'
-                          : 'Detailed constituency dossiers are shared strictly during NDA-protected briefings.'}
-                      </span>
-                      <Link
-                        to={localePath('/contact?scope=evidence-pack')}
-                        className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
-                      >
-                        <span>
-                          {lang === 'te' ? 'గోప్యమైన సమీక్ష కోరండి' : 'Request Confidential Review'}
-                        </span>
-                        <ArrowUpRight className="h-4 w-4 text-[#B8924A]" />
-                      </Link>
+                      <SrikakulamGisMap />
                     </div>
-                  </div>
-                </div>
+                  )}
                 </article>
               </SpotlightCard>
-            </ScrollScaleFrame>
+            </ScrollReveal>
           ))}
 
           <VerificationFootnote />

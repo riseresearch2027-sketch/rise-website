@@ -107,18 +107,18 @@ html[lang="te"] h3 {
   line-height: 1.32;
 }
 
-/* Accessible High-Contrast mode */
+/* Accessible High-Contrast mode (safe for both light ivory and deep navy surfaces) */
 html.rise-high-contrast body {
-  filter: contrast(1.16);
+  filter: contrast(1.14) saturate(1.06);
 }
 
 html.rise-high-contrast a:focus-visible,
 html.rise-high-contrast button:focus-visible {
-  outline: 3px solid #0b1d3a;
+  outline: 3px solid #cfa962;
   outline-offset: 2px;
 }
 
-html.rise-high-contrast p,
-html.rise-high-contrast li {
-  color: #121821;
+/* Darken subtle muted copy only on light surfaces, never inside navy blocks */
+html.rise-high-contrast .text-\[\#5D6675\] {
+  color: #2b323d;
 }
