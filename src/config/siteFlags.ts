@@ -33,6 +33,10 @@ export const SITE_CONFIG = {
       { display: '+91 70950 58999', href: 'tel:+917095058999' },
     ],
     phoneDisplay: '+91 91218 56555 / +91 70950 58999',
+    whatsappHref:
+      'https://wa.me/919121856555?text=Hello%20RISE%20Team%2C%20I%20would%20like%20to%20request%20a%20confidential%20strategic%20briefing.',
+    officeMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Divi+Homes,+New+Postal+Colony,+Vijayawada+520010,+Andhra+Pradesh',
     officeAddress: {
       en: 'D.No. 57-15-14A, Flat No. 201, Divi Homes, New Postal Colony, Vijayawada – 520010, Andhra Pradesh',
       te: 'ఇంటి నెం. 57-15-14A, ఫ్లాట్ నెం. 201, దివి హోమ్స్, న్యూ పోస్టల్ కాలనీ, విజయవాడ – 520010, ఆంధ్రప్రదేశ్',

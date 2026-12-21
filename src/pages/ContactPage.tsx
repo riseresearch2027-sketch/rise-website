@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   AlertCircle,
   CheckCircle2,
+  ExternalLink,
   Info,
   Lock,
   Mail,
@@ -12,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { WhatsAppIcon } from '../components/BrandIcons';
 import {
   ELECTION_TYPES,
   ENGAGEMENT_MODES,
@@ -202,7 +204,18 @@ export const ContactPage: React.FC = () => {
                 <ul className="mt-4 space-y-4 text-[13.5px] text-[#3C434F]">
                   <li className="flex items-start gap-3">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1D3A]" />
-                    <span>{SITE_CONFIG.contact.officeAddress[lang]}</span>
+                    <div>
+                      <span className="block">{SITE_CONFIG.contact.officeAddress[lang]}</span>
+                      <a
+                        href={SITE_CONFIG.contact.officeMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1.5 inline-flex items-center gap-1 text-[12.5px] font-bold text-[#0B1D3A] underline decoration-[#B8924A] underline-offset-2 hover:text-[#B8924A]"
+                      >
+                        <span>{lang === 'te' ? 'గూగుల్ మ్యాప్స్ దిశలు' : 'Get Directions'}</span>
+                        <ExternalLink className="h-3.5 w-3.5 text-[#B8924A]" />
+                      </a>
+                    </div>
                   </li>
                   <li className="flex items-start gap-3">
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1D3A]" />
@@ -228,6 +241,16 @@ export const ContactPage: React.FC = () => {
                     </div>
                   </li>
                 </ul>
+
+                <a
+                  href={SITE_CONFIG.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B1D3A] px-4 py-3 text-[13.5px] font-bold text-white transition-colors hover:bg-[#142C52]"
+                >
+                  <WhatsAppIcon className="h-4 w-4 text-[#CFA962]" />
+                  <span>{lang === 'te' ? 'WhatsApp లో తక్షణ చాట్' : 'Message on WhatsApp'}</span>
+                </a>
               </div>
 
               <div className="flex items-start gap-2.5 rounded-xl border border-[#DFD0B2] bg-[#F5EFE3]/60 p-4 text-[12.5px] leading-relaxed text-[#3C434F]">

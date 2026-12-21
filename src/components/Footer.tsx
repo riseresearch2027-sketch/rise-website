@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Linkedin, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { RiseLogo } from './RiseLogo';
 import { LanguageToggle } from './LanguageToggle';
-import { FacebookIcon, InstagramIcon, XSocialIcon, YouTubeIcon } from './BrandIcons';
+import { FacebookIcon, InstagramIcon, WhatsAppIcon, XSocialIcon, YouTubeIcon } from './BrandIcons';
 import { useLanguage } from '../context/LanguageContext';
 import { SITE_CONFIG, SITE_FLAGS } from '../config/siteFlags';
 
@@ -66,6 +66,17 @@ export const Footer: React.FC = () => {
                   {t.footer.faq}
                 </Link>
               </li>
+              <li className="pt-1">
+                <a
+                  href={SITE_CONFIG.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#CFA962]/45 bg-[#CFA962]/12 px-3.5 py-2 text-[12.5px] font-bold text-[#E5CB92] transition-colors hover:border-[#CFA962] hover:bg-[#B8924A] hover:text-[#081428]"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  <span>{lang === 'te' ? 'WhatsApp లో సంప్రదించండి' : 'Chat on WhatsApp'}</span>
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -110,6 +121,17 @@ export const Footer: React.FC = () => {
                   {t.nav.requestBriefing}
                 </Link>
               </li>
+              <li className="pt-1">
+                <a
+                  href={SITE_CONFIG.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#CFA962]/45 bg-[#CFA962]/12 px-3.5 py-2 text-[12.5px] font-bold text-[#E5CB92] transition-colors hover:border-[#CFA962] hover:bg-[#B8924A] hover:text-[#081428]"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  <span>{lang === 'te' ? 'WhatsApp లో సంప్రదించండి' : 'Chat on WhatsApp'}</span>
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -121,7 +143,17 @@ export const Footer: React.FC = () => {
             <ul className="mt-4 space-y-3 text-[13px] text-white/80">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA962]" />
-                <span>{SITE_CONFIG.contact.officeAddress[lang]}</span>
+                <div>
+                  <span className="block">{SITE_CONFIG.contact.officeAddress[lang]}</span>
+                  <a
+                    href={SITE_CONFIG.contact.officeMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-block text-[11.5px] font-semibold text-[#CFA962] underline decoration-[#CFA962]/50 underline-offset-2 hover:text-white"
+                  >
+                    {lang === 'te' ? 'గూగుల్ మ్యాప్స్‌లో చూడండి →' : 'Get Directions →'}
+                  </a>
+                </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#CFA962]" />
@@ -149,6 +181,17 @@ export const Footer: React.FC = () => {
                     </React.Fragment>
                   ))}
                 </div>
+              </li>
+              <li className="pt-1">
+                <a
+                  href={SITE_CONFIG.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#CFA962]/45 bg-[#CFA962]/12 px-3.5 py-2 text-[12.5px] font-bold text-[#E5CB92] transition-colors hover:border-[#CFA962] hover:bg-[#B8924A] hover:text-[#081428]"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  <span>{lang === 'te' ? 'WhatsApp లో సంప్రదించండి' : 'Chat on WhatsApp'}</span>
+                </a>
               </li>
             </ul>
 

@@ -2281,3 +2281,113 @@ export const EVIDENCE_PACK_ANNEXURES: {
   { code: 'G', title: { en: 'Honours & Media Archive', te: 'పురస్కారాలు & మీడియా ఆర్కైవ్' }, desc: { en: 'Verified award records & published press clippings.', te: 'ధృవీకరించిన పురస్కారాలు & మీడియా క్లిప్పింగ్స్.' } },
   { code: 'H', title: { en: 'NDA, Ethics & DPDP Charter', te: 'NDA, నైతికత & DPDP నిబంధనలు' }, desc: { en: 'Confidentiality covenant, data ownership & privacy rules.', te: 'గోప్యతా ఒప్పందం, డేటా యాజమాన్యం & ప్రైవసీ నియమాలు.' } },
 ];
+
+/** Filterable Published Surveys & Assessments Archive (grounded in PDFs & press links) */
+export interface SurveyArchiveItem {
+  id: string;
+  year: string;
+  state: 'AP' | 'TS' | 'KA';
+  category: 'Assembly' | 'Local Body' | 'Performance';
+  title: BiText;
+  outcome: BiText;
+  summary: BiText;
+  sourceLabel?: string;
+  sourceUrl?: string;
+}
+
+export const PUBLISHED_SURVEYS_ARCHIVE: SurveyArchiveItem[] = [
+  {
+    id: 'surv-eg-2026',
+    year: '2026',
+    state: 'AP',
+    category: 'Local Body',
+    title: {
+      en: 'East Godavari Combined District Local Body Zone Survey',
+      te: 'ఉమ్మడి తూర్పు గోదావరి స్థానిక సంస్థల జోన్ సర్వే',
+    },
+    outcome: {
+      en: 'Risk / Safe / Mixed Zone Map',
+      te: 'రిస్క్ / సేఫ్ / మిక్స్‌డ్ జోన్ మ్యాప్',
+    },
+    summary: {
+      en: 'Booth and mandal-tier assessment across Konaseema, East Godavari, and Kakinada districts highlighting competitive pockets.',
+      te: 'కోనసీమ, తూర్పు గోదావరి మరియు కాకినాడ జిల్లాలలో పోటీ మరియు సేఫ్ జోన్ల విశ్లేషణ.',
+    },
+    sourceLabel: 'OK Telugu',
+    sourceUrl: 'https://oktelugu.com/andhra-pradesh/ap-local-body-elections-rise-praveen-pullata-east-godavari-survey-644176.html',
+  },
+  {
+    id: 'surv-top10-2026',
+    year: '2026',
+    state: 'AP',
+    category: 'Performance',
+    title: {
+      en: 'Andhra Pradesh Top 10 Performing MLAs Evaluation',
+      te: 'ఆంధ్రప్రదేశ్ టాప్ 10 పనితీరు ఎమ్మెల్యేల మూల్యాంకనం',
+    },
+    outcome: {
+      en: 'Statewide Leader Ranking',
+      te: 'రాష్ట్రవ్యాప్త నాయకుల ర్యాంకింగ్',
+    },
+    summary: {
+      en: 'Constituency-level governance and accessibility study spotlighting top-performing representatives across Andhra Pradesh.',
+      te: 'ప్రజా అందుబాటు మరియు నియోజకవర్గ పనితీరు ఆధారంగా రాష్ట్రస్థాయి మూల్యాంకన నివేదిక.',
+    },
+    sourceLabel: 'OneIndia Telugu',
+    sourceUrl: 'https://telugu.oneindia.com/news/andhra-pradesh/rise-survey-2026-top-10-performing-mlas-of-andhra-pradesh-announced-gadde-rama-mohan-ranks-first-492141.html',
+  },
+  {
+    id: 'surv-ap-2024',
+    year: '2024',
+    state: 'AP',
+    category: 'Assembly',
+    title: {
+      en: 'Andhra Pradesh Assembly Elections — Pre-Poll Projections',
+      te: 'ఆంధ్రప్రదేశ్ అసెంబ్లీ ఎన్నికలు — ప్రీ-పోల్ అంచనాలు',
+    },
+    outcome: {
+      en: '90% Early Projection Accuracy',
+      te: '90% ముందస్తు అంచనా ఖచ్చితత్వం',
+    },
+    summary: {
+      en: 'Multi-wave ground survey and seat projection modelling benchmarked against final 2024 Andhra Pradesh Assembly outcomes.',
+      te: '2024 ఏపీ అసెంబ్లీ తుది ఫలితాలతో పోల్చిన బహుళ-దశల క్షేత్ర సర్వే మరియు అంచనా మోడల్.',
+    },
+  },
+  {
+    id: 'surv-ts-2023',
+    year: '2023',
+    state: 'TS',
+    category: 'Assembly',
+    title: {
+      en: 'Telangana Assembly Elections — Predictive Survey Study',
+      te: 'తెలంగాణ అసెంబ్లీ ఎన్నికలు — అంచనా సర్వే అధ్యయనం',
+    },
+    outcome: {
+      en: '100% Prediction Model Match',
+      te: '100% అంచనా మోడల్ ఫలితం',
+    },
+    summary: {
+      en: 'Electoral forecast model navigating multi-cornered contests, urban swings, and shifting regional alliances across Telangana.',
+      te: 'బహుముఖ పోటీ, పట్టణ స్వింగ్ మరియు ప్రాంతీయ పొత్తులను విశ్లేషించిన ఎన్నికల అంచనా అధ్యయనం.',
+    },
+  },
+  {
+    id: 'surv-ka-2023',
+    year: '2023',
+    state: 'KA',
+    category: 'Assembly',
+    title: {
+      en: 'Karnataka Assembly Elections — Voter Sentiment Study',
+      te: 'కర్ణాటక అసెంబ్లీ ఎన్నికలు — ప్రజాభిప్రాయ అధ్యయనం',
+    },
+    outcome: {
+      en: 'Verified Undercurrent Detection',
+      te: 'స్పష్టమైన ప్రజా ధోరణుల గుర్తింపు',
+    },
+    summary: {
+      en: 'Data-verified assessment capturing anti-incumbency undercurrents and shifting demographic loyalties prior to polling day.',
+      te: 'పోలింగ్‌కు ముందే ప్రభుత్వ వ్యతిరేక సంకేతాలు మరియు మారుతున్న సామాజిక సమీకరణలను గుర్తించిన సర్వే.',
+    },
+  },
+];

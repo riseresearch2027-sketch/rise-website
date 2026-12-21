@@ -14,6 +14,7 @@ import {
 } from '../components/MotionPrimitives';
 import {
   DECISION_PRODUCTS,
+  PUBLISHED_SURVEYS_ARCHIVE,
   REPORT_CRITERIA_TABS,
   VERIFIED_PRESS,
   pick,
@@ -24,11 +25,19 @@ export const InsightsPage: React.FC = () => {
   const { lang, localePath } = useLanguage();
   const [pressIdx, setPressIdx] = useState<number | null>(null);
   const [activeReportId, setActiveReportId] = useState<'mla' | 'mp' | 'constituency'>('mla');
+  const [surveyStateFilter, setSurveyStateFilter] = useState<'ALL' | 'AP' | 'TS' | 'KA'>('ALL');
+  const [surveyTypeFilter, setSurveyTypeFilter] = useState<'ALL' | 'Assembly' | 'Local Body' | 'Performance'>('ALL');
   const [email, setEmail] = useState('');
   const [subNotice, setSubNotice] = useState(false);
 
   const activeReport =
     REPORT_CRITERIA_TABS.find((t) => t.id === activeReportId) ?? REPORT_CRITERIA_TABS[0];
+
+  const filteredSurveys = PUBLISHED_SURVEYS_ARCHIVE.filter(
+    (item) =>
+      (surveyStateFilter === 'ALL' || item.state === surveyStateFilter) &&
+      (surveyTypeFilter === 'ALL' || item.category === surveyTypeFilter)
+  );
 
   const handleBriefingSignup = (e: React.FormEvent) => {
     e.preventDefault();
@@ -238,6 +247,124 @@ export const InsightsPage: React.FC = () => {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Filterable Surveys & Predictions Archive */}
+      <section
+        id="survey-archive"
+        className="scroll-mt-28 border-b border-[#E2E5EC] bg-white py-16 lg:py-20"
+      >
+        <div className="rise-container">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <SectionRule />
+                <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+                  {lang === 'te' ? 'సర్వేలు & అంచనాల ఆర్కైవ్' : 'Survey Track Record'}
+                </span>
+              </div>
+              <h2 className="mt-3 text-[26px] font-bold tracking-tight text-[#0B1D3A] sm:text-[32px]">
+                {lang === 'te'
+                  ? 'ప్రచురించబడిన సర్వేలు & ఎన్నికల అధ్యయనాలు'
+                  : 'Filterable Surveys & Election Studies'}
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {(['ALL', 'AP', 'TS', 'KA'] as const).map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  onClick={() => setSurveyStateFilter(st)}
+                  className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
+                    surveyStateFilter === st
+                      ? 'border-[#0B1D3A] bg-[#0B1D3A] text-white'
+                      : 'border-[#DCE1EA] bg-[#F7F6F3] text-[#3C434F] hover:border-[#B8924A]'
+                  }`}
+                >
+                  {st === 'ALL' ? (lang === 'te' ? 'అన్ని రాష్ట్రాలు' : 'All States') : st}
+                </button>
+              ))}
+              <span className="mx-1 hidden h-5 w-px bg-[#DCE1EA] sm:inline-block" />
+              {(['ALL', 'Assembly', 'Local Body', 'Performance'] as const).map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSurveyTypeFilter(cat)}
+                  className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
+                    surveyTypeFilter === cat
+                      ? 'border-[#B8924A] bg-[#B8924A] text-[#081428]'
+                      : 'border-[#DCE1EA] bg-white text-[#3C434F] hover:border-[#B8924A]'
+                  }`}
+                >
+                  {cat === 'ALL' ? (lang === 'te' ? 'అన్ని రకాలు' : 'All Types') : cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {filteredSurveys.map((item) => (
+              <div
+                key={item.id}
+                className="flex h-full flex-col justify-between rounded-2xl border border-[#DCE1EA] bg-[#F7F6F3] p-5 rise-card-shadow"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-md bg-[#0B1D3A] px-2 py-0.5 font-mono text-[11px] font-bold text-[#CFA962]">
+                      {item.year}
+                    </span>
+                    <span className="rounded-full border border-[#DFD0B2] bg-[#FAF7F0] px-2.5 py-0.5 text-[11px] font-bold text-[#0B1D3A]">
+                      {item.state}
+                    </span>
+                    <span className="text-[11px] font-semibold text-[#5D6675]">
+                      {item.category}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-[16.5px] font-bold leading-snug text-[#0B1D3A]">
+                    {pick(item.title, lang)}
+                  </h3>
+                  <p className="mt-1.5 text-[12.5px] font-bold text-[#B8924A]">
+                    {pick(item.outcome, lang)}
+                  </p>
+                  <p className="mt-2 text-[13.5px] leading-[1.6] text-[#3C434F]">
+                    {pick(item.summary, lang)}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-[#E2E5EC] pt-3">
+                  {item.sourceUrl ? (
+                    <a
+                      href={item.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
+                    >
+                      <span>{item.sourceLabel}</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-[#B8924A]" />
+                    </a>
+                  ) : (
+                    <Link
+                      to={localePath('/contact?scope=evidence-pack')}
+                      className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
+                    >
+                      <span>{lang === 'te' ? 'NDA నివేదిక కోరండి' : 'Request dossier summary'}</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[#B8924A]" />
+                    </Link>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {filteredSurveys.length === 0 && (
+            <p className="mt-6 rounded-xl border border-[#DCE1EA] bg-[#F7F6F3] p-6 text-center text-[14px] text-[#5D6675]">
+              {lang === 'te'
+                ? 'ఎంచుకున్న ఫిల్టర్లకు సర్వేలు లేవు — అన్నింటినీ చూడటానికి రీసెట్ చేయండి.'
+                : 'No published entries match both filters yet. Select "All States" or "All Types" to view the full archive.'}
+            </p>
+          )}
         </div>
       </section>
 
