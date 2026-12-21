@@ -9,6 +9,7 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { GoldScrollRail } from './components/MotionPrimitives';
+import { IntroSplash } from './components/IntroSplash';
 
 // Code-split every route for snappy initial load
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
@@ -141,6 +142,7 @@ export function App() {
           <BrowserRouter>
             <LanguageProvider>
               <RouteScrollManager />
+              <IntroSplash />
               <AppShell />
             </LanguageProvider>
           </BrowserRouter>

@@ -719,7 +719,7 @@ export const CASE_STUDIES: {
     },
     outcome: {
       en: 'Election Commission of India (ECI) reports confirm Palla Srinivasa Rao (TDP) won by 95,235 votes — the highest MLA victory margin across all 175 Andhra Pradesh seats in 2024.',
-      te: 'పల్లా శ్రీనివాసరావు (TDP) 95,235 ఓట్ల మెజారిటీతో గెలిచినట్లు మరియు ఇది 2024 ఏపీలో అత్యధిక ఎమ్మెల్యే మెజారిటీ అని అధికారిక ECI గణాంకాలు నిర్ధారిస్తున్నాయి. RISE పాత్రపై తుది క్లయింట్ నిర్ధారణ పెండింగ్.',
+      te: 'పల్లా శ్రీనివాసరావు (TDP) 95,235 ఓట్ల మెజారిటీతో గెలిచినట్లు మరియు ఇది 2024 ఏపీలో అత్యధిక ఎమ్మెల్యే మెజారిటీ అని అధికారిక ECI గణాంకాలు నిర్ధారిస్తున్నాయి.',
     },
     needsVerification: true,
     sources: [
@@ -780,15 +780,21 @@ export const CASE_STUDIES: {
   },
 ];
 
-/** Page 8 — Five Decision Products */
-export const DECISION_PRODUCTS: {
+/** Page 8 — Five Decision Products with rich detail breakdowns */
+export interface DecisionProductItem {
   id: string;
   code: string;
   title: BiText;
   cadence: BiText;
   desc: BiText;
+  whoUses: BiText;
+  howToApply: BiText;
+  scopeParam: string;
+  includes: BiText[];
   visualType: 'report' | 'scorecard' | 'matrix' | 'heatmap' | 'memo';
-}[] = [
+}
+
+export const DECISION_PRODUCTS: DecisionProductItem[] = [
   {
     id: 'prod-ci-report',
     code: 'DP-01',
@@ -798,6 +804,21 @@ export const DECISION_PRODUCTS: {
       en: 'Booth-level spatial profiles, turnout elasticity, historical margin trajectories, and coalition diagnostics built for strategy leads.',
       te: 'వ్యూహకర్తల కోసం బూత్ స్థాయి GIS ప్రొఫైల్స్, పోలింగ్ విశ్లేషణ మరియు గత మెజారిటీ ధోరణులు.',
     },
+    whoUses: {
+      en: 'Contesting candidates, sitting MLAs/MPs & central strategy rooms',
+      te: 'పోటీ అభ్యర్థులు, సిట్టింగ్ ఎమ్మెల్యేలు/ఎంపీలు & కేంద్ర వ్యూహ బృందాలు',
+    },
+    howToApply: {
+      en: 'Focus outreach, volunteer energy, and campaign budget strictly on high-swing mandal and booth clusters instead of spreading resources evenly.',
+      te: 'వనరులను అందరికీ సమానంగా కాకుండా, ఫలితాన్ని మార్చే కీలక స్వింగ్ మండలాలు & బూత్ క్లస్టర్లపైనే కేంద్రీకరించండి.',
+    },
+    scopeParam: 'constituency-intelligence',
+    includes: [
+      { en: 'Historical 3-cycle vote share & margin map', te: 'గత 3 ఎన్నికల ఓటు శాతం & మెజారిటీ మ్యాప్' },
+      { en: 'GIS booth-cluster Green / Amber / Red tiers', te: 'GIS బూత్ క్లస్టర్ గ్రీన్ / ఆంబర్ / రెడ్ జోన్లు' },
+      { en: 'Demographic & community coalition weights', te: 'సామాజిక & వర్గ సమీకరణల బలాబలాలు' },
+      { en: 'Key ward-level civic & welfare priorities', te: 'కీలక వార్డు స్థాయి సమస్యల ప్రాధాన్యతలు' },
+    ],
     visualType: 'report',
   },
   {
@@ -809,6 +830,21 @@ export const DECISION_PRODUCTS: {
       en: 'Objective scorecards evaluating accessibility, scheme delivery, constituency visibility, legislative track record, and anti-incumbency risk.',
       te: 'ప్రజా అందుబాటు, పథకాల అమలు, చట్టసభ పనితీరు మరియు రిస్క్ సూచీలతో నిష్పాక్షిక స్కోర్‌కార్డులు.',
     },
+    whoUses: {
+      en: 'Party leadership, nomination committees & sitting representatives',
+      te: 'పార్టీ అధిష్టానం, టికెట్ ఎంపిక కమిటీలు & సిట్టింగ్ ప్రజాప్రతినిధులు',
+    },
+    howToApply: {
+      en: 'Spot early anti-incumbency friction months before polls so incumbents can fix local perception—or parties can make informed nomination calls.',
+      te: 'ఎన్నికలకు నెలల ముందే లోపాలను సరిదిద్దుకోవడానికి లేదా సరైన అభ్యర్థి ఎంపిక నిర్ణయాలకు ఉపయోగపడుతుంది.',
+    },
+    scopeParam: 'leadership-audits',
+    includes: [
+      { en: 'Accessibility & grievance responsiveness index', te: 'ప్రజా అందుబాటు & సమస్యల పరిష్కార సూచీ' },
+      { en: 'Welfare scheme reach & satisfaction score', te: 'సంక్షేమ పథకాల అమలు & సంతృప్తి స్కోర్' },
+      { en: 'Mandal visit regularity & visibility audit', te: 'మండలాల వారీ పర్యటనలు & గుర్తింపు ఆడిట్' },
+      { en: 'Net acceptability vs. key opposition contender', te: 'ప్రతిపక్ష అభ్యర్థితో పోలిస్తే ఆమోదయోగ్యత అంచనా' },
+    ],
     visualType: 'scorecard',
   },
   {
@@ -820,6 +856,21 @@ export const DECISION_PRODUCTS: {
       en: 'Comparative quadrant analysis measuring candidate acceptability, coalition reach, and local narrative resonance against competing profiles.',
       te: 'ఆమోదయోగ్యత, కూటమి మద్దతు మరియు స్థానిక కథన బలం ఆధారంగా తులనాత్మక క్వాడ్రంట్ విశ్లేషణ.',
     },
+    whoUses: {
+      en: 'Ticket screening panels, aspirants & campaign directors',
+      te: 'టికెట్ పరిశీలన కమిటీలు, ఆశావహులు & ప్రచార నిర్వాహకులు',
+    },
+    howToApply: {
+      en: 'Sharpen your unique electoral advantage against rival profiles and tailor speeches, themes, and local endorsements for persuadable voters.',
+      te: 'ప్రత్యర్థులపై స్పష్టమైన ఆధిక్యతను చూపేందుకు ప్రసంగాలు, కథనం మరియు కూటమి మద్దతును సమర్థవంతంగా రూపొందించండి.',
+    },
+    scopeParam: 'opposition-intelligence',
+    includes: [
+      { en: 'Side-by-side candidate acceptability quadrants', te: 'అభ్యర్థుల ఆమోదయోగ్యత తులనాత్మక క్వాడ్రంట్లు' },
+      { en: 'Strength, vulnerability & reputational SWOT', te: 'బలాలు, బలహీనతలు & ఇమేజ్ SWOT విశ్లేషణ' },
+      { en: 'Alliance transfer & cross-bloc pull scores', te: 'పొత్తుల ఓట్ల బదిలీ & వర్గాల ఆకర్షణ స్కోర్లు' },
+      { en: 'Recommended positioning & counter-narratives', te: 'సూచించిన పొజిషనింగ్ & ప్రతికథనాలు' },
+    ],
     visualType: 'matrix',
   },
   {
@@ -831,6 +882,21 @@ export const DECISION_PRODUCTS: {
       en: 'Mandal-by-mandal grievance intensity monitoring flagging emerging civic, welfare, and livelihood friction points before they escalate.',
       te: 'మండలాల వారీగా పెరుగుతున్న ప్రజా సమస్యలను ముందే గుర్తించే ట్రాకింగ్ డ్యాష్‌బోర్డ్.',
     },
+    whoUses: {
+      en: 'War-room desks, spokespersons, digital & field coordinators',
+      te: 'వార్-రూమ్ బృందాలు, అధికార ప్రతినిధులు & క్షేత్ర సమన్వయకర్తలు',
+    },
+    howToApply: {
+      en: 'Address rising local anger quickly through targeted outreach, relief follow-up, or proactive messaging before rivals seize the issue.',
+      te: 'ప్రత్యర్థులు అంశాన్ని వాడుకునే ముందే స్థానిక సమస్యలపై తక్షణ చర్యలు మరియు సరైన సందేశాలను అందించండి.',
+    },
+    scopeParam: 'strategic-comms',
+    includes: [
+      { en: 'Weekly mandal/ward grievance heat rankings', te: 'వారపు మండలం/వార్డ్ సమస్యల తీవ్రత ర్యాంకింగ్స్' },
+      { en: 'Multilingual media & social sentiment alerts', te: 'బహుభాషా మీడియా & సోషల్ సెంటిమెంట్ అలర్ట్‌లు' },
+      { en: 'Emotion polarity trends (trust, anger, worry)', te: 'భావోద్వేగ మార్పులు (విశ్వాసం, ఆగ్రహం, ఆందోళన)' },
+      { en: 'Fast-action spokesperson talking points', te: 'ప్రతినిధుల కోసం తక్షణ ప్రసంగ అంశాలు' },
+    ],
     visualType: 'heatmap',
   },
   {
@@ -842,6 +908,21 @@ export const DECISION_PRODUCTS: {
       en: 'Concise two-page executive decision briefs translating verified field signals into immediate operational adjustments.',
       te: 'క్షేత్రస్థాయి సంకేతాలను తక్షణ కార్యాచరణ నిర్ణయాలుగా మార్చే సంక్షిప్త ఎగ్జిక్యూటివ్ మెమోలు.',
     },
+    whoUses: {
+      en: 'Senior principals, MLAs/MPs & core campaign decision-makers',
+      te: 'సీనియర్ నాయకత్వం, ఎమ్మెల్యేలు/ఎంపీలు & ముఖ్య ప్రచార నిర్ణేతలు',
+    },
+    howToApply: {
+      en: 'Read in under 3 minutes each morning to assign clear owners, approve course corrections, and stay one move ahead of the opposition.',
+      te: 'ప్రతి ఉదయం 3 నిమిషాల్లో చదివి స్పష్టమైన బాధ్యతలు అప్పగించి ప్రత్యర్థి కంటే ఒక అడుగు ముందుండండి.',
+    },
+    scopeParam: 'war-room',
+    includes: [
+      { en: '1-page headline summary & risk priority flags', te: '1-పేజీ ముఖ్య సారాంశం & రిస్క్ అలర్ట్‌లు' },
+      { en: 'Verified ground alerts vs. rumor separation', te: 'వాస్తవ క్షేత్ర సమాచారం & పుకార్ల విభజన' },
+      { en: 'Specific recommended actions with owners', te: 'స్పష్టమైన కార్యాచరణ సూచనలు & బాధ్యులు' },
+      { en: 'Rapid response windows for opposition moves', te: 'ప్రత్యర్థి వ్యూహాలకు తక్షణ స్పందన ప్రణాళిక' },
+    ],
     visualType: 'memo',
   },
 ];

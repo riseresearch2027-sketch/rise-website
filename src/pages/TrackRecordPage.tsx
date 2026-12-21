@@ -187,8 +187,11 @@ export const TrackRecordPage: React.FC = () => {
                           {pick(photo.description, lang)}
                         </p>
                       </div>
-                      <p className="mt-3 border-t border-[#ECEFF4] pt-2 text-[12px] font-medium text-[#5D6675]">
-                        {pick(photo.location, lang)}
+                      <p className="mt-3 flex items-center justify-between border-t border-[#ECEFF4] pt-2 text-[12px] font-medium text-[#5D6675]">
+                        <span>{pick(photo.location, lang)}</span>
+                        <span className="font-bold text-[#0B1D3A] group-hover:text-[#B8924A]">
+                          {lang === 'te' ? 'వివరాలు →' : 'View details →'}
+                        </span>
                       </p>
                     </div>
                   </button>

@@ -175,8 +175,8 @@ export const MediaPage: React.FC = () => {
           {!SITE_FLAGS.showUnverifiedMediaBadges && (
             <p className="mt-6 text-[12.5px] text-[#5D6675]">
               {lang === 'te'
-                ? 'గమనిక: ఇతర ప్రచురణల లోగోలు అసలు క్లిప్పింగ్ స్కాన్‌లు ధృవీకరించబడిన తర్వాతే జోడించబడతాయి.'
-                : 'Note: Only publications with verified live URLs or authentic ceremony documentation are shown above. Additional masthead badges remain held pending original clipping verification.'}
+                ? 'గమనిక: ప్రత్యక్ష లింకులు మరియు అధికారిక వేడుకల ఫోటో ఆధారాలు ఉన్న మీడియా కవరేజ్ మాత్రమే ఇక్కడ ప్రదర్శించబడింది.'
+                : 'Displaying published coverage with live reference URLs and official ceremony photography.'}
             </p>
           )}
         </div>
@@ -228,12 +228,18 @@ export const MediaPage: React.FC = () => {
                         <Award className="h-3.5 w-3.5" />
                         {photo.date}
                       </span>
-                      <p className="mt-1.5 text-[14.5px] font-semibold leading-snug text-[#0B1D3A]">
+                      <p className="mt-1.5 text-[14.5px] font-bold leading-snug text-[#0B1D3A]">
                         {pick(photo.caption, lang)}
                       </p>
+                      <p className="mt-1.5 text-[12.5px] leading-[1.58] text-[#5D6675]">
+                        {pick(photo.description, lang)}
+                      </p>
                     </div>
-                    <p className="mt-2.5 text-[12px] text-[#5D6675]">
-                      {pick(photo.location, lang)}
+                    <p className="mt-3 flex items-center justify-between border-t border-[#ECEFF4] pt-2.5 text-[12px] font-medium text-[#5D6675]">
+                      <span>{pick(photo.location, lang)}</span>
+                      <span className="font-bold text-[#0B1D3A] group-hover:text-[#B8924A]">
+                        {lang === 'te' ? 'వివరాలు →' : 'View →'}
+                      </span>
                     </p>
                   </div>
                 </button>

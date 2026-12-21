@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, ExternalLink, Info, Mail } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ExternalLink, Info, Mail, Target, Users, X } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { DecisionProductMockup } from '../components/DecisionProductMockups';
 import { ClippingModal } from '../components/ClippingModal';
@@ -18,17 +19,33 @@ import {
   REPORT_CRITERIA_TABS,
   VERIFIED_PRESS,
   pick,
+  type DecisionProductItem,
 } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 
 export const InsightsPage: React.FC = () => {
   const { lang, localePath } = useLanguage();
   const [pressIdx, setPressIdx] = useState<number | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<DecisionProductItem | null>(null);
   const [activeReportId, setActiveReportId] = useState<'mla' | 'mp' | 'constituency'>('mla');
   const [surveyStateFilter, setSurveyStateFilter] = useState<'ALL' | 'AP' | 'TS' | 'KA'>('ALL');
   const [surveyTypeFilter, setSurveyTypeFilter] = useState<'ALL' | 'Assembly' | 'Local Body' | 'Performance'>('ALL');
   const [email, setEmail] = useState('');
   const [subNotice, setSubNotice] = useState(false);
+
+  useEffect(() => {
+    if (!selectedProduct) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProduct(null);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [selectedProduct]);
 
   const activeReport =
     REPORT_CRITERIA_TABS.find((t) => t.id === activeReportId) ?? REPORT_CRITERIA_TABS[0];
@@ -87,29 +104,57 @@ export const InsightsPage: React.FC = () => {
           <StaggerGroup className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
             {DECISION_PRODUCTS.map((prod) => (
               <StaggerItem key={prod.id}>
-                <SpotlightCard className="flex h-full flex-col justify-between rounded-2xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow rise-card-shadow-hover">
-                  <div>
-                    <DecisionProductMockup type={prod.visualType} />
-                    <div className="mt-5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
-                      <span className="font-mono text-[#B8924A]">{prod.code}</span>
-                      <span className="rounded-full bg-[#F5EFE3] px-2.5 py-0.5 text-[#0B1D3A]">
-                        {pick(prod.cadence, lang)}
-                      </span>
+                <SpotlightCard className="h-full rounded-2xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow rise-card-shadow-hover">
+                  <div className="flex h-full flex-col justify-between">
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProduct(prod)}
+                        className="group block w-full cursor-pointer text-left"
+                      >
+                        <DecisionProductMockup type={prod.visualType} />
+                        <div className="mt-5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
+                          <span className="font-mono text-[#B8924A]">{prod.code}</span>
+                          <span className="rounded-full bg-[#F5EFE3] px-2.5 py-0.5 text-[#0B1D3A]">
+                            {pick(prod.cadence, lang)}
+                          </span>
+                        </div>
+                        <h3 className="mt-2.5 text-[18px] font-bold leading-snug text-[#0B1D3A] transition-colors group-hover:text-[#B8924A]">
+                          {pick(prod.title, lang)}
+                        </h3>
+                        <p className="mt-2 text-[14px] leading-[1.65] text-[#5D6675]">
+                          {pick(prod.desc, lang)}
+                        </p>
+                        <ul className="mt-3.5 space-y-1.5 border-t border-[#ECEFF4] pt-3">
+                          {prod.includes.slice(0, 3).map((inc) => (
+                            <li
+                              key={inc.en}
+                              className="flex items-start gap-1.5 text-[12px] leading-snug text-[#1C1F24]"
+                            >
+                              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B8924A]" />
+                              <span>{pick(inc, lang)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </button>
                     </div>
-                    <h3 className="mt-2.5 text-[18px] font-bold leading-snug text-[#0B1D3A]">
-                      {pick(prod.title, lang)}
-                    </h3>
-                    <p className="mt-2 text-[14px] leading-[1.65] text-[#5D6675]">
-                      {pick(prod.desc, lang)}
-                    </p>
+                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#ECEFF4] pt-3.5">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProduct(prod)}
+                        className="inline-flex cursor-pointer items-center gap-1 text-[13px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
+                      >
+                        <span>{lang === 'te' ? 'పూర్తి వివరాలు' : 'View full details'}</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-[#B8924A]" />
+                      </button>
+                      <Link
+                        to={localePath(`/contact?scope=${prod.scopeParam}`)}
+                        className="text-[12px] font-semibold text-[#8B6A2A] hover:text-[#0B1D3A]"
+                      >
+                        {lang === 'te' ? 'నమూనా కోరండి' : 'Request sample'}
+                      </Link>
+                    </div>
                   </div>
-                  <Link
-                    to={localePath('/contact?scope=evidence-pack')}
-                    className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
-                  >
-                    <span>{lang === 'te' ? 'నమూనా ఫార్మాట్ కోరండి' : 'Request redacted sample'}</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#B8924A]" />
-                  </Link>
                 </SpotlightCard>
               </StaggerItem>
             ))}
@@ -433,6 +478,121 @@ export const InsightsPage: React.FC = () => {
         activeIndex={pressIdx}
         onChangeIndex={setPressIdx}
       />
+
+      {/* Rich Executive Decision Product Detail Modal */}
+      {selectedProduct &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[1200] flex items-center justify-center overflow-y-auto bg-[#071326]/88 p-4 backdrop-blur-sm sm:p-6"
+            onClick={() => setSelectedProduct(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={pick(selectedProduct.title, lang)}
+          >
+            <div
+              className="relative my-auto flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#CFA962]/45 bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="rise-navy-grid flex shrink-0 items-start justify-between gap-4 border-b border-[#CFA962]/30 bg-[#0B1D3A] px-6 py-5 text-white">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded bg-[#CFA962]/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#E5CB92]">
+                      {selectedProduct.code}
+                    </span>
+                    <span className="rounded-full border border-white/20 bg-white/5 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-white/85">
+                      {pick(selectedProduct.cadence, lang)}
+                    </span>
+                  </div>
+                  <h3 className="mt-2.5 text-[21px] font-bold leading-snug text-white sm:text-[22px]">
+                    {pick(selectedProduct.title, lang)}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProduct(null)}
+                  aria-label="Close"
+                  className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:border-[#CFA962] hover:bg-[#B8924A] hover:text-[#081428]"
+                >
+                  <X className="h-4.5 w-4.5" />
+                </button>
+              </div>
+
+              <div className="flex-1 space-y-4 overflow-y-auto p-6">
+                <div className="grid gap-5 md:grid-cols-12 md:items-center">
+                  <div className="md:col-span-5">
+                    <DecisionProductMockup type={selectedProduct.visualType} />
+                  </div>
+                  <div className="md:col-span-7">
+                    <p className="text-[14px] leading-[1.68] text-[#3C434F]">
+                      {pick(selectedProduct.desc, lang)}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-[#DCE1EA] bg-[#F7F6F3] p-4">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8924A]">
+                    {lang === 'te' ? 'ఈ నివేదికలో ఉండే అంశాలు' : 'What Is Included'}
+                  </p>
+                  <ul className="mt-2.5 grid gap-2 sm:grid-cols-2">
+                    {selectedProduct.includes.map((inc) => (
+                      <li
+                        key={inc.en}
+                        className="flex items-start gap-2 text-[13px] font-medium text-[#0B1D3A]"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B8924A]" />
+                        <span>{pick(inc, lang)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-xl border border-[#E2E5EC] bg-white p-4">
+                    <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#8B6A2A]">
+                      <Users className="h-3.5 w-3.5" />
+                      {lang === 'te' ? 'ఎవరు ఉపయోగిస్తారు' : 'Who Uses This'}
+                    </p>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#3C434F]">
+                      {pick(selectedProduct.whoUses, lang)}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] p-4">
+                    <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0B1D3A]">
+                      <Target className="h-3.5 w-3.5 text-[#B8924A]" />
+                      {lang === 'te' ? 'దీన్ని ఎలా ఉపయోగించాలి' : 'How to Apply It'}
+                    </p>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#3C434F]">
+                      {pick(selectedProduct.howToApply, lang)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#E2E5EC] bg-[#FAF9F6] px-6 py-4">
+                <Link
+                  to={localePath(`/contact?scope=${selectedProduct.scopeParam}`)}
+                  onClick={() => setSelectedProduct(null)}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#0B1D3A] px-5 py-2.5 text-[13.5px] font-bold text-white hover:bg-[#142C52]"
+                >
+                  <span>
+                    {lang === 'te'
+                      ? 'ఈ నమూనా నివేదిక / బ్రీఫింగ్ కోరండి'
+                      : 'Request Redacted Sample & Briefing'}
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-[#CFA962]" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProduct(null)}
+                  className="cursor-pointer text-[13px] font-semibold text-[#5D6675] hover:text-[#0B1D3A]"
+                >
+                  {lang === 'te' ? 'మూసివేయి' : 'Close'}
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };
