@@ -113,11 +113,114 @@ export const CinematicHero: React.FC = () => {
       <TeluguStatesMap mode={activeMap.mode} lang={lang} />
 
       {/* Main Hero Container */}
-      <div className="rise-container relative z-[3] flex flex-col pt-8 sm:pt-12 lg:pt-12">
-        {/* Top Row: Left Headline + Right Folded-Arms Portrait */}
-        <div className="relative grid items-end gap-8 lg:min-h-[450px] lg:grid-cols-12 lg:gap-6">
+      <div className="rise-container relative z-[3] flex flex-col pt-6 sm:pt-10 lg:pt-12">
+        {/* ========== MOBILE LAYOUT (< lg): Exact Client Wireframe — RISE / Quote | Compact Photo ========== */}
+        <div className="flex flex-col lg:hidden">
+          {/* 1. Top RISE label */}
+          <div className="flex items-center gap-2.5">
+            <img
+              src={`${ASSET}/07_orange_divider.svg`}
+              alt=""
+              aria-hidden="true"
+              className="h-[3px] w-6 shrink-0"
+            />
+            <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/90 sm:text-[12px]">
+              {lang === 'te'
+                ? 'RISE – భారత రాజకీయ పరిశోధన & విశ్లేషణ'
+                : 'RISE – Indian Political Research & Analysis'}
+            </span>
+          </div>
+
+          {/* 2. Side-by-Side Row: Quote (Left) | Compact Photo (Right) */}
+          <div className="mt-4 grid grid-cols-12 items-end gap-3 sm:gap-6">
+            <div className="col-span-7 pb-2 sm:col-span-7 sm:pb-4">
+              <h1 className="text-[22px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[36px]">
+                <span className="block">
+                  {lang === 'te' ? 'నాయకత్వానికి దృష్టి అవసరం.' : 'Leadership Needs Vision.'}
+                </span>
+                <span className="mt-1 inline-block">
+                  <span className="block italic text-[#FF7A1A]">
+                    {lang === 'te' ? 'విజయానికి వ్యూహం అవసరం.' : 'Winning Needs Strategy.'}
+                  </span>
+                  <img
+                    src={`${ASSET}/06_orange_swoosh.svg`}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none -mt-1 block h-auto w-[128px] opacity-95 sm:w-[190px]"
+                  />
+                </span>
+              </h1>
+              <p className="mt-2.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#FFA452] sm:text-[12px]">
+                {lang === 'te' ? 'RISE వ్యూహం' : 'RISE Strategy'}
+              </p>
+              <p className="mt-0.5 text-[12px] font-medium leading-[1.48] text-white/82 sm:text-[15px]">
+                {lang === 'te'
+                  ? 'ప్రజాభిప్రాయాన్ని వ్యూహాత్మక నాయకత్వంగా మార్చడం.'
+                  : 'Turning Public Sentiment into Strategic Leadership.'}
+              </p>
+            </div>
+
+            {/* Compact right-side cutout portrait (NOT full-width big photo) */}
+            <div className="relative col-span-5 flex items-end justify-end sm:col-span-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-1 right-0 h-[126px] w-[126px] rounded-full bg-gradient-to-br from-[#F36B13]/85 via-[#C44B07]/60 to-transparent blur-[1px] sm:h-[200px] sm:w-[200px]"
+              />
+              <img
+                src={`${ASSET}/Person_image.png`}
+                alt="Dr. Praveen Pullata — Chairman & Managing Director, RISE Group"
+                loading="eager"
+                className="relative z-[2] w-full max-w-[148px] select-none object-contain object-bottom drop-shadow-[0_14px_26px_rgba(0,0,0,0.65)] sm:max-w-[230px]"
+              />
+            </div>
+          </div>
+
+          {/* 3. Sleek Founder Details + Quote bar directly below */}
+          <div className="relative z-[4] -mt-px rounded-xl border border-[#FF6A00]/40 bg-[#121010]/92 px-4 py-3 text-left backdrop-blur-md">
+            <div className="border-l-[3px] border-[#FF6A00] pl-3">
+              <p className="text-[11.5px] font-semibold italic leading-snug text-[#FFA452] sm:text-[13px]">
+                {lang === 'te'
+                  ? '“నిజాన్ని వెలికితీసే పరిశోధన. ఫలితమిచ్చే వ్యూహం.”'
+                  : '“Research That Reveals. Strategy That Delivers.”'}
+              </p>
+              <p className="mt-1.5 border-t border-white/12 pt-1.5 text-[15px] font-bold leading-tight text-white sm:text-[17px]">
+                {lang === 'te' ? 'డా. ప్రవీణ్ పుల్లట' : 'Dr. Praveen Pullata'}
+              </p>
+              <p className="mt-0.5 text-[11px] font-semibold leading-snug text-[#F7B277] sm:text-[12px]">
+                {lang === 'te'
+                  ? 'చైర్మన్ & మేనేజింగ్ డైరెక్టర్, RISE గ్రూప్'
+                  : 'Chairman & Managing Director, RISE Group'}
+              </p>
+              <p className="mt-0.5 text-[10.5px] leading-snug text-white/75 sm:text-[11.5px]">
+                {lang === 'te'
+                  ? 'వ్యవస్థాపకులు, RISE రాజకీయ పరిశోధన & విశ్లేషణ'
+                  : 'Founder, RISE Political Research & Analysis'}
+              </p>
+            </div>
+          </div>
+
+          {/* 4. Compact CTAs */}
+          <div className="mt-4 mb-3 flex flex-wrap items-center gap-2.5">
+            <Link
+              to={localePath('/contact')}
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[8px] bg-gradient-to-r from-[#FF6A00] to-[#F36B13] px-4 py-2.5 text-[13px] font-bold text-white shadow-[0_10px_24px_-8px_rgba(255,106,0,0.65)]"
+            >
+              <span>{lang === 'te' ? 'సంప్రదించండి' : 'Partner With RISE'}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              to={localePath('/services')}
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[8px] border border-white/25 bg-white/[0.04] px-4 py-2.5 text-[13px] font-semibold text-white"
+            >
+              <span>{lang === 'te' ? 'మా సేవలు' : 'Explore Services'}</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* ========== DESKTOP LAYOUT (>= lg): Full-Width Cinematic Hero ========== */}
+        <div className="relative hidden items-end gap-6 lg:grid lg:min-h-[450px] lg:grid-cols-12">
           {/* Left Copy Column — Single Permanent PDF Headline & Quote */}
-          <div className="relative z-10 pb-2 lg:col-span-6 lg:pb-10">
+          <div className="relative z-10 pb-10 lg:col-span-6">
             {/* Eyebrow with pack divider */}
             <div className="flex items-center gap-3">
               <img
@@ -126,7 +229,7 @@ export const CinematicHero: React.FC = () => {
                 aria-hidden="true"
                 className="h-[3px] w-7 shrink-0"
               />
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/85 sm:text-[12px]">
+              <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-white/85">
                 {lang === 'te'
                   ? 'RISE – భారత రాజకీయ పరిశోధన & విశ్లేషణ'
                   : 'RISE – Indian Political Research & Analysis'}
@@ -134,7 +237,7 @@ export const CinematicHero: React.FC = () => {
             </div>
 
             {/* Bold Fixed Headline — exact client statement */}
-            <h1 className="mt-4 text-[36px] font-extrabold leading-[1.08] tracking-[-0.028em] text-white sm:text-[50px] lg:text-[54px] xl:text-[60px]">
+            <h1 className="mt-4 text-[54px] font-extrabold leading-[1.08] tracking-[-0.028em] text-white xl:text-[60px]">
               <span className="block">
                 {lang === 'te' ? 'నాయకత్వానికి దృష్టి అవసరం.' : 'Leadership Needs Vision.'}
               </span>
@@ -146,7 +249,7 @@ export const CinematicHero: React.FC = () => {
                   src={`${ASSET}/06_orange_swoosh.svg`}
                   alt=""
                   aria-hidden="true"
-                  className="pointer-events-none -mt-1.5 block h-auto w-[190px] opacity-95 sm:w-[250px]"
+                  className="pointer-events-none -mt-1.5 block h-auto w-[250px] opacity-95"
                 />
               </span>
             </h1>
@@ -156,7 +259,7 @@ export const CinematicHero: React.FC = () => {
               <p className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-[#FFA452]">
                 {lang === 'te' ? 'RISE వ్యూహం' : 'RISE Strategy'}
               </p>
-              <p className="mt-1 text-[16px] font-medium leading-[1.6] text-white/85 sm:text-[18px]">
+              <p className="mt-1 text-[18px] font-medium leading-[1.6] text-white/85">
                 {lang === 'te'
                   ? 'ప్రజాభిప్రాయాన్ని వ్యూహాత్మక నాయకత్వంగా మార్చడం.'
                   : 'Turning Public Sentiment into Strategic Leadership.'}
@@ -182,16 +285,16 @@ export const CinematicHero: React.FC = () => {
           </div>
 
           {/* Right Portrait Column — Razor-Sharp Transparent Cutout (`Person_image.png`) + Full Details */}
-          <div className="relative flex flex-col items-center lg:col-span-6 lg:flex-row lg:items-end lg:justify-start">
+          <div className="relative flex flex-row items-end justify-start lg:col-span-6">
             <img
               src={`${ASSET}/Person_image.png`}
               alt="Dr. Praveen Pullata — Chairman & Managing Director, RISE Group"
               loading="eager"
-              className="relative z-[2] w-[88%] max-w-[440px] select-none object-contain object-bottom drop-shadow-[0_24px_50px_rgba(0,0,0,0.65)] sm:mb-[-24px] sm:w-[75%] lg:-mb-10 lg:-ml-14 lg:max-w-[480px] xl:-ml-10 xl:max-w-[515px]"
+              className="relative z-[2] -mb-10 -ml-14 w-[88%] max-w-[480px] select-none object-contain object-bottom drop-shadow-[0_24px_50px_rgba(0,0,0,0.65)] xl:-ml-10 xl:max-w-[515px]"
             />
 
             {/* Signature Founder Nameplate on desktop right edge (sleek dark pill card + quote) */}
-            <div className="absolute bottom-6 right-0 z-[4] hidden rounded-xl border border-[#FF6A00]/35 bg-[#0C0C0F]/88 px-4 py-3 text-left shadow-[0_12px_32px_-12px_rgba(0,0,0,0.75)] backdrop-blur-md sm:block lg:bottom-24 lg:right-0">
+            <div className="absolute bottom-24 right-0 z-[4] rounded-xl border border-[#FF6A00]/35 bg-[#0C0C0F]/88 px-4 py-3 text-left shadow-[0_12px_32px_-12px_rgba(0,0,0,0.75)] backdrop-blur-md">
               <div className="border-l-[3px] border-[#FF6A00] pl-3">
                 <p className="whitespace-nowrap text-[11.5px] font-semibold italic leading-snug text-[#FFA452] xl:text-[12px]">
                   {lang === 'te'
@@ -213,28 +316,6 @@ export const CinematicHero: React.FC = () => {
                 </p>
               </div>
             </div>
-
-            {/* Mobile Founder Details + Quote directly beneath portrait (always visible on phones!) */}
-            <div className="relative z-[4] -mt-2 mb-3 w-full max-w-sm rounded-xl border border-[#FF6A00]/40 bg-[#121010]/92 px-4 py-3.5 text-center backdrop-blur-md sm:hidden">
-              <p className="text-[12.5px] font-semibold italic leading-snug text-[#FFA452]">
-                {lang === 'te'
-                  ? '“నిజాన్ని వెలికితీసే పరిశోధన. ఫలితమిచ్చే వ్యూహం.”'
-                  : '“Research That Reveals. Strategy That Delivers.”'}
-              </p>
-              <p className="mt-2 border-t border-white/12 pt-2 text-[16.5px] font-bold leading-tight text-white">
-                {lang === 'te' ? 'డా. ప్రవీణ్ పుల్లట' : 'Dr. Praveen Pullata'}
-              </p>
-              <p className="mt-1 text-[12px] font-semibold text-[#F7B277]">
-                {lang === 'te'
-                  ? 'చైర్మన్ & మేనేజింగ్ డైరెక్టర్, RISE గ్రూప్'
-                  : 'Chairman & Managing Director, RISE Group'}
-              </p>
-              <p className="mt-0.5 text-[11.5px] text-white/75">
-                {lang === 'te'
-                  ? 'వ్యవస్థాపకులు, RISE రాజకీయ పరిశోధన & విశ్లేషణ'
-                  : 'Founder, RISE Political Research & Analysis'}
-              </p>
-            </div>
           </div>
         </div>
 
@@ -247,7 +328,7 @@ export const CinematicHero: React.FC = () => {
               <div
                 key={st.value}
                 className={`flex items-start gap-3 px-2 sm:px-4 ${
-                  idx === STATS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                  idx === STATS.length - 1 ? 'col-span-2 pr-12 sm:col-span-1 sm:pr-4' : ''
                 }`}
               >
                 <img
