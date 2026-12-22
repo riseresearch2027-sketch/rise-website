@@ -1,4 +1,4 @@
-import React, { Component, Suspense, lazy, useEffect, type ErrorInfo, type ReactNode } from 'react';
+import React, { Component, Suspense, lazy, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -118,12 +118,29 @@ const PageFallback: React.FC = () => (
 const MobileBriefingBar: React.FC = () => {
   const { t, localePath } = useLanguage();
   const { pathname } = useLocation();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 360);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [pathname]);
+
   if (pathname.endsWith('/contact')) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#FF6A00]/35 bg-[#0C0F14]/96 px-4 py-2.5 backdrop-blur-md lg:hidden">
+    <div
+      className={`fixed inset-x-0 bottom-0 z-30 border-t border-[#FF6A00]/35 bg-[#0C0F14]/96 px-4 py-2.5 backdrop-blur-md transition-all duration-300 lg:hidden ${
+        visible
+          ? 'translate-y-0 opacity-100'
+          : 'pointer-events-none translate-y-full opacity-0'
+      }`}
+    >
       <Link
         to={localePath('/contact')}
+        tabIndex={visible ? 0 : -1}
+        aria-hidden={!visible}
         className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#FF6A00] to-[#F36B13] px-4 py-2.5 text-[13.5px] font-bold text-white shadow-md"
       >
         <span>{t.nav.requestBriefingFull}</span>

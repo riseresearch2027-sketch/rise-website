@@ -236,7 +236,7 @@ export const Header: React.FC = () => {
           <div className="flex shrink-0 items-center gap-2.5">
             <Link
               to={localePath('/contact')}
-              className="inline-flex items-center gap-1.5 rounded-[8px] bg-gradient-to-r from-[#FF6A00] to-[#F36B13] px-3.5 py-2 text-[12.5px] font-bold text-white shadow-[0_8px_22px_-8px_rgba(255,106,0,0.55)] transition-all hover:brightness-110 sm:px-4 sm:py-2.5 sm:text-[13px]"
+              className="hidden items-center gap-1.5 rounded-[8px] bg-gradient-to-r from-[#FF6A00] to-[#F36B13] px-4 py-2.5 text-[13px] font-bold text-white shadow-[0_8px_22px_-8px_rgba(255,106,0,0.55)] transition-all hover:brightness-110 lg:inline-flex"
             >
               <span>{t.nav.requestBriefing}</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-white" />
