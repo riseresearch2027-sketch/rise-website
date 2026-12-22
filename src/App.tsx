@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Component, Suspense, lazy, useEffect, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -12,18 +12,86 @@ import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { GoldScrollRail } from './components/MotionPrimitives';
 import { IntroSplash } from './components/IntroSplash';
 
-// Code-split every route for snappy initial load
-const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
-const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
-const TrackRecordPage = lazy(() => import('./pages/TrackRecordPage').then((m) => ({ default: m.TrackRecordPage })));
-const VerificationPage = lazy(() => import('./pages/VerificationPage').then((m) => ({ default: m.VerificationPage })));
-const InsightsPage = lazy(() => import('./pages/InsightsPage').then((m) => ({ default: m.InsightsPage })));
-const MediaPage = lazy(() => import('./pages/MediaPage').then((m) => ({ default: m.MediaPage })));
-const TeamPage = lazy(() => import('./pages/TeamPage').then((m) => ({ default: m.TeamPage })));
-const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
-const FaqPage = lazy(() => import('./pages/FaqPage').then((m) => ({ default: m.FaqPage })));
-const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })));
+// Retry wrapper for dynamic imports so stale tabs after a Vercel deploy seamlessly reload once instead of blank-screening
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  factory: () => Promise<{ default: T }>
+) {
+  return lazy(async () => {
+    try {
+      return await factory();
+    } catch (err) {
+      const key = 'rise-chunk-reload-ts';
+      try {
+        const last = Number(sessionStorage.getItem(key) || '0');
+        if (Date.now() - last > 10_000) {
+          sessionStorage.setItem(key, String(Date.now()));
+          window.location.reload();
+          return await new Promise<{ default: T }>(() => {});
+        }
+      } catch {
+        // ignore storage errors
+      }
+      throw err;
+    }
+  });
+}
+
+class RouteErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidCatch(_error: Error, _info: ErrorInfo) {
+    // Error handled gracefully with reload UI
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex min-h-[60vh] flex-col items-center justify-center bg-white px-6 py-16 text-center">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#EE3A21]">
+            Page Updated
+          </p>
+          <h2 className="mt-2 text-[22px] font-bold text-[#0B1D3A]">
+            A newer version of this page is available
+          </h2>
+          <p className="mt-2 max-w-md text-[14px] text-[#5D6675]">
+            Please tap below to refresh and load the latest version cleanly.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-6 cursor-pointer rounded-lg bg-[#0B1D3A] px-6 py-3 text-[13.5px] font-bold text-white hover:bg-[#142C52]"
+          >
+            Reload Page
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+// Code-split every route for snappy initial load (auto-recovers on deploy chunk updates)
+const HomePage = lazyWithRetry(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const AboutPage = lazyWithRetry(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ServicesPage = lazyWithRetry(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
+const TrackRecordPage = lazyWithRetry(() => import('./pages/TrackRecordPage').then((m) => ({ default: m.TrackRecordPage })));
+const VerificationPage = lazyWithRetry(() => import('./pages/VerificationPage').then((m) => ({ default: m.VerificationPage })));
+const InsightsPage = lazyWithRetry(() => import('./pages/InsightsPage').then((m) => ({ default: m.InsightsPage })));
+const MediaPage = lazyWithRetry(() => import('./pages/MediaPage').then((m) => ({ default: m.MediaPage })));
+const TeamPage = lazyWithRetry(() => import('./pages/TeamPage').then((m) => ({ default: m.TeamPage })));
+const ContactPage = lazyWithRetry(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const FaqPage = lazyWithRetry(() => import('./pages/FaqPage').then((m) => ({ default: m.FaqPage })));
+const LegalPage = lazyWithRetry(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })));
 
 const RouteScrollManager: React.FC = () => {
   const { pathname, hash } = useLocation();
@@ -93,8 +161,9 @@ const AppShell: React.FC = () => (
   <div className="flex min-h-screen flex-col bg-white pb-14 text-[#121821] lg:pb-0">
     <Header />
     <main className="flex-1">
-      <Suspense fallback={<PageFallback />}>
-        <Routes>
+      <RouteErrorBoundary>
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
           <Route path="/" element={<Navigate to="/en" replace />} />
           <Route path="/en/*" element={<LocaleRouteTree />} />
           <Route path="/te/*" element={<LocaleRouteTree />} />
@@ -121,8 +190,9 @@ const AppShell: React.FC = () => (
           <Route path="/disclaimer" element={<Navigate to="/en/disclaimer" replace />} />
           <Route path="/accessibility" element={<Navigate to="/en/accessibility" replace />} />
           <Route path="*" element={<Navigate to="/en" replace />} />
-        </Routes>
-      </Suspense>
+          </Routes>
+        </Suspense>
+      </RouteErrorBoundary>
     </main>
     <Footer />
     <GoldScrollRail />
