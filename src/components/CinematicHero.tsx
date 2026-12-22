@@ -205,7 +205,7 @@ export const CinematicHero: React.FC = () => {
               to={localePath('/contact')}
               className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[8px] bg-gradient-to-r from-[#FF6A00] to-[#F36B13] px-4 py-2.5 text-[13px] font-bold text-white shadow-[0_10px_24px_-8px_rgba(255,106,0,0.65)]"
             >
-              <span>{lang === 'te' ? 'సంప్రదించండి' : 'Partner With RISE'}</span>
+              <span>{lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
@@ -272,7 +272,7 @@ export const CinematicHero: React.FC = () => {
                 to={localePath('/contact')}
                 className="inline-flex items-center gap-2 rounded-[9px] bg-gradient-to-r from-[#FF6A00] to-[#F36B13] px-6 py-3.5 text-[14.5px] font-bold text-white shadow-[0_14px_34px_-10px_rgba(255,106,0,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110"
               >
-                <span>{lang === 'te' ? 'RISE తో భాగస్వామ్యం' : 'Partner With RISE'}</span>
+                <span>{lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
