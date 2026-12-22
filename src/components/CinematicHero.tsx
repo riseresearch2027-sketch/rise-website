@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { TeluguStatesMap } from './TeluguStatesMap';
 
 const ASSET = '/RISE_Hero_Asset_Pack';
 
@@ -184,36 +185,8 @@ export const CinematicHero: React.FC = () => {
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-56 bg-[radial-gradient(ellipse_75%_90%_at_72%_100%,rgba(243,107,19,0.22)_0%,rgba(120,48,8,0.1)_48%,transparent_80%)]"
       />
 
-      {/* Decorative AP / TS glowing map outline layer (changes smoothly per slide) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-4 z-[1] hidden h-[460px] w-[520px] md:block lg:right-[1%] lg:top-8 lg:h-[520px] lg:w-[580px]"
-      >
-        {/* Telangana silhouette */}
-        <motion.img
-          src={`${ASSET}/03_telangana_map.svg`}
-          alt=""
-          animate={{
-            opacity:
-              active.mapMode === 'ts' ? 0.58 : active.mapMode === 'both' ? 0.34 : active.mapMode === 'glow' ? 0.16 : 0.08,
-            scale: active.mapMode === 'ts' ? 1.05 : 1,
-          }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute right-[10%] top-[6%] w-[260px] select-none drop-shadow-[0_0_24px_rgba(255,106,0,0.45)] lg:w-[300px]"
-        />
-        {/* Andhra Pradesh silhouette */}
-        <motion.img
-          src={`${ASSET}/02_andhra_pradesh_map.svg`}
-          alt=""
-          animate={{
-            opacity:
-              active.mapMode === 'ap' ? 0.62 : active.mapMode === 'both' ? 0.36 : active.mapMode === 'glow' ? 0.16 : 0.08,
-            scale: active.mapMode === 'ap' ? 1.05 : 1,
-          }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute -right-[4%] top-[18%] w-[340px] select-none drop-shadow-[0_0_26px_rgba(255,106,0,0.42)] lg:w-[390px]"
-        />
-      </div>
+      {/* Crisp Separated AP & Telangana Map with Glowing Research Dots (dense Srikakulam cluster) */}
+      <TeluguStatesMap mode={active.mapMode} lang={lang} />
 
       {/* Main Hero Container */}
       <div className="rise-container relative z-[3] flex flex-col pt-8 sm:pt-12 lg:pt-12">
@@ -293,8 +266,8 @@ export const CinematicHero: React.FC = () => {
               className="relative z-[2] -mb-6 w-[88%] max-w-[460px] select-none object-contain object-bottom drop-shadow-[0_24px_50px_rgba(0,0,0,0.65)] sm:w-[75%] lg:-mb-10 lg:-ml-6 lg:max-w-[500px] xl:max-w-[530px]"
             />
 
-            {/* Signature Founder Nameplate on right edge (exact mockup placement) */}
-            <div className="absolute bottom-6 right-0 z-[4] hidden border-l-[3px] border-[#FF6A00] pl-3.5 text-left sm:block lg:bottom-24 lg:right-2 xl:right-4">
+            {/* Signature Founder Nameplate on right edge (cleared well above WhatsApp button) */}
+            <div className="absolute bottom-6 right-0 z-[4] hidden border-l-[3px] border-[#FF6A00] pl-3.5 text-left sm:block lg:bottom-36 lg:right-2 xl:right-4">
               <p className="text-[17px] font-bold leading-tight text-white drop-shadow-sm xl:text-[18.5px]">
                 {lang === 'te' ? 'డా. ప్రవీణ్ పుల్లట' : 'Dr. Praveen Pullata'}
               </p>
