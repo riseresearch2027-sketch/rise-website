@@ -185,13 +185,18 @@ export const CinematicHero: React.FC = () => {
               className="relative z-[2] w-[88%] max-w-[440px] select-none object-contain object-bottom drop-shadow-[0_24px_50px_rgba(0,0,0,0.65)] sm:mb-[-24px] sm:w-[75%] lg:-mb-10 lg:-ml-14 lg:max-w-[480px] xl:-ml-10 xl:max-w-[515px]"
             />
 
-            {/* Signature Founder Nameplate on desktop right edge (sleek dark pill card, zero sleeve overlap) */}
-            <div className="absolute bottom-6 right-0 z-[4] hidden rounded-xl border border-[#FF6A00]/35 bg-[#0C0C0F]/86 px-4 py-3 text-left shadow-[0_12px_32px_-12px_rgba(0,0,0,0.75)] backdrop-blur-md sm:block lg:bottom-28 lg:right-0">
+            {/* Signature Founder Nameplate on desktop right edge (sleek dark pill card + quote) */}
+            <div className="absolute bottom-6 right-0 z-[4] hidden rounded-xl border border-[#FF6A00]/35 bg-[#0C0C0F]/88 px-4 py-3 text-left shadow-[0_12px_32px_-12px_rgba(0,0,0,0.75)] backdrop-blur-md sm:block lg:bottom-24 lg:right-0">
               <div className="border-l-[3px] border-[#FF6A00] pl-3">
-                <p className="whitespace-nowrap text-[16.5px] font-bold leading-tight text-white xl:text-[18px]">
+                <p className="whitespace-nowrap text-[11.5px] font-semibold italic leading-snug text-[#FFA452] xl:text-[12px]">
+                  {lang === 'te'
+                    ? '“నిజాన్ని వెలికితీసే పరిశోధన. ఫలితమిచ్చే వ్యూహం.”'
+                    : '“Research That Reveals. Strategy That Delivers.”'}
+                </p>
+                <p className="mt-1.5 whitespace-nowrap border-t border-white/12 pt-1.5 text-[16.5px] font-bold leading-tight text-white xl:text-[18px]">
                   {lang === 'te' ? 'డా. ప్రవీణ్ పుల్లట' : 'Dr. Praveen Pullata'}
                 </p>
-                <p className="mt-1 whitespace-nowrap text-[11.5px] font-semibold leading-snug text-[#F7B277] xl:text-[12px]">
+                <p className="mt-0.5 whitespace-nowrap text-[11.5px] font-semibold leading-snug text-[#F7B277] xl:text-[12px]">
                   {lang === 'te'
                     ? 'చైర్మన్ & మేనేజింగ్ డైరెక్టర్, RISE గ్రూప్'
                     : 'Chairman & Managing Director, RISE Group'}
@@ -204,9 +209,14 @@ export const CinematicHero: React.FC = () => {
               </div>
             </div>
 
-            {/* Mobile Founder Details directly beneath portrait (always visible on phones!) */}
-            <div className="relative z-[4] -mt-2 mb-3 w-full max-w-sm rounded-xl border border-[#FF6A00]/40 bg-[#121010]/90 px-4 py-3 text-center backdrop-blur-md sm:hidden">
-              <p className="text-[16.5px] font-bold leading-tight text-white">
+            {/* Mobile Founder Details + Quote directly beneath portrait (always visible on phones!) */}
+            <div className="relative z-[4] -mt-2 mb-3 w-full max-w-sm rounded-xl border border-[#FF6A00]/40 bg-[#121010]/92 px-4 py-3.5 text-center backdrop-blur-md sm:hidden">
+              <p className="text-[12.5px] font-semibold italic leading-snug text-[#FFA452]">
+                {lang === 'te'
+                  ? '“నిజాన్ని వెలికితీసే పరిశోధన. ఫలితమిచ్చే వ్యూహం.”'
+                  : '“Research That Reveals. Strategy That Delivers.”'}
+              </p>
+              <p className="mt-2 border-t border-white/12 pt-2 text-[16.5px] font-bold leading-tight text-white">
                 {lang === 'te' ? 'డా. ప్రవీణ్ పుల్లట' : 'Dr. Praveen Pullata'}
               </p>
               <p className="mt-1 text-[12px] font-semibold text-[#F7B277]">
