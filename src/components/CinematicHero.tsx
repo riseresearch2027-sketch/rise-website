@@ -128,35 +128,34 @@ export const CinematicHero: React.FC = () => {
               />
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/85 sm:text-[12px]">
                 {lang === 'te'
-                  ? 'రాజకీయ పరిశోధన · వ్యూహం · ప్రచార నిర్వహణ'
-                  : 'Political Research · Strategy · Campaign Management'}
+                  ? 'RISE – భారత రాజకీయ పరిశోధన & విశ్లేషణ'
+                  : 'RISE – Indian Political Research & Analysis'}
               </span>
             </div>
 
-            {/* Bold Fixed Headline (from PDF Blueprint) */}
-            <h1 className="mt-4 text-[36px] font-extrabold leading-[1.06] tracking-[-0.028em] text-white sm:text-[50px] lg:text-[54px] xl:text-[60px]">
-              <span className="block">{lang === 'te' ? 'రాజకీయ' : 'From'}</span>
-              <span className="block italic text-[#FF7A1A]">
-                {lang === 'te' ? 'డేటా నుండి' : 'Political Data'}
+            {/* Bold Fixed Quote #1 — Exact Match to Launch Screen */}
+            <h1 className="mt-4 text-[36px] font-extrabold leading-[1.08] tracking-[-0.028em] text-white sm:text-[50px] lg:text-[54px] xl:text-[60px]">
+              <span className="block">
+                {lang === 'te' ? 'నిజాన్ని వెలికితీసే పరిశోధన.' : 'Research That Reveals.'}
               </span>
-              <span className="inline-block">
-                <span className="block">
-                  {lang === 'te' ? 'వ్యూహాత్మక నిర్ణయాల వరకు.' : 'to Strategic Decisions.'}
+              <span className="mt-1 inline-block">
+                <span className="block italic text-[#FF7A1A]">
+                  {lang === 'te' ? 'ఫలితమిచ్చే వ్యూహం.' : 'Strategy That Delivers.'}
                 </span>
                 <img
                   src={`${ASSET}/06_orange_swoosh.svg`}
                   alt=""
                   aria-hidden="true"
-                  className="pointer-events-none -mt-1.5 block h-auto w-[190px] opacity-95 sm:w-[240px]"
+                  className="pointer-events-none -mt-1.5 block h-auto w-[190px] opacity-95 sm:w-[250px]"
                 />
               </span>
             </h1>
 
-            {/* Single Fixed Core Quote from Dr. Praveen Pullata Political Dossier PDF */}
+            {/* Concise plain description */}
             <p className="mt-4 max-w-lg text-[15.5px] leading-[1.68] text-white/82 sm:text-[17px]">
               {lang === 'te'
-                ? '“ప్రజలు ముందు. అంచనాల కంటే డేటా ముందు. అభిప్రాయాల కంటే క్షేత్ర వాస్తవం ముందు. ప్రచారం కంటే పనితీరు ముందు.”'
-                : '“People first. Data before assumptions. Ground reality before perception. Performance before publicity.”'}
+                ? 'రాజకీయ పార్టీలు, నాయకులు మరియు అభ్యర్థులు సరైన నిర్ణయాలు తీసుకునేలా క్షేత్రస్థాయి సర్వేలు, పరిశోధన మరియు ప్రచార వ్యూహాలు.'
+                : 'Data-driven research, ground surveys and strategic campaigns that help political parties, leaders and candidates make the right decisions.'}
             </p>
 
             {/* Primary & Secondary CTAs */}
@@ -177,29 +176,49 @@ export const CinematicHero: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Portrait Column — Razor-Sharp Transparent Cutout (`Person_image.png`) */}
-          <div className="relative flex justify-center lg:col-span-6 lg:justify-start">
+          {/* Right Portrait Column — Razor-Sharp Transparent Cutout (`Person_image.png`) + Full Details */}
+          <div className="relative flex flex-col items-center lg:col-span-6 lg:flex-row lg:items-end lg:justify-start">
             <img
               src={`${ASSET}/Person_image.png`}
-              alt="Dr. Praveen Pullata — Founder & CMD, RISE Group"
+              alt="Dr. Praveen Pullata — Chairman & Managing Director, RISE Group"
               loading="eager"
-              className="relative z-[2] -mb-6 w-[88%] max-w-[460px] select-none object-contain object-bottom drop-shadow-[0_24px_50px_rgba(0,0,0,0.65)] sm:w-[75%] lg:-mb-10 lg:-ml-6 lg:max-w-[500px] xl:max-w-[530px]"
+              className="relative z-[2] w-[88%] max-w-[440px] select-none object-contain object-bottom drop-shadow-[0_24px_50px_rgba(0,0,0,0.65)] sm:mb-[-24px] sm:w-[75%] lg:-mb-10 lg:-ml-14 lg:max-w-[480px] xl:-ml-10 xl:max-w-[515px]"
             />
 
-            {/* Signature Founder Nameplate on right edge (cleared well above WhatsApp button) */}
-            <div className="absolute bottom-6 right-0 z-[4] hidden border-l-[3px] border-[#FF6A00] pl-3.5 text-left sm:block lg:bottom-36 lg:right-2 xl:right-4">
-              <p className="text-[17px] font-bold leading-tight text-white drop-shadow-sm xl:text-[18.5px]">
+            {/* Signature Founder Nameplate on desktop right edge (sleek dark pill card, zero sleeve overlap) */}
+            <div className="absolute bottom-6 right-0 z-[4] hidden rounded-xl border border-[#FF6A00]/35 bg-[#0C0C0F]/86 px-4 py-3 text-left shadow-[0_12px_32px_-12px_rgba(0,0,0,0.75)] backdrop-blur-md sm:block lg:bottom-28 lg:right-0">
+              <div className="border-l-[3px] border-[#FF6A00] pl-3">
+                <p className="whitespace-nowrap text-[16.5px] font-bold leading-tight text-white xl:text-[18px]">
+                  {lang === 'te' ? 'డా. ప్రవీణ్ పుల్లట' : 'Dr. Praveen Pullata'}
+                </p>
+                <p className="mt-1 whitespace-nowrap text-[11.5px] font-semibold leading-snug text-[#F7B277] xl:text-[12px]">
+                  {lang === 'te'
+                    ? 'చైర్మన్ & మేనేజింగ్ డైరెక్టర్, RISE గ్రూప్'
+                    : 'Chairman & Managing Director, RISE Group'}
+                </p>
+                <p className="mt-0.5 whitespace-nowrap text-[11px] leading-snug text-white/80 xl:text-[11.5px]">
+                  {lang === 'te'
+                    ? 'వ్యవస్థాపకులు, RISE రాజకీయ పరిశోధన & విశ్లేషణ'
+                    : 'Founder, RISE Political Research & Analysis'}
+                </p>
+              </div>
+            </div>
+
+            {/* Mobile Founder Details directly beneath portrait (always visible on phones!) */}
+            <div className="relative z-[4] -mt-2 mb-3 w-full max-w-sm rounded-xl border border-[#FF6A00]/40 bg-[#121010]/90 px-4 py-3 text-center backdrop-blur-md sm:hidden">
+              <p className="text-[16.5px] font-bold leading-tight text-white">
                 {lang === 'te' ? 'డా. ప్రవీణ్ పుల్లట' : 'Dr. Praveen Pullata'}
               </p>
-              <p className="mt-1 text-[12px] font-medium text-white/75 xl:text-[12.5px]">
-                {lang === 'te' ? 'వ్యవస్థాపకులు & CMD, RISE గ్రూప్' : 'Founder & CMD, RISE Group'}
+              <p className="mt-1 text-[12px] font-semibold text-[#F7B277]">
+                {lang === 'te'
+                  ? 'చైర్మన్ & మేనేజింగ్ డైరెక్టర్, RISE గ్రూప్'
+                  : 'Chairman & Managing Director, RISE Group'}
               </p>
-              <img
-                src={`${ASSET}/07_orange_divider.svg`}
-                alt=""
-                aria-hidden="true"
-                className="mt-2.5 h-[3px] w-10"
-              />
+              <p className="mt-0.5 text-[11.5px] text-white/75">
+                {lang === 'te'
+                  ? 'వ్యవస్థాపకులు, RISE రాజకీయ పరిశోధన & విశ్లేషణ'
+                  : 'Founder, RISE Political Research & Analysis'}
+              </p>
             </div>
           </div>
         </div>
@@ -267,8 +286,8 @@ export const CinematicHero: React.FC = () => {
             </div>
           </div>
 
-          {/* Sleek Map Focus Indicators (padded clear of floating bottom-right WhatsApp button) */}
-          <div className="flex shrink-0 items-center gap-2 lg:pr-16" role="tablist" aria-label="Map focus">
+          {/* Sleek Map Focus Indicators (well clear of floating bottom-right WhatsApp button) */}
+          <div className="flex shrink-0 items-center gap-2 lg:pr-24" role="tablist" aria-label="Map focus">
             {MAP_MODES.map((m, i) => (
               <button
                 key={m.id}

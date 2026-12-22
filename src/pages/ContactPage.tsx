@@ -165,7 +165,7 @@ export const ContactPage: React.FC = () => {
                   <Lock className="h-5 w-5" />
                 </span>
                 <h2 className="mt-4 text-[20px] font-bold">
-                  {lang === 'te' ? 'కఠిన గోప్యతా నిబద్ధత' : 'Confidentiality Protocol'}
+                  {lang === 'te' ? 'ప్రైవేట్ & గోప్యమైనది' : 'Private & Confidential'}
                 </h2>
                 <p className="mt-2.5 text-[14px] leading-[1.7] text-white/80">
                   {SITE_CONFIG.disclaimer[lang]}

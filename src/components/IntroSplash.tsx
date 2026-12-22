@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FOUNDER_DATA } from '../data/blueprintData';
 
-const INTRO_STORAGE_KEY = 'rise-intro-seen-v5';
+const INTRO_STORAGE_KEY = 'rise-intro-seen-v6';
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /**
@@ -39,8 +39,8 @@ export const IntroSplash: React.FC = () => {
       return;
     }
 
-    const expandTimer = window.setTimeout(() => setExpanded(true), 460);
-    const exitTimer = window.setTimeout(() => dismiss(), 3100);
+    const expandTimer = window.setTimeout(() => setExpanded(true), 420);
+    const exitTimer = window.setTimeout(() => dismiss(), 2400);
 
     return () => {
       window.clearTimeout(expandTimer);
