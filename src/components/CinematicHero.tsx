@@ -133,14 +133,14 @@ export const CinematicHero: React.FC = () => {
               </span>
             </div>
 
-            {/* Bold Fixed Quote #1 — Exact Match to Launch Screen */}
+            {/* Bold Fixed Headline — Dr. Praveen Pullata's own statement */}
             <h1 className="mt-4 text-[36px] font-extrabold leading-[1.08] tracking-[-0.028em] text-white sm:text-[50px] lg:text-[54px] xl:text-[60px]">
               <span className="block">
-                {lang === 'te' ? 'నిజాన్ని వెలికితీసే పరిశోధన.' : 'Research That Reveals.'}
+                {lang === 'te' ? 'నాయకత్వానికి దృష్టి అవసరం.' : 'Leadership Needs Vision.'}
               </span>
               <span className="mt-1 inline-block">
                 <span className="block italic text-[#FF7A1A]">
-                  {lang === 'te' ? 'ఫలితమిచ్చే వ్యూహం.' : 'Strategy That Delivers.'}
+                  {lang === 'te' ? 'విజయానికి వ్యూహం అవసరం.' : 'Winning Needs Strategy.'}
                 </span>
                 <img
                   src={`${ASSET}/06_orange_swoosh.svg`}
@@ -151,11 +151,11 @@ export const CinematicHero: React.FC = () => {
               </span>
             </h1>
 
-            {/* Concise plain description */}
+            {/* Founder's own philosophy line from Dr. Praveen Pullata Political Dossier PDF */}
             <p className="mt-4 max-w-lg text-[15.5px] leading-[1.68] text-white/82 sm:text-[17px]">
               {lang === 'te'
-                ? 'రాజకీయ పార్టీలు, నాయకులు మరియు అభ్యర్థులు సరైన నిర్ణయాలు తీసుకునేలా క్షేత్రస్థాయి సర్వేలు, పరిశోధన మరియు ప్రచార వ్యూహాలు.'
-                : 'Data-driven research, ground surveys and strategic campaigns that help political parties, leaders and candidates make the right decisions.'}
+                ? '“ప్రజలు ముందు. అంచనాల కంటే డేటా ముందు. అభిప్రాయాల కంటే క్షేత్ర వాస్తవం ముందు. ప్రచారం కంటే పనితీరు ముందు.”'
+                : '“People first. Data before assumptions. Ground reality before perception. Performance before publicity.”'}
             </p>
 
             {/* Primary & Secondary CTAs */}
