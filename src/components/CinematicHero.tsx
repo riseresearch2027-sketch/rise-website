@@ -1,92 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { TeluguStatesMap } from './TeluguStatesMap';
 
 const ASSET = '/RISE_Hero_Asset_Pack';
 
-interface SlideMeta {
-  id: string;
-  eyebrowEn: string;
-  eyebrowTe: string;
-  line1En: string;
-  line1Te: string;
-  accentEn: string;
-  accentTe: string;
-  line3En: string;
-  line3Te: string;
-  subEn: string;
-  subTe: string;
-  mapMode: 'both' | 'ap' | 'ts' | 'glow';
-}
-
-const SLIDES: SlideMeta[] = [
-  {
-    id: 'overview',
-    eyebrowEn: 'Political Research · Strategy · Campaign Management',
-    eyebrowTe: 'రాజకీయ పరిశోధన · వ్యూహం · ప్రచార నిర్వహణ',
-    line1En: 'Turning',
-    line1Te: 'ప్రజాభిప్రాయాన్ని',
-    accentEn: 'People Insights',
-    accentTe: 'వ్యూహాత్మక శక్తిగా',
-    line3En: 'into Political Impact.',
-    line3Te: 'మార్చే సంస్థ.',
-    subEn:
-      'Data-driven research, ground surveys and strategic campaigns that help political parties, leaders and candidates make the right decisions.',
-    subTe:
-      'రాజకీయ పార్టీలు, నాయకులు మరియు అభ్యర్థులు సరైన నిర్ణయాలు తీసుకునేలా క్షేత్రస్థాయి సర్వేలు, పరిశోధన మరియు సమర్థవంతమైన ప్రచార ప్రణాళిక.',
-    mapMode: 'both',
-  },
-  {
-    id: 'ap',
-    eyebrowEn: 'Andhra Pradesh · Statewide Ground Research',
-    eyebrowTe: 'ఆంధ్రప్రదేశ్ · రాష్ట్రవ్యాప్త క్షేత్ర పరిశోధన',
-    line1En: 'Booth-Level',
-    line1Te: 'బూత్ స్థాయి',
-    accentEn: 'Andhra Pradesh',
-    accentTe: 'ఆంధ్రప్రదేశ్',
-    line3En: 'Electoral Strategy.',
-    line3Te: 'ఎన్నికల వ్యూహం.',
-    subEn:
-      'Mandal-wise research, constituency profiling, leadership performance reviews and campaign coordination across Andhra Pradesh.',
-    subTe:
-      'ఆంధ్రప్రదేశ్ అంతటా మండల స్థాయి పరిశోధన, నియోజకవర్గ విశ్లేషణ, నాయకత్వ పనితీరు సమీక్షలు మరియు ప్రచార సమన్వయం.',
-    mapMode: 'ap',
-  },
-  {
-    id: 'ts',
-    eyebrowEn: 'Telangana · Political Intelligence & Surveys',
-    eyebrowTe: 'తెలంగాణ · రాజకీయ పరిశోధన & సర్వేలు',
-    line1En: 'Deep Ground',
-    line1Te: 'లోతైన క్షేత్ర',
-    accentEn: 'Telangana',
-    accentTe: 'తెలంగాణ',
-    line3En: 'Voter Insights.',
-    line3Te: 'ఓటర్ల విశ్లేషణ.',
-    subEn:
-      'Structured opinion studies, local issue mapping and historical margin analysis tailored to Telangana constituencies.',
-    subTe:
-      'తెలంగాణ నియోజకవర్గాలకు తగ్గ ప్రజాభిప్రాయ సర్వేలు, స్థానిక సమస్యల గుర్తింపు మరియు గత ఎన్నికల ఫలితాల విశ్లేషణ.',
-    mapMode: 'ts',
-  },
-  {
-    id: 'strategy',
-    eyebrowEn: 'Research · Strategy · Execution',
-    eyebrowTe: 'పరిశోధన · వ్యూహం · అమలు',
-    line1En: 'Research That',
-    line1Te: 'నిజాన్ని వెలికితీసే',
-    accentEn: 'Reveals.',
-    accentTe: 'పరిశోధన.',
-    line3En: 'Strategy That Delivers.',
-    line3Te: 'ఫలితమిచ్చే వ్యూహం.',
-    subEn:
-      'From state trends to booth classification and war-room management — turning public sentiment into strategic leadership.',
-    subTe:
-      'రాష్ట్ర స్థాయి ధోరణుల నుండి బూత్ వర్గీకరణ మరియు వార్-రూమ్ నిర్వహణ వరకు — ప్రజాభిప్రాయాన్ని వ్యూహాత్మక నాయకత్వంగా మార్చడం.',
-    mapMode: 'glow',
-  },
+const MAP_MODES: Array<{ id: string; mode: 'both' | 'ap' | 'ts'; label: string }> = [
+  { id: 'both', mode: 'both', label: 'AP & Telangana' },
+  { id: 'ap', mode: 'ap', label: 'Andhra Pradesh' },
+  { id: 'ts', mode: 'ts', label: 'Telangana' },
 ];
 
 const STATS = [
@@ -140,12 +64,12 @@ export const CinematicHero: React.FC = () => {
   useEffect(() => {
     if (paused || reduced) return;
     const t = window.setInterval(() => {
-      setIndex((cur) => (cur + 1) % SLIDES.length);
-    }, 3600);
+      setIndex((cur) => (cur + 1) % MAP_MODES.length);
+    }, 3800);
     return () => window.clearInterval(t);
   }, [paused, reduced]);
 
-  const active = SLIDES[index];
+  const activeMap = MAP_MODES[index];
 
   return (
     <section
@@ -185,59 +109,55 @@ export const CinematicHero: React.FC = () => {
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-56 bg-[radial-gradient(ellipse_75%_90%_at_72%_100%,rgba(243,107,19,0.22)_0%,rgba(120,48,8,0.1)_48%,transparent_80%)]"
       />
 
-      {/* Crisp Separated AP & Telangana Map with Glowing Research Dots (dense Srikakulam cluster) */}
-      <TeluguStatesMap mode={active.mapMode} lang={lang} />
+      {/* Crisp Separated AP & Telangana Map with Glowing Research Dots (always bright) */}
+      <TeluguStatesMap mode={activeMap.mode} lang={lang} />
 
       {/* Main Hero Container */}
       <div className="rise-container relative z-[3] flex flex-col pt-8 sm:pt-12 lg:pt-12">
         {/* Top Row: Left Headline + Right Folded-Arms Portrait */}
         <div className="relative grid items-end gap-8 lg:min-h-[450px] lg:grid-cols-12 lg:gap-6">
-          {/* Left Copy Column */}
+          {/* Left Copy Column — Single Permanent PDF Headline & Quote */}
           <div className="relative z-10 pb-2 lg:col-span-6 lg:pb-10">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {/* Eyebrow with pack divider */}
-                <div className="flex items-center gap-3">
-                  <img
-                    src={`${ASSET}/07_orange_divider.svg`}
-                    alt=""
-                    aria-hidden="true"
-                    className="h-[3px] w-7 shrink-0"
-                  />
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/85 sm:text-[12px]">
-                    {lang === 'te' ? active.eyebrowTe : active.eyebrowEn}
-                  </span>
-                </div>
+            {/* Eyebrow with pack divider */}
+            <div className="flex items-center gap-3">
+              <img
+                src={`${ASSET}/07_orange_divider.svg`}
+                alt=""
+                aria-hidden="true"
+                className="h-[3px] w-7 shrink-0"
+              />
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/85 sm:text-[12px]">
+                {lang === 'te'
+                  ? 'రాజకీయ పరిశోధన · వ్యూహం · ప్రచార నిర్వహణ'
+                  : 'Political Research · Strategy · Campaign Management'}
+              </span>
+            </div>
 
-                {/* Bold Editorial Display Headline */}
-                <h1 className="mt-4 text-[36px] font-extrabold leading-[1.06] tracking-[-0.028em] text-white sm:text-[50px] lg:text-[54px] xl:text-[60px]">
-                  <span className="block">{lang === 'te' ? active.line1Te : active.line1En}</span>
-                  <span className="block italic text-[#FF7A1A]">
-                    {lang === 'te' ? active.accentTe : active.accentEn}
-                  </span>
-                  <span className="inline-block">
-                    <span className="block">{lang === 'te' ? active.line3Te : active.line3En}</span>
-                    <img
-                      src={`${ASSET}/06_orange_swoosh.svg`}
-                      alt=""
-                      aria-hidden="true"
-                      className="pointer-events-none -mt-1.5 block h-auto w-[190px] opacity-95 sm:w-[240px]"
-                    />
-                  </span>
-                </h1>
+            {/* Bold Fixed Headline (from PDF Blueprint) */}
+            <h1 className="mt-4 text-[36px] font-extrabold leading-[1.06] tracking-[-0.028em] text-white sm:text-[50px] lg:text-[54px] xl:text-[60px]">
+              <span className="block">{lang === 'te' ? 'రాజకీయ' : 'From'}</span>
+              <span className="block italic text-[#FF7A1A]">
+                {lang === 'te' ? 'డేటా నుండి' : 'Political Data'}
+              </span>
+              <span className="inline-block">
+                <span className="block">
+                  {lang === 'te' ? 'వ్యూహాత్మక నిర్ణయాల వరకు.' : 'to Strategic Decisions.'}
+                </span>
+                <img
+                  src={`${ASSET}/06_orange_swoosh.svg`}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none -mt-1.5 block h-auto w-[190px] opacity-95 sm:w-[240px]"
+                />
+              </span>
+            </h1>
 
-                {/* Concise Subcopy */}
-                <p className="mt-4 max-w-lg text-[15.5px] leading-[1.68] text-white/78 sm:text-[17px]">
-                  {lang === 'te' ? active.subTe : active.subEn}
-                </p>
-              </motion.div>
-            </AnimatePresence>
+            {/* Single Fixed Core Quote from Dr. Praveen Pullata Political Dossier PDF */}
+            <p className="mt-4 max-w-lg text-[15.5px] leading-[1.68] text-white/82 sm:text-[17px]">
+              {lang === 'te'
+                ? '“ప్రజలు ముందు. అంచనాల కంటే డేటా ముందు. అభిప్రాయాల కంటే క్షేత్ర వాస్తవం ముందు. ప్రచారం కంటే పనితీరు ముందు.”'
+                : '“People first. Data before assumptions. Ground reality before perception. Performance before publicity.”'}
+            </p>
 
             {/* Primary & Secondary CTAs */}
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -347,15 +267,15 @@ export const CinematicHero: React.FC = () => {
             </div>
           </div>
 
-          {/* Sleek Slide Indicators (padded clear of floating bottom-right WhatsApp button) */}
-          <div className="flex shrink-0 items-center gap-2 lg:pr-16" role="tablist" aria-label="Hero slides">
-            {SLIDES.map((s, i) => (
+          {/* Sleek Map Focus Indicators (padded clear of floating bottom-right WhatsApp button) */}
+          <div className="flex shrink-0 items-center gap-2 lg:pr-16" role="tablist" aria-label="Map focus">
+            {MAP_MODES.map((m, i) => (
               <button
-                key={s.id}
+                key={m.id}
                 type="button"
                 role="tab"
                 aria-selected={i === index}
-                aria-label={`Slide ${i + 1}`}
+                aria-label={m.label}
                 onClick={() => setIndex(i)}
                 className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
                   i === index ? 'w-6 bg-[#FF6A00]' : 'w-2 bg-white/35 hover:bg-white/65'
