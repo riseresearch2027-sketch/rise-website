@@ -66,10 +66,8 @@ const TS_DOTS = [
  *    cluster highlighting Srikakulam district.
  */
 export const TeluguStatesMap: React.FC<TeluguStatesMapProps> = ({ mode, lang }) => {
-  const tsOpacity =
-    mode === 'ts' ? 0.92 : mode === 'both' ? 0.78 : mode === 'glow' ? 0.36 : 0.24;
-  const apOpacity =
-    mode === 'ap' ? 0.95 : mode === 'both' ? 0.82 : mode === 'glow' ? 0.38 : 0.24;
+  const tsOpacity = mode === 'ap' ? 0.85 : 1;
+  const apOpacity = mode === 'ts' ? 0.85 : 1;
 
   return (
     <div
@@ -111,12 +109,12 @@ export const TeluguStatesMap: React.FC<TeluguStatesMapProps> = ({ mode, lang }) 
             strokeWidth="24"
             strokeLinejoin="round"
           />
-          {/* Glowing orange border line */}
+          {/* Glowing orange border line — always vivid */}
           <path
             d={TS_PATH}
             fill="none"
-            stroke={mode === 'ts' ? '#FF9442' : '#F36B13'}
-            strokeWidth={mode === 'ts' ? '10' : '7'}
+            stroke={mode === 'ts' ? '#FFA452' : '#FF7A1A'}
+            strokeWidth={mode === 'ts' ? '11' : '8.5'}
             strokeLinejoin="round"
             filter="url(#riseOrangeGlow)"
           />
@@ -145,12 +143,12 @@ export const TeluguStatesMap: React.FC<TeluguStatesMapProps> = ({ mode, lang }) 
             strokeWidth="20"
             strokeLinejoin="round"
           />
-          {/* Glowing orange border line */}
+          {/* Glowing orange border line — always vivid */}
           <path
             d={AP_PATH}
             fill="none"
-            stroke={mode === 'ap' ? '#FF9442' : '#F36B13'}
-            strokeWidth={mode === 'ap' ? '8' : '6'}
+            stroke={mode === 'ap' ? '#FFA452' : '#FF7A1A'}
+            strokeWidth={mode === 'ap' ? '9.5' : '7.5'}
             strokeLinejoin="round"
             filter="url(#riseOrangeGlow)"
           />
