@@ -1,17 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { FOUNDER_DATA } from '../data/blueprintData';
 
-const INTRO_STORAGE_KEY = 'rise-intro-seen-v2';
+const INTRO_STORAGE_KEY = 'rise-intro-seen-v3';
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /**
- * Clean, minimal Keka-style opening reveal using the EXACT official RISE logo:
- *  - Pure white uncluttered canvas (zero grids, zero glows).
- *  - Step 1: Exact official tilted dual nested squares (#EE3A21 red & #F78F20 amber)
- *            assemble smoothly at the center.
- *  - Step 2: The wordmark "RISE" + "RESEARCH | CONSULTING | MANAGEMENT" glides cleanly
- *            open beside the official mark in its exact header lockup position.
- *  - Step 3: Clean white veil fades & lifts effortlessly into the homepage.
+ * Clean opening reveal using the EXACT official RISE logo:
+ *  1) Official RISE logo + wordmark lockup
+ *  2) Quote: "Research That Reveals. Strategy That Delivers."
+ *  3) Dr. Praveen Pullata's details cleanly underneath
  */
 export const IntroSplash: React.FC = () => {
   const reduced = useReducedMotion();
@@ -42,7 +40,7 @@ export const IntroSplash: React.FC = () => {
     }
 
     const expandTimer = window.setTimeout(() => setExpanded(true), 460);
-    const exitTimer = window.setTimeout(() => dismiss(), 2050);
+    const exitTimer = window.setTimeout(() => dismiss(), 3100);
 
     return () => {
       window.clearTimeout(expandTimer);
@@ -58,18 +56,17 @@ export const IntroSplash: React.FC = () => {
           initial={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -28 }}
           transition={{ duration: 0.62, ease: EASE_OUT_EXPO }}
-          className="fixed inset-0 z-[2000] flex flex-col items-center justify-center bg-white"
+          className="fixed inset-0 z-[2000] flex flex-col items-center justify-center bg-white px-6"
           role="dialog"
           aria-label="RISE brand opening animation"
         >
-          {/* Official RISE Logo Lockup — pure, uncluttered center stage */}
+          {/* 1. Official RISE Logo Lockup */}
           <motion.div
             layout
             transition={{ duration: 0.58, ease: EASE_OUT_EXPO }}
-            className="flex flex-col items-center px-6"
+            className="flex flex-col items-center text-center"
           >
             <div className="flex items-start">
-              {/* Wordmark opens cleanly beside the official mark (exact left-to-right lockup) */}
               <AnimatePresence>
                 {expanded && (
                   <motion.div
@@ -106,7 +103,6 @@ export const IntroSplash: React.FC = () => {
                 aria-hidden="true"
               >
                 <g transform="rotate(-6 34 29)">
-                  {/* Lower-left official Red nested square (#EE3A21) */}
                   <motion.g
                     initial={{ scale: 0.4, opacity: 0, y: 10 }}
                     animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -117,8 +113,6 @@ export const IntroSplash: React.FC = () => {
                     <rect x="11.2" y="33.2" width="15.6" height="15.6" fill="#FFFFFF" />
                     <rect x="14.9" y="36.9" width="8.2" height="8.2" fill="#EE3A21" />
                   </motion.g>
-
-                  {/* Upper-right official Amber nested square (#F78F20) */}
                   <motion.g
                     initial={{ scale: 0.4, opacity: 0, y: -10 }}
                     animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -133,7 +127,6 @@ export const IntroSplash: React.FC = () => {
               </motion.svg>
             </div>
 
-            {/* Official Subtitle — rises cleanly beneath the lockup */}
             <div className="mt-2 h-5 overflow-hidden">
               <AnimatePresence>
                 {expanded && (
@@ -142,7 +135,7 @@ export const IntroSplash: React.FC = () => {
                     initial={{ y: 14, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.44, delay: 0.22, ease: EASE_OUT_EXPO }}
+                    transition={{ duration: 0.44, delay: 0.18, ease: EASE_OUT_EXPO }}
                     className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3C434F] select-none sm:text-[13px]"
                   >
                     Research | Consulting | Management
@@ -150,6 +143,42 @@ export const IntroSplash: React.FC = () => {
                 )}
               </AnimatePresence>
             </div>
+
+            {/* 2. Quote (4th quote chosen by client) */}
+            <AnimatePresence>
+              {expanded && (
+                <motion.div
+                  key="rise-intro-quote"
+                  initial={{ y: 18, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.52, delay: 0.34, ease: EASE_OUT_EXPO }}
+                  className="mt-8 max-w-xl border-t border-[#E6E9F0] pt-6"
+                >
+                  <p className="text-[20px] font-bold leading-snug tracking-[-0.015em] text-[#0B1D3A] sm:text-[26px]">
+                    “Research That Reveals.{' '}
+                    <span className="text-[#EE3A21]">Strategy That Delivers.</span>”
+                  </p>
+
+                  {/* 3. Dr. Praveen Pullata Details cleanly underneath */}
+                  <div className="mt-6 inline-flex items-center gap-3.5 rounded-2xl border border-[#E6E9F0] bg-[#FAF9F7] px-4 py-3 text-left shadow-xs">
+                    <img
+                      src={FOUNDER_DATA.portraitSquare}
+                      alt="Dr. Praveen Pullata"
+                      className="h-12 w-12 shrink-0 rounded-full border-2 border-white object-cover object-top shadow-sm ring-1 ring-[#DFD0B2]"
+                    />
+                    <div>
+                      <p className="text-[14.5px] font-bold leading-tight text-[#0B1D3A]">
+                        Dr. Praveen Pullata
+                      </p>
+                      <p className="mt-0.5 text-[11.5px] leading-snug text-[#5D6675]">
+                        Chairman &amp; Managing Director, RISE Group · Founder, RISE Political Research &amp; Analysis
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
 
           {/* Subtle clean Skip control */}

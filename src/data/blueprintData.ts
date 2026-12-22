@@ -209,19 +209,19 @@ export const SERVICE_MODULES: ServiceModule[] = [
       te: 'సర్వేలు & ప్రజాభిప్రాయ పరిశోధన',
     },
     shortDesc: {
-      en: 'IVRS surveys, opinion polls, ground surveys, and voter sentiment tracking.',
-      te: 'IVRS సర్వేలు, ఒపీనియన్ పోల్స్, క్షేత్రస్థాయి సర్వేలు & ఓటర్ల అభిప్రాయ ట్రాకింగ్.',
+      en: 'Opinion polls, ground surveys, and voter sentiment tracking.',
+      te: 'ఒపీనియన్ పోల్స్, క్షేత్రస్థాయి సర్వేలు & ఓటర్ల అభిప్రాయ ట్రాకింగ్.',
     },
     whatItIs: {
-      en: 'IVRS surveys, opinion surveys, ground surveys, and structured public-issue studies to understand what voters think, what issues matter most, and how public sentiment is changing.',
-      te: 'ఓటర్లు ఏమి ఆలోచిస్తున్నారు, ఏ సమస్యలు ముఖ్యమైనవి మరియు ప్రజాభిప్రాయం ఎలా మారుతుందో తెలుసుకునేందుకు IVRS సర్వేలు, ఒపీనియన్ పోల్స్ మరియు క్షేత్రస్థాయి సర్వేలు.',
+      en: 'Opinion surveys, ground surveys, and structured public-issue studies to understand what voters think, what issues matter most, and how public sentiment is changing.',
+      te: 'ఓటర్లు ఏమి ఆలోచిస్తున్నారు, ఏ సమస్యలు ముఖ్యమైనవి మరియు ప్రజాభిప్రాయం ఎలా మారుతుందో తెలుసుకునేందుకు ఒపీనియన్ పోల్స్ మరియు క్షేత్రస్థాయి సర్వేలు.',
     },
     whoItIsFor: {
       en: 'Political parties, MLAs, MPs, and candidates tracking voter mood.',
       te: 'ఓటర్ల మనోభావాన్ని తెలుసుకోవాలనుకునే పార్టీలు, ఎమ్మెల్యేలు, ఎంపీలు & అభ్యర్థులు.',
     },
     deliverables: [
-      { en: 'IVRS & ground survey reports', te: 'IVRS & క్షేత్రస్థాయి సర్వే నివేదికలు' },
+      { en: 'Opinion & ground survey reports', te: 'ఒపీనియన్ & క్షేత్రస్థాయి సర్వే నివేదికలు' },
       { en: 'Public-issue mapping', te: 'ప్రజా సమస్యల గుర్తింపు' },
       { en: 'Government satisfaction tracking', te: 'ప్రభుత్వ పనితీరు సంతృప్తి ట్రాకింగ్' },
       { en: 'Political sentiment tracking', te: 'రాజకీయ సెంటిమెంట్ ట్రాకింగ్' },
@@ -363,8 +363,8 @@ export const PROCESS_LOOP_DETAILS: {
       te: 'క్షేత్రస్థాయి ఓటర్ & నియోజకవర్గ సమాచార సేకరణ',
     },
     desc: {
-      en: 'Systematic baseline IVRS polls, face-to-face household interviews, focus groups, and historical booth-wise vote-share ingestion establish an unbiased starting point.',
-      te: 'బేస్‌లైన్ IVRS సర్వేలు, ముఖాముఖి ఇంటర్వ్యూలు, ఫోకస్ గ్రూపులు మరియు గత బూత్ స్థాయి ఓటింగ్ శాతం వివరాల సేకరణతో నిష్పాక్షిక ప్రారంభ స్థితిని నిర్మిస్తాం.',
+      en: 'Systematic baseline opinion surveys, face-to-face household interviews, focus groups, and historical booth-wise vote-share ingestion establish an unbiased starting point.',
+      te: 'బేస్‌లైన్ ప్రజాభిప్రాయ సర్వేలు, ముఖాముఖి ఇంటర్వ్యూలు, ఫోకస్ గ్రూపులు మరియు గత బూత్ స్థాయి ఓటింగ్ శాతం వివరాల సేకరణతో నిష్పాక్షిక ప్రారంభ స్థితిని నిర్మిస్తాం.',
     },
     output: { en: 'Baseline Dataset & Field Logs', te: 'బేస్‌లైన్ డేటాసెట్ & ఫీల్డ్ లాగ్స్' },
   },
@@ -458,8 +458,8 @@ export const PROCESS_STEPS: {
     step: 1,
     name: { en: 'Baseline Diagnostic', te: 'బేస్‌లైన్ డయాగ్నస్టిక్' },
     whatHappens: {
-      en: 'Constituency profiling, historical vote-share analysis, baseline IVRS and ground surveys, issue mapping.',
-      te: 'నియోజకవర్గ ప్రొఫైలింగ్, గత ఓటింగ్ శాతం విశ్లేషణ, బేస్‌లైన్ IVRS మరియు క్షేత్రస్థాయి సర్వేలు, సమస్యల మ్యాపింగ్.',
+      en: 'Constituency profiling, historical vote-share analysis, baseline opinion and ground surveys, issue mapping.',
+      te: 'నియోజకవర్గ ప్రొఫైలింగ్, గత ఓటింగ్ శాతం విశ్లేషణ, బేస్‌లైన్ అభిప్రాయ మరియు క్షేత్రస్థాయి సర్వేలు, సమస్యల మ్యాపింగ్.',
     },
     clientReceives: {
       en: 'Baseline Diagnostic Report, Constituency Health Assessment, Priority Action List.',
@@ -698,8 +698,8 @@ export const FIVE_LENSES: {
     num: '05',
     title: { en: 'Polling', te: 'పోలింగ్' },
     desc: {
-      en: 'IVRS surveys, ground opinion surveys, focus groups, and sentiment tracking to read voter mood clearly.',
-      te: 'IVRS సర్వేలు, క్షేత్ర స్థాయి అభిప్రాయ సేకరణ, ఫోకస్ గ్రూపులు మరియు సెంటిమెంట్ ట్రాకింగ్.',
+      en: 'Opinion surveys, ground surveys, focus groups, and sentiment tracking to read voter mood clearly.',
+      te: 'అభిప్రాయ సర్వేలు, క్షేత్ర స్థాయి సర్వేలు, ఫోకస్ గ్రూపులు మరియు సెంటిమెంట్ ట్రాకింగ్.',
     },
   },
 ];
@@ -994,8 +994,8 @@ export const OFFICIAL_FAQS: { q: BiText; a: BiText }[] = [
   {
     q: { en: 'What kind of work does RISE do?', te: 'RISE ఏ రకమైన పనులు చేస్తుంది?' },
     a: {
-      en: 'Political research, IVRS and ground surveys, constituency profiling, MLA/MP performance reports, opposition analysis, campaign planning, and election war-room management.',
-      te: 'రాజకీయ పరిశోధన, IVRS & క్షేత్రస్థాయి సర్వేలు, నియోజకవర్గ ప్రొఫైలింగ్, ఎమ్మెల్యే/ఎంపీ పనితీరు నివేదికలు, ప్రతిపక్ష విశ్లేషణ, ప్రచార ప్రణాళిక మరియు వార్-రూమ్ నిర్వహణ.',
+      en: 'Political research, opinion and ground surveys, constituency profiling, MLA/MP performance reports, opposition analysis, campaign planning, and election war-room management.',
+      te: 'రాజకీయ పరిశోధన, అభిప్రాయ & క్షేత్రస్థాయి సర్వేలు, నియోజకవర్గ ప్రొఫైలింగ్, ఎమ్మెల్యే/ఎంపీ పనితీరు నివేదికలు, ప్రతిపక్ష విశ్లేషణ, ప్రచార ప్రణాళిక మరియు వార్-రూమ్ నిర్వహణ.',
     },
   },
   {
@@ -1763,7 +1763,7 @@ export const WHO_WE_SERVE: AudienceCard[] = [
       te: 'వాస్తవ ఓటర్ల అభిప్రాయం ఆధారంగా క్షేత్రస్థాయి పరిశోధన, సర్వేలు మరియు ప్రచార ప్రణాళిక.',
     },
     points: [
-      { en: 'IVRS, opinion & ground surveys', te: 'IVRS, ఒపీనియన్ & క్షేత్రస్థాయి సర్వేలు' },
+      { en: 'Opinion & ground surveys', te: 'ఒపీనియన్ & క్షేత్రస్థాయి సర్వేలు' },
       { en: 'Public-issue mapping & opposition analysis', te: 'ప్రజా సమస్యల గుర్తింపు & ప్రతిపక్ష విశ్లేషణ' },
       { en: 'Election war-room design & monitoring', te: 'ఎన్నికల వార్-రూమ్ రూపకల్పన & పర్యవేక్షణ' },
     ],
@@ -2017,8 +2017,8 @@ export const FIELD_QA_STEPS: {
     step: '02',
     title: { en: 'Ground Interviews', te: 'క్షేత్రస్థాయి ఇంటర్వ్యూలు' },
     detail: {
-      en: 'Direct IVRS and face-to-face surveys with voters on the ground.',
-      te: 'ఓటర్లతో నేరుగా IVRS మరియు ముఖాముఖి సర్వేలు.',
+      en: 'Direct opinion and face-to-face surveys with voters on the ground.',
+      te: 'ఓటర్లతో నేరుగా అభిప్రాయ మరియు ముఖాముఖి సర్వేలు.',
     },
   },
   {
@@ -2072,19 +2072,19 @@ export const METHODOLOGY_PILLARS: {
     },
   },
   {
-    id: 'ivrs-tracking',
-    tag: 'IVRS · FEEDBACK',
+    id: 'sentiment-tracking',
+    tag: 'SURVEYS · FEEDBACK',
     title: {
-      en: 'IVRS & Sentiment Tracking',
-      te: 'IVRS & ప్రజాభిప్రాయ ట్రాకింగ్',
+      en: 'Opinion & Sentiment Tracking',
+      te: 'ప్రజాభిప్రాయ & సెంటిమెంట్ ట్రాకింగ్',
     },
     whyItMatters: {
       en: 'Helps measure mood shifts quickly across an entire constituency.',
       te: 'నియోజకవర్గవ్యాప్తంగా ప్రజల ఆలోచనల్లో మార్పులను వేగంగా గుర్తిస్తుంది.',
     },
     howItWorks: {
-      en: 'Structured IVRS surveys track public opinion on local issues, leaders, and campaign messages at regular intervals.',
-      te: 'స్థానిక సమస్యలు, నాయకులు మరియు ప్రచార సందేశాలపై నిర్ణీత వ్యవధిలో IVRS సర్వేలు నిర్వహిస్తాం.',
+      en: 'Structured opinion surveys track public mood on local issues, leaders, and campaign messages at regular intervals.',
+      te: 'స్థానిక సమస్యలు, నాయకులు మరియు ప్రచార సందేశాలపై నిర్ణీత వ్యవధిలో ప్రజాభిప్రాయ సర్వేలు నిర్వహిస్తాం.',
     },
   },
   {
@@ -2231,7 +2231,7 @@ export const COMMAND_DIVISIONS: {
   {
     code: '02',
     title: { en: 'Field Research', te: 'క్షేత్రస్థాయి పరిశోధన' },
-    role: { en: 'IVRS surveys, ground checks & feedback', te: 'IVRS సర్వేలు, క్షేత్ర తనిఖీలు & ఫీడ్‌బ్యాక్' },
+    role: { en: 'Opinion surveys, ground checks & feedback', te: 'ప్రజాభిప్రాయ సర్వేలు, క్షేత్ర తనిఖీలు & ఫీడ్‌బ్యాక్' },
   },
   {
     code: '03',
@@ -2328,7 +2328,7 @@ export const EVIDENCE_PACK_ANNEXURES: {
 }[] = [
   { code: 'A', title: { en: 'Firm & Leadership Brief', te: 'సంస్థ & నాయకత్వ పరిచయం' }, desc: { en: 'Corporate profile, credentials & non-partisan mandate.', te: 'కార్పొరేట్ వివరాలు, అనుభవం & స్వతంత్ర నిబద్ధత.' } },
   { code: 'B', title: { en: '5-Tier Intelligence Stack', te: '5-స్థాయి నిఘా నిర్మాణం' }, desc: { en: 'State, PC, AC, mandal/booth & sentiment data layers.', te: 'రాష్ట్రం నుండి బూత్ స్థాయి వరకు డేటా లేయర్లు.' } },
-  { code: 'C', title: { en: 'Survey & Field Process', te: 'సర్వే & క్షేత్ర విధానం' }, desc: { en: 'How IVRS and ground surveys are planned and checked.', te: 'IVRS మరియు క్షేత్ర సర్వేల ప్రణాళిక & తనిఖీ విధానం.' } },
+  { code: 'C', title: { en: 'Survey & Field Process', te: 'సర్వే & క్షేత్ర విధానం' }, desc: { en: 'How opinion and ground surveys are planned and checked.', te: 'అభిప్రాయ మరియు క్షేత్ర సర్వేల ప్రణాళిక & తనిఖీ విధానం.' } },
   { code: 'D', title: { en: 'Redacted Sample Reports', te: 'నమూనా నివేదిక ఫార్మాట్లు' }, desc: { en: 'Anonymized MLA, MP & constituency report excerpts.', te: 'అజ్ఞాత ఎమ్మెల్యే, ఎంపీ & నియోజకవర్గ నివేదిక నమూనాలు.' } },
   { code: 'E', title: { en: 'ECI Benchmark & Case Notes', te: 'ECI బెంచ్‌మార్క్ & కేస్ నోట్స్' }, desc: { en: 'Documented results cross-checked against public filings.', te: 'పబ్లిక్ రికార్డులతో పోల్చిన ఫలితాల వివరాలు.' } },
   { code: 'F', title: { en: 'War-Room Operations Pack', te: 'వార్-రూమ్ కార్యకలాప ప్యాక్' }, desc: { en: 'Daily/weekly/monthly cadence & 5-division structure.', te: 'రోజువారీ/వారపు/నెలవారీ షెడ్యూల్ & 5 విభాగాలు.' } },
@@ -2528,6 +2528,10 @@ export const RISE_OFFICIAL_IDENTITY = {
   signatureQuote: {
     en: 'Leadership Needs Vision. Winning Needs Strategy.',
     te: 'నాయకత్వానికి దృష్టి అవసరం. విజయానికి వ్యూహం అవసరం.',
+  },
+  secondaryQuote: {
+    en: 'Research That Reveals. Strategy That Delivers.',
+    te: 'నిజాన్ని వెలికితీసే పరిశోధన. ఫలితమిచ్చే వ్యూహం.',
   },
   tagline: {
     en: 'RISE Strategy — Turning Public Sentiment into Strategic Leadership.',

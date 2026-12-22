@@ -26,8 +26,8 @@ const HERO_SLIDES: HeroSlide[] = [
     src: '/images/services/public-opinion.jpg',
     tagEn: 'Political Research',
     tagTe: 'రాజకీయ పరిశోధన',
-    titleEn: 'IVRS & Ground Opinion Surveys',
-    titleTe: 'IVRS & క్షేత్ర స్థాయి ప్రజాభిప్రాయ సర్వేలు',
+    titleEn: 'Ground Opinion Surveys & Research',
+    titleTe: 'క్షేత్ర స్థాయి ప్రజాభిప్రాయ సర్వేలు & పరిశోధన',
   },
   {
     src: '/images/services/constituency-gis.jpg',

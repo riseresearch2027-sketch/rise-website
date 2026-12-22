@@ -123,27 +123,27 @@ export const HomePage: React.FC = () => {
                 </div>
               </ScrollReveal>
 
-              <h1 className="mt-5 text-[38px] font-extrabold leading-[1.06] tracking-[-0.032em] text-[#0B1D3A] sm:text-[50px] xl:text-[56px]">
+              <h1 className="mt-5 text-[30px] font-extrabold leading-[1.12] tracking-[-0.028em] text-[#0B1D3A] sm:text-[40px] xl:text-[44px]">
                 <MaskReveal onMount delay={0.05}>
-                  {lang === 'te' ? 'క్షేత్ర సర్వేలు.' : 'Ground Surveys.'}
+                  {lang === 'te' ? 'క్షేత్ర సర్వేలు,' : 'Ground Surveys,'}
                 </MaskReveal>
-                <MaskReveal
-                  onMount
-                  delay={0.12}
-                  className="bg-gradient-to-r from-[#EE3A21] to-[#F78F20] bg-clip-text text-transparent"
-                >
-                  {lang === 'te' ? 'ఎన్నికల వ్యూహం.' : 'Election Strategy.'}
+                <MaskReveal onMount delay={0.12} className="text-[#EE3A21]">
+                  {lang === 'te'
+                    ? 'రియల్-టైమ్ వ్యూహాలు, ప్రచారాలు,'
+                    : 'Real-Time Strategies, Campaigns,'}
                 </MaskReveal>
                 <MaskReveal onMount delay={0.19}>
-                  {lang === 'te' ? 'ఖచ్చితమైన నిర్ణయాలు.' : 'Clear Decisions.'}
+                  {lang === 'te'
+                    ? 'రాజకీయ అంతర్దృష్టులు, స్పష్టమైన డేటా & నిర్ణయాలు.'
+                    : 'Political Insights, Clear Data & Decisions.'}
                 </MaskReveal>
               </h1>
 
               <ScrollReveal onMount delay={0.24} y={14}>
                 <p className="mt-5 max-w-lg text-[16px] leading-[1.7] text-[#3C434F] sm:text-[17.5px]">
                   {lang === 'te'
-                    ? 'రాజకీయ పార్టీలు, ఎమ్మెల్యేలు, ఎంపీలు మరియు అభ్యర్థుల కోసం IVRS & క్షేత్ర సర్వేలు, బూత్ స్థాయి విశ్లేషణ, పనితీరు నివేదికలు మరియు ఎన్నికల వార్-రూమ్ మద్దతు.'
-                    : 'We help political parties, MLAs, MPs, and candidates understand voters through IVRS & ground surveys, booth-level research, and clear campaign planning.'}
+                    ? 'రాజకీయ పార్టీలు, ఎమ్మెల్యేలు, ఎంపీలు మరియు అభ్యర్థుల కోసం క్షేత్రస్థాయి సర్వేలు, బూత్ స్థాయి విశ్లేషణ, పనితీరు నివేదికలు మరియు ఎన్నికల వార్-రూమ్ మద్దతు.'
+                    : 'We help political parties, MLAs, MPs, and candidates understand voters through ground surveys, booth-level research, and clear campaign planning.'}
                 </p>
               </ScrollReveal>
 
@@ -351,16 +351,13 @@ export const HomePage: React.FC = () => {
                   tone="dark"
                   className="rise-navy-grid rounded-2xl border border-[#1F3B68] bg-[#0B1D3A] p-8 text-white shadow-xl sm:p-10"
                 >
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
-                    {pick(RISE_OFFICIAL_IDENTITY.fullTitle, lang)}
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#CFA962]">
+                    RISE
                   </p>
                   <ScrollWordReveal
-                    text={`“${pick(RISE_OFFICIAL_IDENTITY.signatureQuote, lang)}”`}
+                    text={`“${pick(RISE_OFFICIAL_IDENTITY.secondaryQuote, lang)}”`}
                     className="mt-4 text-[22px] font-semibold leading-[1.45] text-white sm:text-[27px]"
                   />
-                  <p className="mt-3 text-[14px] font-medium text-[#E3CFA4]">
-                    {pick(RISE_OFFICIAL_IDENTITY.tagline, lang)}
-                  </p>
                   <ScrollRuleDraw tone="light" className="my-6" />
                   <div className="flex items-center gap-4">
                     <img
