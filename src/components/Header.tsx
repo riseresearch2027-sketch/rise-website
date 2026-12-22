@@ -51,13 +51,13 @@ export const Header: React.FC = () => {
 
   const navLinkCls = (active: boolean) =>
     `relative inline-flex items-center gap-1 py-2 text-[13.5px] font-semibold transition-colors whitespace-nowrap ${
-      active ? 'text-[#0B1D3A]' : 'text-[#3C434F] hover:text-[#0B1D3A]'
+      active ? 'text-white' : 'text-white/75 hover:text-white'
     }`;
 
   return (
     <header ref={headerRef} className="sticky top-0 z-40 w-full">
       {/* Top Executive Utility Strip */}
-      <div className="border-b border-white/10 bg-[#071326] text-white">
+      <div className="border-b border-white/10 bg-[#07090C] text-white">
         <div className="rise-container flex h-9 items-center justify-between gap-4">
           <p className="truncate text-[11px] font-medium tracking-[0.02em] text-[#E3CFA4]">
             {t.topBarTagline}
@@ -164,10 +164,10 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Navigation Bar */}
+      {/* Main Navigation Bar — Sleek Dark Obsidian matching Hero */}
       <div
-        className={`border-b bg-white/97 backdrop-blur-md transition-shadow duration-200 ${
-          scrolled ? 'border-[#D8DEE8] shadow-[0_6px_24px_-12px_rgba(11,29,58,0.16)]' : 'border-[#E2E5EC]'
+        className={`border-b bg-[#0C0F14]/96 backdrop-blur-md transition-shadow duration-200 ${
+          scrolled ? 'border-white/12 shadow-[0_10px_28px_-12px_rgba(0,0,0,0.65)]' : 'border-white/8'
         }`}
       >
         <div className="rise-container flex h-[68px] items-center justify-between gap-4">
@@ -175,9 +175,9 @@ export const Header: React.FC = () => {
           <Link
             to={localePath('/')}
             aria-label="RISE Home"
-            className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1D3A]"
+            className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF6A00]"
           >
-            <RiseLogo size="sm" tone="dark" />
+            <RiseLogo size="sm" tone="brand-dark" />
           </Link>
 
           {/* Desktop Navigation — Clean Single Row (No Dropdowns) */}
@@ -185,66 +185,61 @@ export const Header: React.FC = () => {
             <Link to={localePath('/')} className={navLinkCls(isActive('/'))}>
               {t.nav.home}
               {isActive('/') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
+                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
               )}
             </Link>
 
             <Link to={localePath('/about')} className={navLinkCls(isActive('/about'))}>
               {t.nav.about}
               {isActive('/about') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
+                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
               )}
             </Link>
 
-            <Link
-              to={localePath('/services')}
-              className={`relative inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-[13.5px] font-bold transition-colors whitespace-nowrap ${
-                isActive('/services')
-                  ? 'border-[#0B1D3A] bg-[#0B1D3A] text-white'
-                  : 'border-[#DFD0B2] bg-[#FAF7F0] text-[#0B1D3A] hover:border-[#B8924A] hover:bg-[#F5EFE3]'
-              }`}
-            >
-              <span className={`h-1.5 w-1.5 rounded-full ${isActive('/services') ? 'bg-[#CFA962]' : 'bg-[#B8924A]'}`} />
-              <span>{t.nav.services}</span>
+            <Link to={localePath('/services')} className={navLinkCls(isActive('/services'))}>
+              {t.nav.services}
+              {isActive('/services') && (
+                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
+              )}
             </Link>
 
             <Link to={localePath('/track-record')} className={navLinkCls(isActive('/track-record'))}>
               {t.nav.trackRecord}
               {isActive('/track-record') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
+                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
               )}
             </Link>
 
             <Link to={localePath('/verification')} className={navLinkCls(isActive('/verification'))}>
               {t.nav.verification}
               {isActive('/verification') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
+                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
               )}
             </Link>
 
             <Link to={localePath('/insights')} className={navLinkCls(isActive('/insights'))}>
               {t.nav.insights}
               {isActive('/insights') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
+                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
               )}
             </Link>
 
             <Link to={localePath('/contact')} className={navLinkCls(isActive('/contact'))}>
               {t.nav.contact}
               {isActive('/contact') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#B8924A]" />
+                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
               )}
             </Link>
           </nav>
 
-          {/* Right Actions: Persistent Request Briefing CTA + Mobile Menu Toggle */}
+          {/* Right Actions: Persistent Orange CTA + Mobile Menu Toggle */}
           <div className="flex shrink-0 items-center gap-2.5">
             <Link
               to={localePath('/contact')}
-              className="inline-flex items-center gap-1.5 rounded-[7px] bg-[#0B1D3A] px-3.5 py-2 text-[12.5px] font-semibold text-white shadow-sm transition-colors hover:bg-[#142C52] sm:px-4 sm:py-2.5 sm:text-[13px]"
+              className="inline-flex items-center gap-1.5 rounded-[8px] bg-gradient-to-r from-[#FF6A00] to-[#F36B13] px-3.5 py-2 text-[12.5px] font-bold text-white shadow-[0_8px_22px_-8px_rgba(255,106,0,0.55)] transition-all hover:brightness-110 sm:px-4 sm:py-2.5 sm:text-[13px]"
             >
               <span>{t.nav.requestBriefing}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#CFA962]" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-white" />
             </Link>
 
             <button
@@ -252,30 +247,30 @@ export const Header: React.FC = () => {
               onClick={() => setMobileOpen((o) => !o)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#D8DEE8] text-[#0B1D3A] lg:hidden"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/20 text-white lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Drawer (scrollable with safe iOS Safari bottom clearance) */}
+        {/* Mobile Drawer (dark obsidian matching header, safe iOS Safari bottom clearance) */}
         {mobileOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="max-h-[calc(100dvh-104px)] overflow-y-auto border-t border-[#E2E5EC] bg-white px-5 pb-28 pt-4 shadow-lg lg:hidden"
+            className="max-h-[calc(100dvh-104px)] overflow-y-auto border-t border-white/10 bg-[#0C0F14] px-5 pb-28 pt-4 shadow-2xl lg:hidden"
           >
             <div className="space-y-1">
               <Link
                 to={localePath('/')}
-                className="block rounded-lg px-3 py-2.5 text-[14.5px] font-semibold text-[#0B1D3A] hover:bg-[#F7F6F3]"
+                className="block rounded-lg px-3 py-2.5 text-[14.5px] font-semibold text-white hover:bg-white/10"
               >
                 {t.nav.home}
               </Link>
 
               <Link
                 to={localePath('/about')}
-                className="block rounded-lg px-3 py-2.5 text-[14.5px] font-semibold text-[#0B1D3A] hover:bg-[#F7F6F3]"
+                className="block rounded-lg px-3 py-2.5 text-[14.5px] font-semibold text-white/85 hover:bg-white/10 hover:text-white"
               >
                 {t.nav.about}
               </Link>
@@ -283,7 +278,7 @@ export const Header: React.FC = () => {
               {SITE_FLAGS.showTeam && (
                 <Link
                   to={localePath('/team')}
-                  className="block rounded-lg px-3 py-2 text-[14px] font-medium text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]"
+                  className="block rounded-lg px-3 py-2 text-[14px] font-medium text-white/75 hover:bg-white/10 hover:text-white"
                 >
                   {t.nav.team}
                 </Link>
@@ -291,13 +286,13 @@ export const Header: React.FC = () => {
 
               <Link
                 to={localePath('/services')}
-                className="my-1 flex items-center justify-between rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] px-3.5 py-3 text-[14.5px] font-bold text-[#0B1D3A] shadow-xs hover:border-[#B8924A]"
+                className="my-1 flex items-center justify-between rounded-xl border border-[#FF6A00]/35 bg-[#FF6A00]/10 px-3.5 py-3 text-[14.5px] font-bold text-white hover:border-[#FF6A00]"
               >
                 <span className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#B8924A]" />
+                  <span className="h-2 w-2 rounded-full bg-[#FF6A00]" />
                   {t.nav.services}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#0B1D3A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#E5CB92]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FF6A00] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                   06
                   <ArrowRight className="h-3 w-3" />
                 </span>
@@ -305,13 +300,13 @@ export const Header: React.FC = () => {
 
               <Link
                 to={localePath('/track-record')}
-                className="my-1 flex items-center justify-between rounded-xl border border-[#DFD0B2] bg-[#FAF7F0] px-3.5 py-3 text-[14.5px] font-bold text-[#0B1D3A] shadow-xs hover:border-[#B8924A]"
+                className="my-1 flex items-center justify-between rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-3 text-[14.5px] font-bold text-white hover:border-[#FF6A00]/60"
               >
                 <span className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#B8924A]" />
+                  <span className="h-2 w-2 rounded-full bg-[#F78F20]" />
                   {t.nav.trackRecord}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#0B1D3A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#E5CB92]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#F78F20]">
                   2023–24
                   <ArrowRight className="h-3 w-3" />
                 </span>
@@ -319,21 +314,21 @@ export const Header: React.FC = () => {
 
               <Link
                 to={localePath('/verification')}
-                className="block rounded-lg px-3 py-2 text-[14px] font-medium text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]"
+                className="block rounded-lg px-3 py-2 text-[14px] font-medium text-white/80 hover:bg-white/10 hover:text-white"
               >
                 {t.nav.verification}
               </Link>
 
               <Link
                 to={localePath('/insights')}
-                className="block rounded-lg px-3 py-2 text-[14px] font-medium text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]"
+                className="block rounded-lg px-3 py-2 text-[14px] font-medium text-white/80 hover:bg-white/10 hover:text-white"
               >
                 {t.nav.insights}
               </Link>
 
               <Link
                 to={localePath('/media')}
-                className="block rounded-lg px-3 py-2 text-[14px] font-medium text-[#3C434F] hover:bg-[#F7F6F3] hover:text-[#0B1D3A]"
+                className="block rounded-lg px-3 py-2 text-[14px] font-medium text-white/80 hover:bg-white/10 hover:text-white"
               >
                 {t.nav.media}
               </Link>
@@ -341,10 +336,10 @@ export const Header: React.FC = () => {
               <div className="pt-4">
                 <Link
                   to={localePath('/contact')}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B1D3A] px-4 py-3 text-[14px] font-semibold text-white"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#FF6A00] to-[#F36B13] px-4 py-3 text-[14px] font-bold text-white"
                 >
                   <span>{t.nav.requestBriefingFull}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#CFA962]" />
+                  <ArrowUpRight className="h-4 w-4 text-white" />
                 </Link>
               </div>
             </div>

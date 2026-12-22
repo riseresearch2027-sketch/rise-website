@@ -4,7 +4,7 @@ interface RiseLogoProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg';
   showTagline?: boolean;
-  tone?: 'dark' | 'light';
+  tone?: 'dark' | 'light' | 'brand-dark';
 }
 
 /**
@@ -12,13 +12,13 @@ interface RiseLogoProps {
  * Uses the exact client-supplied mark colors on light surfaces and
  * crisp metallic gold / white option when placed on deep navy headers/footers.
  */
-export const RiseMark: React.FC<{ className?: string; tone?: 'dark' | 'light' }> = ({
+export const RiseMark: React.FC<{ className?: string; tone?: 'dark' | 'light' | 'brand-dark' }> = ({
   className = 'w-11 h-9',
   tone = 'dark',
 }) => {
   const lower = tone === 'light' ? '#CFA962' : '#EE3A21';
   const upper = tone === 'light' ? '#E5CB92' : '#F78F20';
-  const cut = tone === 'light' ? '#0B1D3A' : '#FFFFFF';
+  const cut = tone === 'light' ? '#0B1D3A' : tone === 'brand-dark' ? '#0C0F14' : '#FFFFFF';
 
   return (
     <svg
@@ -85,7 +85,12 @@ export const RiseLogo: React.FC<RiseLogoProps> = ({
   }[size];
 
   const textColor = tone === 'dark' ? 'text-[#0B1D3A]' : 'text-white';
-  const taglineColor = tone === 'dark' ? 'text-[#3C434F]' : 'text-[#E3CFA4]';
+  const taglineColor =
+    tone === 'dark'
+      ? 'text-[#3C434F]'
+      : tone === 'brand-dark'
+      ? 'text-white/75'
+      : 'text-[#E3CFA4]';
 
   return (
     <span className={`inline-flex flex-col leading-none select-none ${className}`}>

@@ -53,10 +53,10 @@ const MobileBriefingBar: React.FC = () => {
   if (pathname.endsWith('/contact')) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#CFA962]/40 bg-[#0B1D3A]/96 px-4 py-2.5 backdrop-blur-md lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#FF6A00]/35 bg-[#0C0F14]/96 px-4 py-2.5 backdrop-blur-md lg:hidden">
       <Link
         to={localePath('/contact')}
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B8924A] px-4 py-2.5 text-[13.5px] font-bold text-[#081428]"
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#FF6A00] to-[#F36B13] px-4 py-2.5 text-[13.5px] font-bold text-white shadow-md"
       >
         <span>{t.nav.requestBriefingFull}</span>
         <ArrowUpRight className="h-4 w-4" />

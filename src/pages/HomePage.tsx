@@ -1,6 +1,5 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,7 +18,7 @@ import {
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
 import { VerificationPill } from '../components/VerificationPill';
 import { RiseWatermark } from '../components/RiseLogo';
-import { HeroImageSlider } from '../components/HeroImageSlider';
+import { CinematicHero } from '../components/CinematicHero';
 import {
   AnimatedMetric,
   ClipReveal,
@@ -57,138 +56,10 @@ export const HomePage: React.FC = () => {
   const { lang, localePath } = useLanguage();
   const featuredAwards = [AWARDS_GALLERY[0], AWARDS_GALLERY[2], AWARDS_GALLERY[3]];
 
-  // Multi-plane continuous scroll choreography inside the Hero
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress: heroProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const heroCopyY = useTransform(heroProgress, [0, 1], [0, -34]);
-  const heroCopyOpacity = useTransform(heroProgress, [0, 0.85], [1, 0.65]);
-  const heroPortraitY = useTransform(heroProgress, [0, 1], [0, 22]);
-  const heroPortraitScale = useTransform(heroProgress, [0, 1], [1, 1.025]);
-  const heroGlowX = useTransform(heroProgress, [0, 1], [0, -45]);
-  const heroGlowY = useTransform(heroProgress, [0, 1], [0, 52]);
-
   return (
     <div className="bg-white">
-      {/* 1. HERO — High-Impact Political Survey & Election Strategy Showcase */}
-      <section
-        ref={heroRef}
-        className="relative overflow-hidden border-b border-[#E2E6EE] bg-white text-[#0B1D3A]"
-      >
-        {/* Subtle warm ambient brand glow echoing official RISE Red/Amber logo */}
-        <motion.div
-          aria-hidden="true"
-          style={{ x: heroGlowX, y: heroGlowY }}
-          className="pointer-events-none absolute -top-36 right-[2%] h-[500px] w-[500px] rounded-full bg-[#F78F20]/11 blur-[120px] will-change-transform"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-[-8%] h-[380px] w-[380px] rounded-full bg-[#EE3A21]/[0.06] blur-[110px]"
-        />
-        {/* Clean survey-grid background texture */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.42]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(11,29,58,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,29,58,0.035) 1px, transparent 1px)',
-            backgroundSize: '44px 44px',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_22%_40%,white_0%,rgba(255,255,255,0.88)_45%,transparent_82%)]"
-        />
-
-        <div className="rise-container relative pb-10 pt-8 sm:pb-12 sm:pt-12 lg:pb-12 lg:pt-10">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left Copy Column — Bold Survey Authority */}
-            <motion.div
-              style={{ y: heroCopyY, opacity: heroCopyOpacity }}
-              className="relative z-10 will-change-transform lg:col-span-5"
-            >
-              <ScrollReveal onMount y={10}>
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-[#F78F20]/35 bg-[#FFF8F1] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#B43B0E] shadow-xs">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#EE3A21] opacity-65" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#EE3A21]" />
-                  </span>
-                  <span>
-                    {lang === 'te'
-                      ? 'AP · TS · TN · KA · ఢిల్లీ · మహారాష్ట్ర'
-                      : 'AP · TS · TN · KA · Delhi · Maharashtra'}
-                  </span>
-                </div>
-              </ScrollReveal>
-
-              <h1 className="mt-5 text-[30px] font-extrabold leading-[1.12] tracking-[-0.028em] text-[#0B1D3A] sm:text-[40px] xl:text-[44px]">
-                <MaskReveal onMount delay={0.05}>
-                  {lang === 'te' ? 'క్షేత్ర సర్వేలు,' : 'Ground Surveys,'}
-                </MaskReveal>
-                <MaskReveal onMount delay={0.12} className="text-[#EE3A21]">
-                  {lang === 'te'
-                    ? 'రియల్-టైమ్ వ్యూహాలు, ప్రచారాలు,'
-                    : 'Real-Time Strategies, Campaigns,'}
-                </MaskReveal>
-                <MaskReveal onMount delay={0.19}>
-                  {lang === 'te'
-                    ? 'రాజకీయ అంతర్దృష్టులు, స్పష్టమైన డేటా & నిర్ణయాలు.'
-                    : 'Political Insights, Clear Data & Decisions.'}
-                </MaskReveal>
-              </h1>
-
-              <ScrollReveal onMount delay={0.24} y={14}>
-                <p className="mt-5 max-w-lg text-[16px] leading-[1.7] text-[#3C434F] sm:text-[17.5px]">
-                  {lang === 'te'
-                    ? 'రాజకీయ పార్టీలు, ఎమ్మెల్యేలు, ఎంపీలు మరియు అభ్యర్థుల కోసం క్షేత్రస్థాయి సర్వేలు, బూత్ స్థాయి విశ్లేషణ, పనితీరు నివేదికలు మరియు ఎన్నికల వార్-రూమ్ మద్దతు.'
-                    : 'We help political parties, MLAs, MPs, and candidates understand voters through ground surveys, booth-level research, and clear campaign planning.'}
-                </p>
-              </ScrollReveal>
-
-              <ScrollReveal onMount delay={0.3} y={14}>
-                <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                  <Link
-                    to={localePath('/contact')}
-                    className="inline-flex items-center gap-2 rounded-[10px] bg-[#0B1D3A] px-6 py-3.5 text-[14.5px] font-bold text-white shadow-[0_14px_30px_-10px_rgba(11,29,58,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#142C52]"
-                  >
-                    <span>{lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#F78F20]" />
-                  </Link>
-                  <Link
-                    to={localePath('/track-record')}
-                    className="inline-flex items-center gap-2 rounded-[10px] border border-[#D5DBE6] bg-white px-6 py-3.5 text-[14.5px] font-semibold text-[#0B1D3A] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#EE3A21]/60 hover:bg-[#FFF9F6]"
-                  >
-                    <span>{lang === 'te' ? 'ఫలితాలు చూడండి' : 'View Track Record'}</span>
-                    <ArrowRight className="h-4 w-4 text-[#EE3A21]" />
-                  </Link>
-                </div>
-              </ScrollReveal>
-
-              {/* Compact Philosophy Line from Dossier */}
-              <ScrollReveal onMount delay={0.36} y={10}>
-                <p className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] font-semibold text-[#5D6675]">
-                  <span className="h-[2px] w-6 rounded-full bg-gradient-to-r from-[#EE3A21] to-[#F78F20]" />
-                  <span>{pick(RISE_OFFICIAL_IDENTITY.pillarsLine, lang)}</span>
-                </p>
-              </ScrollReveal>
-            </motion.div>
-
-            {/* Right Visual Column — Larger Auto-Scrolling 6-Image Story Slider */}
-            <div className="relative lg:col-span-7">
-              <motion.div
-                style={{ y: heroPortraitY, scale: heroPortraitScale }}
-                className="relative origin-center will-change-transform"
-              >
-                <ScrollReveal onMount delay={0.14} y={16}>
-                  <HeroImageSlider />
-                </ScrollReveal>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. HERO — Cinematic Dark Obsidian Hero using official RISE_Hero_Asset_Pack */}
+      <CinematicHero />
 
       {/* 1B. WHO WE SERVE — Clear Entry Points for Parties, MLAs/MPs & Aspirants */}
       <section className="border-b border-[#DFD0B2] bg-[#F7F6F3] py-14 lg:py-16">
