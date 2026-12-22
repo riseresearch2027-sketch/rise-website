@@ -133,7 +133,7 @@ export const CinematicHero: React.FC = () => {
               </span>
             </div>
 
-            {/* Bold Fixed Headline — Dr. Praveen Pullata's own statement */}
+            {/* Bold Fixed Headline — exact client statement */}
             <h1 className="mt-4 text-[36px] font-extrabold leading-[1.08] tracking-[-0.028em] text-white sm:text-[50px] lg:text-[54px] xl:text-[60px]">
               <span className="block">
                 {lang === 'te' ? 'నాయకత్వానికి దృష్టి అవసరం.' : 'Leadership Needs Vision.'}
@@ -151,12 +151,17 @@ export const CinematicHero: React.FC = () => {
               </span>
             </h1>
 
-            {/* Founder's own philosophy line from Dr. Praveen Pullata Political Dossier PDF */}
-            <p className="mt-4 max-w-lg text-[15.5px] leading-[1.68] text-white/82 sm:text-[17px]">
-              {lang === 'te'
-                ? '“ప్రజలు ముందు. అంచనాల కంటే డేటా ముందు. అభిప్రాయాల కంటే క్షేత్ర వాస్తవం ముందు. ప్రచారం కంటే పనితీరు ముందు.”'
-                : '“People first. Data before assumptions. Ground reality before perception. Performance before publicity.”'}
-            </p>
+            {/* Exact RISE Strategy Tagline */}
+            <div className="mt-4 max-w-lg">
+              <p className="text-[12.5px] font-bold uppercase tracking-[0.14em] text-[#FFA452]">
+                {lang === 'te' ? 'RISE వ్యూహం' : 'RISE Strategy'}
+              </p>
+              <p className="mt-1 text-[16px] font-medium leading-[1.6] text-white/85 sm:text-[18px]">
+                {lang === 'te'
+                  ? 'ప్రజాభిప్రాయాన్ని వ్యూహాత్మక నాయకత్వంగా మార్చడం.'
+                  : 'Turning Public Sentiment into Strategic Leadership.'}
+              </p>
+            </div>
 
             {/* Primary & Secondary CTAs */}
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
