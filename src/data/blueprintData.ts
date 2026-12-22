@@ -2445,3 +2445,136 @@ export const PUBLISHED_SURVEYS_ARCHIVE: SurveyArchiveItem[] = [
     },
   },
 ];
+
+/** Official Client Message (22 Dec 2026) — 5-Level Strategist Service Breakdown */
+export interface StrategistLevelItem {
+  id: string;
+  code: string;
+  level: BiText;
+  items: BiText[];
+}
+
+export const STRATEGIST_LEVELS: StrategistLevelItem[] = [
+  {
+    id: 'state-level',
+    code: '01',
+    level: { en: 'State Level', te: 'రాష్ట్ర స్థాయి' },
+    items: [
+      { en: 'Political trend analysis', te: 'రాజకీయ ధోరణుల విశ్లేషణ' },
+      { en: 'Regional political mapping', te: 'ప్రాంతీయ రాజకీయ మ్యాపింగ్' },
+      { en: 'Public-issue identification', te: 'ప్రజా సమస్యల గుర్తింపు' },
+      { en: 'Government performance assessment', te: 'ప్రభుత్వ పనితీరు అంచనా' },
+    ],
+  },
+  {
+    id: 'parliamentary-level',
+    code: '02',
+    level: { en: 'Parliamentary Level', te: 'పార్లమెంట్ స్థాయి' },
+    items: [
+      { en: 'Constituency intelligence', te: 'నియోజకవర్గ నిఘా విశ్లేషణ' },
+      { en: 'Candidate assessment', te: 'అభ్యర్థి అంచనా' },
+      { en: 'Assembly-wise strategy', te: 'అసెంబ్లీ వారీ వ్యూహం' },
+      { en: 'Political opportunity mapping', te: 'రాజకీయ అవకాశాల మ్యాపింగ్' },
+    ],
+  },
+  {
+    id: 'assembly-level',
+    code: '03',
+    level: { en: 'Assembly Level', te: 'అసెంబ్లీ స్థాయి' },
+    items: [
+      { en: 'Mandal strategy', te: 'మండల స్థాయి వ్యూహం' },
+      { en: 'Local leadership assessment', te: 'స్థానిక నాయకత్వ అంచనా' },
+      { en: 'Issue-based campaign planning', te: 'సమస్యల ఆధారిత ప్రచార ప్రణాళిక' },
+      { en: 'Voter sentiment analysis', te: 'ఓటర్ల మనోభావాల విశ్లేషణ' },
+    ],
+  },
+  {
+    id: 'booth-level',
+    code: '04',
+    level: { en: 'Booth Level', te: 'బూత్ స్థాయి' },
+    items: [
+      { en: 'Booth classification', te: 'బూత్ వర్గీకరణ' },
+      { en: 'Historical performance analysis', te: 'గత ఎన్నికల పనితీరు విశ్లేషణ' },
+      { en: 'Organizational-strength assessment', te: 'సంస్థాగత బలం అంచనా' },
+      { en: 'Turnout analysis', te: 'పోలింగ్ శాతం విశ్లేషణ' },
+      { en: 'Ground feedback', te: 'క్షేత్రస్థాయి ఫీడ్‌బ్యాక్' },
+    ],
+  },
+  {
+    id: 'campaign-level',
+    code: '05',
+    level: { en: 'Campaign Level', te: 'ప్రచార స్థాయి' },
+    items: [
+      { en: 'Campaign architecture', te: 'ప్రచార నిర్మాణ ప్రణాళిక' },
+      { en: 'Messaging strategy', te: 'సందేశ వ్యూహం' },
+      { en: 'War-room structure', te: 'వార్-రూమ్ నిర్మాణం' },
+      { en: 'Digital strategy', te: 'డిజిటల్ వ్యూహం' },
+      { en: 'Field monitoring', te: 'క్షేత్రస్థాయి పర్యవేక్షణ' },
+      { en: 'Rapid-response strategy', te: 'తక్షణ స్పందన వ్యూహం' },
+    ],
+  },
+];
+
+/** Official Client Message (22 Dec 2026) — RISE Brand Identity, Vision, Mission, Values & Philosophy */
+export const RISE_OFFICIAL_IDENTITY = {
+  fullTitle: {
+    en: 'RISE – Indian Political Research & Analysis',
+    te: 'RISE – భారత రాజకీయ పరిశోధన & విశ్లేషణ',
+  },
+  pillarsLine: {
+    en: 'Research. Intelligence. Strategy. Execution.',
+    te: 'పరిశోధన. నిఘా. వ్యూహం. అమలు.',
+  },
+  signatureQuote: {
+    en: 'Leadership Needs Vision. Winning Needs Strategy.',
+    te: 'నాయకత్వానికి దృష్టి అవసరం. విజయానికి వ్యూహం అవసరం.',
+  },
+  tagline: {
+    en: 'RISE Strategy — Turning Public Sentiment into Strategic Leadership.',
+    te: 'RISE వ్యూహం — ప్రజాభిప్రాయాన్ని వ్యూహాత్మక నాయకత్వంగా మార్చడం.',
+  },
+  whoWeAre: [
+    {
+      en: 'RISE is an independent political research, strategic advisory and election intelligence organisation committed to strengthening informed political leadership and democratic engagement.',
+      te: 'RISE అనేది సమర్థవంతమైన రాజకీయ నాయకత్వం మరియు ప్రజాస్వామ్య భాగస్వామ్యాన్ని బలోపేతం చేసేందుకు కట్టుబడిన స్వతంత్ర రాజకీయ పరిశోధన, వ్యూహాత్మక సలహా మరియు ఎన్నికల నిఘా సంస్థ.',
+    },
+    {
+      en: 'We combine political research, field intelligence, data analytics, public opinion studies and strategic planning to help political leaders, parties and institutions understand the political environment and make informed decisions.',
+      te: 'రాజకీయ నాయకులు, పార్టీలు మరియు సంస్థలు రాజకీయ పరిస్థితులను అర్థం చేసుకుని సరైన నిర్ణయాలు తీసుకునేందుకు రాజకీయ పరిశోధన, క్షేత్ర సమాచారం, డేటా విశ్లేషణ, ప్రజాభిప్రాయ అధ్యయనాలు మరియు వ్యూహాత్మక ప్రణాళికను మేము అనుసంధానిస్తాము.',
+    },
+    {
+      en: 'Our approach brings together ground-level insights, analytical expertise, constituency intelligence and strategic execution.',
+      te: 'మా విధానం క్షేత్రస్థాయి అవగాహన, విశ్లేషణాత్మక నైపుణ్యం, నియోజకవర్గ నిఘా మరియు వ్యూహాత్మక అమలును ఒకే చోటకి తెస్తుంది.',
+    },
+    {
+      en: 'At RISE, we believe that successful leadership begins with understanding people, identifying public priorities and responding with clarity, purpose and accountability.',
+      te: 'ప్రజలను అర్థం చేసుకోవడం, ప్రజా ప్రాధాన్యతలను గుర్తించడం మరియు స్పష్టత, లక్ష్యం, జవాబుదారీతనంతో స్పందించడం ద్వారానే విజయవంతమైన నాయకత్వం మొదలవుతుందని RISE నమ్ముతుంది.',
+    },
+  ] as BiText[],
+  vision: {
+    en: "To become one of India's most trusted and respected political research and strategic advisory institutions, contributing to informed leadership and stronger democratic governance.",
+    te: 'సమర్థవంతమైన నాయకత్వానికి మరియు బలమైన ప్రజాస్వామ్య పాలనకు తోడ్పడుతూ, భారతదేశంలోని అత్యంత విశ్వసనీయమైన మరియు గౌరవనీయమైన రాజకీయ పరిశోధన & వ్యూహాత్మక సలహా సంస్థలలో ఒకటిగా నిలవడం.',
+  },
+  mission: {
+    en: 'To transform political information into meaningful intelligence, research into actionable insights and strategic thinking into measurable outcomes.',
+    te: 'రాజకీయ సమాచారాన్ని అర్థవంతమైన నిఘాగా, పరిశోధనను ఆచరణాత్మక అంతర్దృష్టులుగా మరియు వ్యూహాత్మక ఆలోచనలను కొలవదగిన ఫలితాలుగా మార్చడం.',
+  },
+  coreValues: [
+    { en: 'Research Integrity', te: 'పరిశోధన నిజాయితీ' },
+    { en: 'Strategic Excellence', te: 'వ్యూహాత్మక నైపుణ్యం' },
+    { en: 'Data-Driven Decisions', te: 'డేటా ఆధారిత నిర్ణయాలు' },
+    { en: 'Ground-Level Understanding', te: 'క్షేత్రస్థాయి అవగాహన' },
+    { en: 'Professional Ethics', te: 'వృత్తిపరమైన నైతికత' },
+    { en: 'Accountability and Transparency', te: 'జవాబుదారీతనం & పారదర్శకత' },
+  ] as BiText[],
+  philosophy: [
+    {
+      en: 'Politics is dynamic. Public expectations evolve. Leadership must continuously adapt.',
+      te: 'రాజకీయాలు ఎప్పుడూ మారుతుంటాయి. ప్రజా అంచనాలు అభివృద్ధి చెందుతాయి. నాయకత్వం నిరంతరం అనుగుణంగా మారాలి.',
+    },
+    {
+      en: 'RISE believes that effective political strategy must be built on credible research, accurate intelligence, strategic foresight and disciplined execution.',
+      te: 'ప్రభావవంతమైన రాజకీయ వ్యూహం విశ్వసనీయమైన పరిశోధన, ఖచ్చితమైన నిఘా, వ్యూహాత్మక దార్శనికత మరియు క్రమశిక్షణతో కూడిన అమలుపై నిర్మించబడాలని RISE నమ్ముతుంది.',
+    },
+  ] as BiText[],
+};

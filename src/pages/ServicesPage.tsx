@@ -21,6 +21,7 @@ import {
   ENGAGEMENT_MODES_DATA,
   INTEGRATED_STRATEGY_EQUATION,
   SERVICE_MODULES,
+  STRATEGIST_LEVELS,
   SURVEY_DIMENSIONS_DATA,
   SURVEY_TYPES_DATA,
   WAR_ROOM_CADENCE,
@@ -91,6 +92,69 @@ export const ServicesPage: React.FC = () => {
             <span className="rounded-lg border border-[#B8924A] bg-[#0B1D3A] px-3.5 py-1.5 font-bold text-[#E5CB92]">
               {pick(INTEGRATED_STRATEGY_EQUATION.result, lang)}
             </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Client-Specified 5-Level Election Strategist Breakdown */}
+      <section
+        id="strategist-levels"
+        className="scroll-mt-32 border-b border-[#E2E5EC] bg-white py-14 lg:py-18"
+      >
+        <div className="rise-container">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-3xl">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+                {lang === 'te' ? 'ఎన్నికల వ్యూహకర్తగా మా సేవలు' : 'What We Offer Across 5 Levels'}
+              </p>
+              <h2 className="mt-2.5 text-[28px] font-bold tracking-[-0.02em] text-[#0B1D3A] sm:text-[34px]">
+                {lang === 'te'
+                  ? 'డా. ప్రవీణ్ పుల్లట వ్యూహాత్మక సేవల విభజన'
+                  : 'Complete 5-Level Election Strategy Breakdown'}
+              </h2>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-[#5D6675]">
+                {lang === 'te'
+                  ? 'రాష్ట్ర స్థాయి నుండి బూత్ స్థాయి మరియు పూర్తి ప్రచార నిర్వహణ వరకు ప్రతి దశలో స్పష్టమైన వ్యూహాత్మక మద్దతు.'
+                  : 'From state-wide political trends down to booth classification and full campaign architecture.'}
+              </p>
+            </div>
+            <Link
+              to={localePath('/contact?scope=founder-briefing')}
+              className="inline-flex shrink-0 items-center gap-2 rounded-[8px] bg-[#0B1D3A] px-5 py-2.5 text-[13.5px] font-bold text-white transition-colors hover:bg-[#142C52]"
+            >
+              <span>{lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}</span>
+              <ArrowUpRight className="h-4 w-4 text-[#F78F20]" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {STRATEGIST_LEVELS.map((lvl) => (
+              <div
+                key={lvl.id}
+                className="flex h-full flex-col rounded-2xl border border-[#DCE1EA] bg-[#FAF9F7] p-5 transition-colors hover:border-[#F78F20]/70 hover:bg-white"
+              >
+                <div className="flex items-center justify-between border-b border-[#E6E9F0] pb-3">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B1D3A] font-mono text-[11.5px] font-bold text-[#F78F20]">
+                    {lvl.code}
+                  </span>
+                  <span className="h-2 w-2 rounded-full bg-gradient-to-tr from-[#EE3A21] to-[#F78F20]" />
+                </div>
+                <h3 className="mt-3.5 text-[16px] font-bold leading-snug text-[#0B1D3A]">
+                  {pick(lvl.level, lang)}
+                </h3>
+                <ul className="mt-3 space-y-2">
+                  {lvl.items.map((it) => (
+                    <li
+                      key={it.en}
+                      className="flex items-start gap-2 text-[13px] leading-snug text-[#3C434F]"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#EE3A21]" />
+                      <span>{pick(it, lang)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>

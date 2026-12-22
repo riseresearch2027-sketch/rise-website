@@ -44,7 +44,7 @@ export interface Translations {
 
 export const translations: Record<Lang, Translations> = {
   en: {
-    topBarTagline: 'Political Research, Surveys & Election Strategy',
+    topBarTagline: 'RISE – Indian Political Research & Analysis · Research. Intelligence. Strategy. Execution.',
     nav: {
       home: 'Home',
       about: 'About',
@@ -65,7 +65,7 @@ export const translations: Record<Lang, Translations> = {
       requestBriefingFull: 'Contact Us',
     },
     footer: {
-      bio: 'RISE (Research | Consulting | Management) is a research-led political intelligence and strategic advisory firm serving leaders, candidates, and political organisations.',
+      bio: 'RISE – Indian Political Research & Analysis. Research. Intelligence. Strategy. Execution. Turning Public Sentiment into Strategic Leadership.',
       quickLinks: 'Firm',
       advisory: 'Advisory',
       contactUs: 'Confidential Desk',
@@ -85,7 +85,7 @@ export const translations: Record<Lang, Translations> = {
     },
   },
   te: {
-    topBarTagline: 'రాజకీయ పరిశోధన, సర్వేలు & ఎన్నికల వ్యూహం',
+    topBarTagline: 'RISE – భారత రాజకీయ పరిశోధన & విశ్లేషణ · పరిశోధన. నిఘా. వ్యూహం. అమలు.',
     nav: {
       home: 'హోమ్',
       about: 'మా గురించి',
@@ -106,7 +106,7 @@ export const translations: Record<Lang, Translations> = {
       requestBriefingFull: 'సంప్రదించండి',
     },
     footer: {
-      bio: 'RISE (పరిశోధన | కన్సల్టింగ్ | నిర్వహణ) రాజకీయ నాయకులు, అభ్యర్థులు మరియు సంస్థల కోసం పనిచేసే పరిశోధన ఆధారిత వ్యూహాత్మక సలహా సంస్థ.',
+      bio: 'RISE – భారత రాజకీయ పరిశోధన & విశ్లేషణ. పరిశోధన. నిఘా. వ్యూహం. అమలు. ప్రజాభిప్రాయాన్ని వ్యూహాత్మక నాయకత్వంగా మార్చడం.',
       quickLinks: 'సంస్థ',
       advisory: 'సలహా సేవలు',
       contactUs: 'గోప్య సంప్రదింపులు',

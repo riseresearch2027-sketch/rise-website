@@ -42,7 +42,9 @@ import {
   INTEGRATED_STRATEGY_EQUATION,
   KEY_METRICS,
   REGIONAL_FOOTPRINT,
+  RISE_OFFICIAL_IDENTITY,
   SERVICE_MODULES,
+  STRATEGIST_LEVELS,
   WHO_WE_SERVE,
   pick,
 } from '../data/blueprintData';
@@ -168,11 +170,7 @@ export const HomePage: React.FC = () => {
               <ScrollReveal onMount delay={0.36} y={10}>
                 <p className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] font-semibold text-[#5D6675]">
                   <span className="h-[2px] w-6 rounded-full bg-gradient-to-r from-[#EE3A21] to-[#F78F20]" />
-                  <span>
-                    {lang === 'te'
-                      ? 'ప్రజలు ముందు · డేటా ముందు · క్షేత్ర వాస్తవం ముందు'
-                      : 'People first · Data before assumptions · Ground reality first'}
-                  </span>
+                  <span>{pick(RISE_OFFICIAL_IDENTITY.pillarsLine, lang)}</span>
                 </p>
               </ScrollReveal>
             </motion.div>
@@ -282,9 +280,7 @@ export const HomePage: React.FC = () => {
               </div>
               <h2 className="mt-4 text-[30px] font-bold leading-[1.18] tracking-[-0.02em] text-[#0B1D3A] sm:text-[38px]">
                 <MaskReveal>
-                  {lang === 'te'
-                    ? 'ఊహాగానాలకు బదులు వాస్తవ క్షేత్రస్థాయి డేటా'
-                    : 'Clear election strategy built on ground reality'}
+                  {pick(RISE_OFFICIAL_IDENTITY.signatureQuote, lang)}
                 </MaskReveal>
               </h2>
 
@@ -292,9 +288,10 @@ export const HomePage: React.FC = () => {
 
               <ScrollReveal delay={0.08} y={18}>
                 <p className="text-[16px] leading-[1.75] text-[#3C434F]">
-                  {lang === 'te'
-                    ? 'కేవలం ఎన్నికల ముందు ఒకేసారి చేసే సర్వేలపై ఆధారపడకుండా, RISE గత ఎన్నికల డేటా, క్షేత్రస్థాయి అభిప్రాయాలు, ప్రజా సమస్యలు మరియు నిరంతర పర్యవేక్షణతో నాయకులకు స్పష్టమైన నివేదికలను అందిస్తుంది.'
-                    : 'Instead of relying only on one-time pre-election surveys, RISE combines election data, ground feedback, public-issue mapping, and regular monitoring to support better decisions.'}
+                  {pick(RISE_OFFICIAL_IDENTITY.whoWeAre[0], lang)}
+                </p>
+                <p className="mt-3 text-[15px] leading-[1.75] text-[#5D6675]">
+                  {pick(RISE_OFFICIAL_IDENTITY.whoWeAre[1], lang)}
                 </p>
               </ScrollReveal>
 
@@ -355,12 +352,15 @@ export const HomePage: React.FC = () => {
                   className="rise-navy-grid rounded-2xl border border-[#1F3B68] bg-[#0B1D3A] p-8 text-white shadow-xl sm:p-10"
                 >
                   <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
-                    {lang === 'te' ? 'వ్యవస్థాపకుల తత్వం' : 'Founding Ethos'}
+                    {pick(RISE_OFFICIAL_IDENTITY.fullTitle, lang)}
                   </p>
                   <ScrollWordReveal
-                    text={`“${pick(FOUNDER_DATA.quote, lang)}”`}
+                    text={`“${pick(RISE_OFFICIAL_IDENTITY.signatureQuote, lang)}”`}
                     className="mt-4 text-[22px] font-semibold leading-[1.45] text-white sm:text-[27px]"
                   />
+                  <p className="mt-3 text-[14px] font-medium text-[#E3CFA4]">
+                    {pick(RISE_OFFICIAL_IDENTITY.tagline, lang)}
+                  </p>
                   <ScrollRuleDraw tone="light" className="my-6" />
                   <div className="flex items-center gap-4">
                     <img
@@ -380,6 +380,63 @@ export const HomePage: React.FC = () => {
                 </SpotlightCard>
               </ScrollScaleFrame>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2B. 5-LEVEL ELECTION STRATEGIST BREAKDOWN — Core Objective */}
+      <section className="border-b border-[#E2E5EC] bg-[#FAF9F7] py-14 lg:py-18">
+        <div className="rise-container">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-2.5">
+                <SectionRule />
+                <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
+                  {lang === 'te' ? 'ఎన్నికల వ్యూహకర్తగా మా సేవలు' : '5-Level Election Strategy'}
+                </span>
+              </div>
+              <h2 className="mt-3 text-[26px] font-bold tracking-[-0.02em] text-[#0B1D3A] sm:text-[32px]">
+                <MaskReveal>
+                  {lang === 'te'
+                    ? 'రాష్ట్రం నుండి బూత్ స్థాయి వరకు మా సేవలు'
+                    : 'State to Booth to Full Campaign'}
+                </MaskReveal>
+              </h2>
+            </div>
+            <Link
+              to={localePath('/services#strategist-levels')}
+              className="group inline-flex shrink-0 items-center gap-1.5 text-[13.5px] font-bold text-[#0B1D3A] hover:text-[#EE3A21]"
+            >
+              <span>{lang === 'te' ? 'పూర్తి సేవల వివరాలు' : 'Explore full breakdown'}</span>
+              <ArrowRight className="h-4 w-4 text-[#EE3A21] transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {STRATEGIST_LEVELS.map((lvl) => (
+              <div
+                key={lvl.id}
+                className="flex h-full flex-col rounded-2xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow transition-colors hover:border-[#F78F20]/70"
+              >
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B1D3A] font-mono text-[11.5px] font-bold text-[#F78F20]">
+                  {lvl.code}
+                </span>
+                <h3 className="mt-3.5 text-[16px] font-bold text-[#0B1D3A]">
+                  {pick(lvl.level, lang)}
+                </h3>
+                <ul className="mt-3 space-y-2 border-t border-[#ECEFF4] pt-3">
+                  {lvl.items.map((it) => (
+                    <li
+                      key={it.en}
+                      className="flex items-start gap-2 text-[12.5px] leading-snug text-[#3C434F]"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#EE3A21]" />
+                      <span>{pick(it, lang)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
