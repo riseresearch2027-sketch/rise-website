@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FOUNDER_DATA } from '../data/blueprintData';
 
-const INTRO_STORAGE_KEY = 'rise-intro-seen-v3';
+const INTRO_STORAGE_KEY = 'rise-intro-seen-v4';
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /**
@@ -144,7 +144,7 @@ export const IntroSplash: React.FC = () => {
               </AnimatePresence>
             </div>
 
-            {/* 2. Quote (4th quote chosen by client) */}
+            {/* 2. Exact Client Launch Quote */}
             <AnimatePresence>
               {expanded && (
                 <motion.div
@@ -153,11 +153,14 @@ export const IntroSplash: React.FC = () => {
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.52, delay: 0.34, ease: EASE_OUT_EXPO }}
-                  className="mt-8 max-w-xl border-t border-[#E6E9F0] pt-6"
+                  className="mt-8 max-w-2xl border-t border-[#E6E9F0] pt-6"
                 >
-                  <p className="text-[20px] font-bold leading-snug tracking-[-0.015em] text-[#0B1D3A] sm:text-[26px]">
-                    “Research That Reveals.{' '}
-                    <span className="text-[#EE3A21]">Strategy That Delivers.</span>”
+                  <p className="text-[18px] font-bold leading-[1.45] tracking-[-0.015em] text-[#0B1D3A] sm:text-[23px]">
+                    “Ground Surveys, Real-Time Strategies, Campaigns,{' '}
+                    <span className="text-[#EE3A21]">Political Insights, Clear Data &amp; Decisions.</span>”
+                  </p>
+                  <p className="mt-2.5 text-[13px] font-semibold italic tracking-[0.02em] text-[#5D6675] sm:text-[14px]">
+                    Research That Reveals. Strategy That Delivers.
                   </p>
 
                   {/* 3. Dr. Praveen Pullata Details cleanly underneath */}
