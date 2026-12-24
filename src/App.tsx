@@ -8,7 +8,6 @@ import { SmoothScrollProvider, useSmoothScroll } from './components/SmoothScroll
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
-import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { GoldScrollRail } from './components/MotionPrimitives';
 import { IntroSplash } from './components/IntroSplash';
 import { PageSeo } from './components/PageSeo';
@@ -220,7 +219,6 @@ const AppShell: React.FC = () => (
     <Footer />
     <GoldScrollRail />
     <ScrollToTopButton />
-    <FloatingWhatsAppButton />
     <MobileBriefingBar />
   </div>
 );
