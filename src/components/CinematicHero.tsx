@@ -113,11 +113,11 @@ export const CinematicHero: React.FC = () => {
             <div className="col-span-7 pb-2 sm:col-span-7 sm:pb-4">
               <h1 className="text-[22px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[36px]">
                 <span className="block">
-                  {lang === 'te' ? 'నాయకత్వానికి దృష్టి అవసరం.' : 'Leadership Needs Vision.'}
+                  {lang === 'te' ? 'నిజాన్ని వెలికితీసే పరిశోధన.' : 'Research That Reveals.'}
                 </span>
                 <span className="mt-1 inline-block">
                   <span className="block italic text-[#FF7A1A]">
-                    {lang === 'te' ? 'విజయానికి వ్యూహం అవసరం.' : 'Winning Needs Strategy.'}
+                    {lang === 'te' ? 'ఫలితమిచ్చే వ్యూహం.' : 'Strategy That Delivers.'}
                   </span>
                   <img
                     src={`${ASSET}/06_orange_swoosh.svg`}
@@ -157,8 +157,8 @@ export const CinematicHero: React.FC = () => {
             <div className="border-l-[3px] border-[#FF6A00] pl-3">
               <p className="text-[11.5px] font-semibold italic leading-snug text-[#FFA452] sm:text-[13px]">
                 {lang === 'te'
-                  ? '“నిజాన్ని వెలికితీసే పరిశోధన. ఫలితమిచ్చే వ్యూహం.”'
-                  : '“Research That Reveals. Strategy That Delivers.”'}
+                  ? '“నాయకత్వానికి దృష్టి అవసరం. విజయానికి వ్యూహం అవసరం.”'
+                  : '“Leadership Needs Vision. Winning Needs Strategy.”'}
               </p>
               <p className="mt-1.5 border-t border-white/12 pt-1.5 text-[15px] font-bold leading-tight text-white sm:text-[17px]">
                 {lang === 'te' ? 'డా. ప్రవీణ్ పుల్లట' : 'Dr. Praveen Pullata'}
@@ -216,11 +216,11 @@ export const CinematicHero: React.FC = () => {
             {/* Bold Fixed Headline — exact client statement */}
             <h1 className="mt-4 text-[54px] font-extrabold leading-[1.08] tracking-[-0.028em] text-white xl:text-[60px]">
               <span className="block">
-                {lang === 'te' ? 'నాయకత్వానికి దృష్టి అవసరం.' : 'Leadership Needs Vision.'}
+                {lang === 'te' ? 'నిజాన్ని వెలికితీసే పరిశోధన.' : 'Research That Reveals.'}
               </span>
               <span className="mt-1 inline-block">
                 <span className="block italic text-[#FF7A1A]">
-                  {lang === 'te' ? 'విజయానికి వ్యూహం అవసరం.' : 'Winning Needs Strategy.'}
+                  {lang === 'te' ? 'ఫలితమిచ్చే వ్యూహం.' : 'Strategy That Delivers.'}
                 </span>
                 <img
                   src={`${ASSET}/06_orange_swoosh.svg`}
@@ -273,10 +273,10 @@ export const CinematicHero: React.FC = () => {
             {/* Signature Founder Nameplate on desktop right edge (sleek dark pill card + quote) */}
             <div className="absolute bottom-24 right-0 z-[4] rounded-xl border border-[#FF6A00]/35 bg-[#0C0C0F]/88 px-4 py-3 text-left shadow-[0_12px_32px_-12px_rgba(0,0,0,0.75)] backdrop-blur-md">
               <div className="border-l-[3px] border-[#FF6A00] pl-3">
-                <p className="whitespace-nowrap text-[11.5px] font-semibold italic leading-snug text-[#FFA452] xl:text-[12px]">
+                <p className="whitespace-nowrap text-[11px] font-semibold italic leading-snug text-[#FFA452] xl:text-[11.5px]">
                   {lang === 'te'
-                    ? '“నిజాన్ని వెలికితీసే పరిశోధన. ఫలితమిచ్చే వ్యూహం.”'
-                    : '“Research That Reveals. Strategy That Delivers.”'}
+                    ? '“నాయకత్వానికి దృష్టి అవసరం. విజయానికి వ్యూహం అవసరం.”'
+                    : '“Leadership Needs Vision. Winning Needs Strategy.”'}
                 </p>
                 <p className="mt-1.5 whitespace-nowrap border-t border-white/12 pt-1.5 text-[16.5px] font-bold leading-tight text-white xl:text-[18px]">
                   {lang === 'te' ? 'డా. ప్రవీణ్ పుల్లట' : 'Dr. Praveen Pullata'}

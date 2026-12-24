@@ -48,10 +48,13 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   const scrollToTopInstant = () => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      lenisRef.current.stop();
+      lenisRef.current.scrollTo(0, { immediate: true, force: true });
+      lenisRef.current.start();
     }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
   };
 
   const scrollToElement = (id: string) => {

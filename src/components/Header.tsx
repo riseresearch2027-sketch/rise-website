@@ -29,6 +29,7 @@ import {
   YouTubeIcon,
 } from './BrandIcons';
 import { ScrollProgressBar } from './MotionPrimitives';
+import { useSmoothScroll } from './SmoothScrollProvider';
 import { useLanguage } from '../context/LanguageContext';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { SITE_CONFIG } from '../config/siteFlags';
@@ -56,6 +57,7 @@ interface NavGroup {
 
 export const Header: React.FC = () => {
   const { lang, t, localePath } = useLanguage();
+  const { scrollToTopInstant } = useSmoothScroll();
   const { fontScale, highContrast, decreaseFont, resetFont, increaseFont, toggleContrast } =
     useAccessibility();
   const location = useLocation();
@@ -310,6 +312,12 @@ export const Header: React.FC = () => {
     },
   ];
 
+  const handleHomeClick = () => {
+    setMobileOpen(false);
+    setOpenDropdown(null);
+    scrollToTopInstant();
+  };
+
   const navLinkCls = (active: boolean) =>
     `relative inline-flex items-center gap-1 py-2 text-[13.5px] font-semibold transition-colors whitespace-nowrap ${
       active ? 'text-white' : 'text-white/75 hover:text-white'
@@ -437,6 +445,7 @@ export const Header: React.FC = () => {
           {/* Logo */}
           <Link
             to={localePath('/')}
+            onClick={handleHomeClick}
             aria-label="RISE Home"
             className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF6A00]"
           >
@@ -455,6 +464,7 @@ export const Header: React.FC = () => {
                   <Link
                     key={group.key}
                     to={localePath(group.to)}
+                    onClick={group.to === '/' ? handleHomeClick : undefined}
                     className={navLinkCls(active)}
                   >
                     {group.label}
@@ -678,6 +688,7 @@ export const Header: React.FC = () => {
             <div className="space-y-1">
               <Link
                 to={localePath('/')}
+                onClick={handleHomeClick}
                 className="block rounded-lg px-3 py-2.5 text-[14.5px] font-semibold text-white hover:bg-white/10"
               >
                 {t.nav.home}
