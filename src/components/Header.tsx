@@ -5,20 +5,16 @@ import {
   BarChart3,
   BookOpen,
   Briefcase,
-  Building2,
   ChevronDown,
   Compass,
   Contrast,
-  GraduationCap,
   Layers,
   Linkedin,
   Map as MapIcon,
   Menu,
   MessageSquareText,
   Radio,
-  ShieldCheck,
   Target,
-  Trophy,
   UserCheck,
   Users,
   X,
@@ -218,26 +214,6 @@ export const Header: React.FC = () => {
       to: '/about',
       label: t.nav.about,
       matchRoutes: ['/founder'],
-      items: [
-        {
-          to: '/about',
-          label: lang === 'te' ? 'RISE గురించి' : 'About RISE',
-          desc:
-            lang === 'te'
-              ? 'మా దార్శనికత, లక్ష్యం & మూల విలువలు'
-              : 'Who we are, vision, mission & values',
-          icon: Building2,
-        },
-        {
-          to: '/about#founder',
-          label: lang === 'te' ? 'వ్యవస్థాపకులు' : 'Founder',
-          desc:
-            lang === 'te'
-              ? 'డా. ప్రవీణ్ పుల్లట ప్రొఫైల్'
-              : 'Dr. Praveen Pullata leadership profile',
-          icon: UserCheck,
-        },
-      ],
     },
     {
       key: 'services',
@@ -286,89 +262,9 @@ export const Header: React.FC = () => {
       to: '/track-record',
       label: t.nav.trackRecord,
       matchRoutes: ['/case-studies', '/verification', '/media'],
-      items: [
-        {
-          to: '/track-record',
-          label: lang === 'te' ? 'ఎన్నికల ట్రాక్ రికార్డ్' : 'Election Track Record',
-          desc:
-            lang === 'te'
-              ? 'కీలక ఫలితాలు & రాష్ట్రాల వారీ పని'
-              : 'Key outcomes & multi-state work',
-          icon: Trophy,
-        },
-        {
-          to: '/track-record#case-studies',
-          label: lang === 'te' ? 'కేస్ స్టడీస్' : 'Case Studies',
-          desc:
-            lang === 'te'
-              ? 'గాజువాక, శ్రీకాకుళం & ఇతర అధ్యయనాలు'
-              : 'Gajuwaka, Srikakulam & campaign briefs',
-          icon: BookOpen,
-        },
-        {
-          to: '/verification',
-          label: lang === 'te' ? 'ప్రజా రికార్డు & ప్రభావం' : 'Public Record & Impact',
-          desc:
-            lang === 'te'
-              ? 'పబ్లిక్ ఆర్టికల్స్ & గుర్తింపు వివరాలు'
-              : 'Published references & recognition',
-          icon: ShieldCheck,
-        },
-        {
-          to: '/media',
-          label: lang === 'te' ? 'మీడియా & పురస్కారాలు' : 'Media & Awards',
-          desc:
-            lang === 'te'
-              ? 'వార్తా కవరేజ్ & గౌరవ పురస్కారాలు'
-              : 'Press features & award highlights',
-          icon: Radio,
-        },
-      ],
     },
     { key: 'team', to: '/team', label: t.nav.team },
-    {
-      key: 'fellowship',
-      to: '/fellowship',
-      label: t.nav.fellowship,
-      items: [
-        {
-          to: '/fellowship#overview',
-          label: lang === 'te' ? 'ప్రోగ్రామ్ పరిచయం' : 'Program Overview',
-          desc:
-            lang === 'te'
-              ? 'ఫెలోషిప్ లక్ష్యం & నేర్చుకునే అంశాలు'
-              : 'Purpose, mentorship & ground learning',
-          icon: GraduationCap,
-        },
-        {
-          to: '/fellowship#tracks',
-          label: lang === 'te' ? 'విభాగాలు & ట్రాక్స్' : 'Tracks & Focus Areas',
-          desc:
-            lang === 'te'
-              ? 'పరిశోధన, సర్వేలు, డేటా & వ్యూహం'
-              : 'Research, surveys, data & strategy',
-          icon: Layers,
-        },
-        {
-          to: '/fellowship#process',
-          label: lang === 'te' ? 'ఎంపిక విధానం' : 'Selection Journey',
-          desc:
-            lang === 'te'
-              ? 'నమోదు నుండి ఆన్‌బోర్డింగ్ వరకు'
-              : 'How applications are reviewed',
-          icon: Compass,
-        },
-        {
-          to: '/fellowship#register',
-          label: lang === 'te' ? 'ఇప్పుడే నమోదు చేయండి' : 'Register Now',
-          desc:
-            lang === 'te'
-              ? 'ఆన్‌లైన్ ఫెలోషిప్ ఫారమ్'
-              : 'Online fellowship registration form',
-          icon: Users,
-        },
-      ],
-    },
+    { key: 'fellowship', to: '/fellowship', label: t.nav.fellowship },
     {
       key: 'careers',
       to: '/careers',
