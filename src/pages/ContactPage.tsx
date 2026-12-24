@@ -64,6 +64,11 @@ export const ContactPage: React.FC = () => {
 
     setSubmitState({ status: 'submitting' });
 
+    const sendFailedMessage =
+      lang === 'te'
+        ? `మీ సందేశం పంపబడలేదు. దయచేసి మళ్లీ ప్రయత్నించండి లేదా ${SITE_CONFIG.contact.emailDisplay} కు ఇమెయిల్ చేయండి, లేదా ${SITE_CONFIG.contact.phoneDisplay} కు కాల్ చేయండి.`
+        : `Your message was not sent. Please try again, email ${SITE_CONFIG.contact.emailDisplay} or call ${SITE_CONFIG.contact.phoneDisplay}.`;
+
     try {
       const res = await fetch('/api/briefing', {
         method: 'POST',
@@ -107,41 +112,24 @@ export const ContactPage: React.FC = () => {
         return;
       }
 
-      // On Vite dev server (no /api serverless function locally), surface honest preview notice
-      if (res.status === 404 || !contentType.includes('application/json')) {
-        setSubmitState({
-          status: 'unconfigured',
-          message:
-            lang === 'te'
-              ? 'స్థానిక ప్రివ్యూ మోడ్: ఫారమ్ ధృవీకరణ విజయవంతమైంది. లైవ్ సమర్పణ Vercel /api/briefing ఎన్విరాన్మెంట్ కనెక్షన్ తర్వాత పనిచేస్తుంది.'
-              : 'Local preview mode: validation succeeded. Live delivery routes through Vercel /api/briefing once backend environment variables are connected.',
-        });
-        return;
-      }
-
       setSubmitState({
         status: 'error',
         message:
-          data?.error ||
-          (lang === 'te'
-            ? 'అభ్యర్థన పంపడంలో సమస్య ఏర్పడింది. దయచేసి మళ్లీ ప్రయత్నించండి.'
-            : 'Unable to submit your briefing request right now. Please try again.'),
+          data?.code === 'invalid_contact'
+            ? lang === 'te'
+              ? 'దయచేసి సరైన ఫోన్ నంబర్ లేదా ఇమెయిల్ చిరునామా ఇవ్వండి.'
+              : 'Please enter a valid phone number or email address so RISE can reply.'
+            : sendFailedMessage,
       });
     } catch {
-      setSubmitState({
-        status: 'unconfigured',
-        message:
-          lang === 'te'
-            ? 'కనెక్షన్ అందుబాటులో లేదు — RISE అధికారిక బ్యాకెండ్ క్రెడెన్షియల్స్ నిర్ధారణలో ఉన్నాయి.'
-            : 'Unable to reach /api/briefing in this environment. Live delivery activates once deployed with official backend credentials.',
-      });
+      setSubmitState({ status: 'error', message: sendFailedMessage });
     }
   };
 
   return (
     <div className="bg-white">
       <PageHeader
-        eyebrow={lang === 'te' ? 'సంప్రదింపులు' : 'Contact Us'}
+        eyebrow={lang === 'te' ? 'RISEని అడగండి · క్లయింట్ విచారణ' : 'Ask RISE · Client Query'}
         title={
           lang === 'te'
             ? 'మమ్మల్ని సంప్రదించండి'

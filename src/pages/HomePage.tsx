@@ -5,10 +5,13 @@ import {
   ArrowUpRight,
   Award,
   BarChart3,
+  Briefcase,
   CheckCircle2,
   Compass,
+  GraduationCap,
   Layers,
   Map as MapIcon,
+  MessageCircleQuestion,
   MessageSquareText,
   Radio,
   ShieldCheck,
@@ -18,7 +21,9 @@ import {
 import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
 import { VerificationPill } from '../components/VerificationPill';
 import { RiseWatermark } from '../components/RiseLogo';
+import { CampaignLevels } from '../components/CampaignLevels';
 import { CinematicHero } from '../components/CinematicHero';
+import { LeadershipLandscape } from '../components/LeadershipLandscape';
 import {
   AnimatedMetric,
   ClipReveal,
@@ -36,21 +41,38 @@ import {
 } from '../components/MotionPrimitives';
 import {
   AWARDS_GALLERY,
-  ENGAGEMENT_MODES_DATA,
   FOUNDER_DATA,
-  INTEGRATED_STRATEGY_EQUATION,
   KEY_METRICS,
   REGIONAL_FOOTPRINT,
   RISE_OFFICIAL_IDENTITY,
   SERVICE_MODULES,
-  STRATEGIST_LEVELS,
-  WHO_WE_SERVE,
   pick,
 } from '../data/blueprintData';
 import { useLanguage } from '../context/LanguageContext';
 import { SITE_FLAGS } from '../config/siteFlags';
 
 const SERVICE_ICONS = [MapIcon, BarChart3, UserCheck, Compass, MessageSquareText, Radio];
+
+const GET_IN_TOUCH = [
+  {
+    to: '/contact',
+    Icon: MessageCircleQuestion,
+    title: { en: 'Ask RISE', te: 'RISEని అడగండి' },
+    note: { en: 'Client Query', te: 'క్లయింట్ విచారణ' },
+  },
+  {
+    to: '/fellowship',
+    Icon: GraduationCap,
+    title: { en: 'RISE Fellowship', te: 'RISE ఫెలోషిప్' },
+    note: { en: 'Fellowship Registration', te: 'ఫెలోషిప్ నమోదు' },
+  },
+  {
+    to: '/careers',
+    Icon: Briefcase,
+    title: { en: 'Build with RISE', te: 'RISEతో ఎదగండి' },
+    note: { en: 'Careers', te: 'ఉద్యోగాలు' },
+  },
+];
 
 export const HomePage: React.FC = () => {
   const { lang, localePath } = useLanguage();
@@ -61,74 +83,7 @@ export const HomePage: React.FC = () => {
       {/* 1. HERO — Cinematic Dark Obsidian Hero using official RISE_Hero_Asset_Pack */}
       <CinematicHero />
 
-      {/* 1B. WHO WE SERVE — Clear Entry Points for Parties, MLAs/MPs & Aspirants */}
-      <section className="border-b border-[#DFD0B2] bg-[#F7F6F3] py-14 lg:py-16">
-        <div className="rise-container">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-2.5">
-                <SectionRule />
-                <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
-                  {lang === 'te' ? 'మేము ఎవరితో పనిచేస్తాము' : 'Who We Work With'}
-                </span>
-              </div>
-              <h2 className="mt-3 text-[26px] font-bold tracking-[-0.02em] text-[#0B1D3A] sm:text-[32px]">
-                <MaskReveal>
-                  {lang === 'te'
-                    ? 'రాజకీయ పార్టీలు, ఎమ్మెల్యేలు, ఎంపీలు & అభ్యర్థుల కోసం మా సేవలు'
-                    : 'Clear support for political parties and leaders'}
-                </MaskReveal>
-              </h2>
-            </div>
-            <p className="max-w-sm text-[13.5px] leading-relaxed text-[#5D6675]">
-              {lang === 'te'
-                ? 'సర్వేలు, నియోజకవర్గ పరిశోధన మరియు ప్రచార ప్రణాళిక — మేము అందించే స్పష్టమైన పనులు.'
-                : 'Simple, focused work—from surveys and research to campaign planning.'}
-            </p>
-          </div>
-
-          <StaggerGroup className="mt-8 grid gap-5 md:grid-cols-3" stagger={0.08}>
-            {WHO_WE_SERVE.map((card) => (
-              <StaggerItem key={card.id}>
-                <SpotlightCard className="h-full rounded-2xl border border-[#DCE1EA] bg-white p-6 rise-card-shadow rise-card-shadow-hover">
-                  <div className="flex h-full flex-col justify-between">
-                    <div>
-                      <span className="inline-block rounded-full border border-[#DFD0B2] bg-[#F5EFE3] px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#8B6A2A]">
-                        {pick(card.tag, lang)}
-                      </span>
-                      <h3 className="mt-4 text-[20px] font-bold text-[#0B1D3A]">
-                        {pick(card.title, lang)}
-                      </h3>
-                      <p className="mt-2 text-[14px] leading-[1.65] text-[#5D6675]">
-                        {pick(card.summary, lang)}
-                      </p>
-                      <ul className="mt-4 space-y-2 border-t border-[#ECEFF4] pt-4">
-                        {card.points.map((pt) => (
-                          <li
-                            key={pt.en}
-                            className="flex items-start gap-2 text-[13px] leading-snug text-[#1C1F24]"
-                          >
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B8924A]" />
-                            <span>{pick(pt, lang)}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <Link
-                      to={localePath(`/contact?role=${card.roleParam}&scope=${card.scopeParam}`)}
-                      className="group mt-6 inline-flex items-center gap-1.5 border-t border-[#ECEFF4] pt-4 text-[13px] font-bold text-[#0B1D3A] transition-colors hover:text-[#B8924A]"
-                    >
-                      <span>{pick(card.cta, lang)}</span>
-                      <ArrowRight className="h-4 w-4 text-[#B8924A] transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </div>
-                </SpotlightCard>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-        </div>
-      </section>
+      <LeadershipLandscape />
 
       {/* 2. WHO WE ARE — Word-Sweep Editorial Statement + Ambient Watermark */}
       <section className="relative overflow-hidden border-b border-[#E2E5EC] bg-white py-16 lg:py-24">
@@ -151,7 +106,7 @@ export const HomePage: React.FC = () => {
               </div>
               <h2 className="mt-4 text-[30px] font-bold leading-[1.18] tracking-[-0.02em] text-[#0B1D3A] sm:text-[38px]">
                 <MaskReveal>
-                  {pick(RISE_OFFICIAL_IDENTITY.signatureQuote, lang)}
+                  {pick(RISE_OFFICIAL_IDENTITY.pulseQuote, lang)}
                 </MaskReveal>
               </h2>
 
@@ -252,64 +207,19 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2B. 5-LEVEL ELECTION STRATEGIST BREAKDOWN — Core Objective */}
-      <section className="border-b border-[#E2E5EC] bg-[#FAF9F7] py-14 lg:py-18">
-        <div className="rise-container">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-2.5">
-                <SectionRule />
-                <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
-                  {lang === 'te' ? 'ఎన్నికల వ్యూహకర్తగా మా సేవలు' : '5-Level Election Strategy'}
-                </span>
-              </div>
-              <h2 className="mt-3 text-[26px] font-bold tracking-[-0.02em] text-[#0B1D3A] sm:text-[32px]">
-                <MaskReveal>
-                  {lang === 'te'
-                    ? 'రాష్ట్రం నుండి బూత్ స్థాయి వరకు మా సేవలు'
-                    : 'State to Booth to Full Campaign'}
-                </MaskReveal>
-              </h2>
-            </div>
-            <Link
-              to={localePath('/services#strategist-levels')}
-              className="group inline-flex shrink-0 items-center gap-1.5 text-[13.5px] font-bold text-[#0B1D3A] hover:text-[#EE3A21]"
-            >
-              <span>{lang === 'te' ? 'పూర్తి సేవల వివరాలు' : 'Explore full breakdown'}</span>
-              <ArrowRight className="h-4 w-4 text-[#EE3A21] transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
+      <CampaignLevels
+        action={
+          <Link
+            to={localePath('/services#strategist-levels')}
+            className="group inline-flex shrink-0 items-center gap-1.5 text-[13.5px] font-bold text-[#0B1D3A] hover:text-[#B8924A]"
+          >
+            <span>{lang === 'te' ? 'పూర్తి సేవల వివరాలు' : 'Explore our services'}</span>
+            <ArrowRight className="h-4 w-4 text-[#B8924A] transition-transform group-hover:translate-x-1" />
+          </Link>
+        }
+      />
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {STRATEGIST_LEVELS.map((lvl) => (
-              <div
-                key={lvl.id}
-                className="flex h-full flex-col rounded-2xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow transition-colors hover:border-[#F78F20]/70"
-              >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B1D3A] font-mono text-[11.5px] font-bold text-[#F78F20]">
-                  {lvl.code}
-                </span>
-                <h3 className="mt-3.5 text-[16px] font-bold text-[#0B1D3A]">
-                  {pick(lvl.level, lang)}
-                </h3>
-                <ul className="mt-3 space-y-2 border-t border-[#ECEFF4] pt-3">
-                  {lvl.items.map((it) => (
-                    <li
-                      key={it.en}
-                      className="flex items-start gap-2 text-[12.5px] leading-snug text-[#3C434F]"
-                    >
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#EE3A21]" />
-                      <span>{pick(it, lang)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. FIVE KEY NUMBERS STRIP — Odometer Counting Metrics + Spotlight Cards */}
+      {/* 3. KEY NUMBERS STRIP — Odometer Counting Metrics + Spotlight Cards */}
       <section className="border-b border-[#DFD0B2] bg-[#F7F6F3] py-14 lg:py-16">
         <div className="rise-container">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -330,7 +240,7 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <StaggerGroup className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5" stagger={0.07}>
+          <StaggerGroup className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6" stagger={0.07}>
             {KEY_METRICS.map((item) => (
               <StaggerItem key={item.id}>
                 <SpotlightCard className="flex h-full flex-col justify-between rounded-xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow rise-card-shadow-hover">
@@ -343,9 +253,11 @@ export const HomePage: React.FC = () => {
                     <p className="text-[13.5px] font-bold text-[#1C1F24]">
                       {pick(item.label, lang)}
                     </p>
-                    <p className="mt-1 text-[12px] leading-snug text-[#5D6675]">
-                      {pick(item.sublabel, lang)}
-                    </p>
+                    {item.sublabel && (
+                      <p className="mt-1 text-[12px] leading-snug text-[#5D6675]">
+                        {pick(item.sublabel, lang)}
+                      </p>
+                    )}
                   </div>
                 </SpotlightCard>
               </StaggerItem>
@@ -487,8 +399,8 @@ export const HomePage: React.FC = () => {
               <h2 className="mt-3 text-[30px] font-bold tracking-[-0.02em] text-[#0B1D3A] sm:text-[36px]">
                 <MaskReveal>
                   {lang === 'te'
-                    ? 'మా ఆరు ముఖ్య సేవలు'
-                    : 'Our six core services'}
+                    ? 'ప్రచార విజయానికి మా ఆరు స్తంభాలు'
+                    : 'Our Six Pillars of Campaign Excellence'}
                 </MaskReveal>
               </h2>
             </div>
@@ -557,103 +469,6 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4B. ENGAGEMENT MODES — Four Simple Ways to Start With RISE */}
-      <section className="rise-navy-grid relative overflow-hidden border-b border-[#1F3B68] bg-[#0B1D3A] py-16 text-white lg:py-20">
-        <div className="rise-container relative">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-2.5">
-                <span className="h-[2px] w-7 rounded-full bg-[#CFA962]" />
-                <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
-                  {lang === 'te' ? 'పనిచేసే విధానాలు' : 'How to Engage RISE'}
-                </span>
-              </div>
-              <h2 className="mt-3 text-[28px] font-bold tracking-[-0.02em] text-white sm:text-[36px]">
-                <MaskReveal>
-                  {lang === 'te'
-                    ? 'మీ అవసరానికి తగ్గ నాలుగు సేవా నమూనాలు'
-                    : 'Four clear ways to engage our team'}
-                </MaskReveal>
-              </h2>
-            </div>
-            <Link
-              to={localePath('/services#engagement-modes')}
-              className="group inline-flex shrink-0 items-center gap-1.5 text-[13.5px] font-semibold text-[#E5CB92] hover:text-white"
-            >
-              <span>{lang === 'te' ? 'సేవలతో పోల్చండి' : 'Compare with services'}</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-
-          <StaggerGroup className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
-            {ENGAGEMENT_MODES_DATA.map((mode) => (
-              <StaggerItem key={mode.id}>
-                <SpotlightCard
-                  tone="dark"
-                  className="h-full rounded-2xl border border-[#CFA962]/28 bg-[#071326]/85 p-6 transition-colors hover:border-[#CFA962]/65"
-                >
-                  <div className="flex h-full flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[13px] font-bold text-[#CFA962]">
-                          {mode.code}
-                        </span>
-                        <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#E3CFA4]">
-                          {pick(mode.cadence, lang)}
-                        </span>
-                      </div>
-                      <h3 className="mt-4 text-[20px] font-bold text-white">
-                        {pick(mode.title, lang)}
-                      </h3>
-                      <p className="mt-2.5 text-[13.5px] leading-[1.68] text-white/78">
-                        {pick(mode.summary, lang)}
-                      </p>
-                      <p className="mt-4 border-t border-white/12 pt-3 text-[12px] leading-relaxed text-[#E3CFA4]">
-                        <span className="font-bold text-[#CFA962]">
-                          {lang === 'te' ? 'సరైనది: ' : 'Best for: '}
-                        </span>
-                        {pick(mode.bestFor, lang)}
-                      </p>
-                    </div>
-
-                    <Link
-                      to={localePath(`/contact?mode=${mode.id}&scope=${mode.scopeParam}`)}
-                      className="group mt-5 inline-flex items-center gap-1.5 text-[13px] font-bold text-[#CFA962] hover:text-white"
-                    >
-                      <span>{lang === 'te' ? 'ఈ మోడ్ ఎంచుకోండి' : 'Discuss this mode'}</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </Link>
-                  </div>
-                </SpotlightCard>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-
-          {/* Compact Integrated Strategy Formula Strip */}
-          <div className="mt-8 rounded-xl border border-[#CFA962]/28 bg-[#08152B]/90 px-5 py-4">
-            <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#CFA962]">
-              {lang === 'te' ? 'సమగ్ర వ్యూహ సమీకరణం' : 'The RISE Integrated Strategy Formula'}
-            </p>
-            <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-white/88">
-              {INTEGRATED_STRATEGY_EQUATION.inputs.map((inp, idx) => (
-                <React.Fragment key={inp.en}>
-                  <span className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1">
-                    {pick(inp, lang)}
-                  </span>
-                  {idx < INTEGRATED_STRATEGY_EQUATION.inputs.length - 1 && (
-                    <span className="font-bold text-[#CFA962]">+</span>
-                  )}
-                </React.Fragment>
-              ))}
-              <span className="font-bold text-[#CFA962]">=</span>
-              <span className="rounded-md border border-[#CFA962]/55 bg-[#B8924A]/20 px-3 py-1 font-bold text-[#F0D9A3]">
-                {pick(INTEGRATED_STRATEGY_EQUATION.result, lang)}
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 5. ACHIEVEMENTS & RECOGNITION PREVIEW — Shutter ClipReveal + Parallax Images */}
       <section className="border-b border-[#E2E5EC] bg-[#F7F6F3] py-16 lg:py-24">
         <div className="rise-container">
@@ -662,14 +477,14 @@ export const HomePage: React.FC = () => {
               <div className="flex items-center gap-2.5">
                 <SectionRule />
                 <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
-                  {lang === 'te' ? 'పురస్కారాలు & గుర్తింపు' : 'Verified Recognition'}
+                  {lang === 'te' ? 'పురస్కారాలు & గుర్తింపు' : 'Awards & Recognition'}
                 </span>
               </div>
               <h2 className="mt-3 text-[30px] font-bold tracking-[-0.02em] text-[#0B1D3A] sm:text-[36px]">
                 <MaskReveal>
                   {lang === 'te'
-                    ? 'జాతీయ & అంతర్జాతీయ గౌరవాలు'
-                    : 'Recognised for electoral research excellence'}
+                    ? 'మేము గర్వించే మైలురాళ్లు'
+                    : 'Our Proud Milestones'}
                 </MaskReveal>
               </h2>
             </div>
@@ -763,40 +578,33 @@ export const HomePage: React.FC = () => {
               tone="dark"
               className="rounded-2xl border border-[#CFA962]/35 bg-[#071326]/88 p-8 shadow-2xl sm:p-12"
             >
-              <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-                <div className="max-w-2xl">
-                  <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
-                    {lang === 'te' ? 'మమ్మల్ని సంప్రదించండి' : 'Get in Touch'}
-                  </p>
-                  <h2 className="mt-3 text-[28px] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[36px]">
-                    {lang === 'te'
-                      ? 'మీ నియోజకవర్గ పరిశోధన లేదా ప్రచార ప్రణాళిక కోసం మాట్లాడండి'
-                      : 'Let’s discuss your constituency or campaign needs'}
-                  </h2>
-                  <p className="mt-3 text-[15.5px] leading-relaxed text-white/75">
-                    {lang === 'te'
-                      ? 'అన్ని చర్చలు మరియు నివేదికలు పూర్తిగా గోప్యంగా ఉంచబడతాయి.'
-                      : 'All discussions, reports, and constituency details are kept private and confidential.'}
-                  </p>
-                </div>
-
-                <div className="flex shrink-0 flex-wrap items-center gap-3.5">
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
+                {lang === 'te' ? 'మమ్మల్ని సంప్రదించండి' : 'Get in Touch'}
+              </p>
+              <h2 className="mt-3 text-[30px] font-bold leading-tight tracking-[-0.02em] text-white sm:text-[42px]">
+                {lang === 'te'
+                  ? '“పెద్ద ఆశయాలకు పదునైన మేధస్సు కావాలి”'
+                  : '“Big Ambitions Deserve Sharp Minds”'}
+              </h2>
+              <div className="mt-8 grid gap-4 md:grid-cols-3">
+                {GET_IN_TOUCH.map(({ to, Icon, title, note }) => (
                   <Link
-                    to={localePath('/contact')}
-                    className="inline-flex items-center gap-2 rounded-[8px] bg-[#B8924A] px-6 py-3.5 text-[14px] font-bold text-[#081428] shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#CFA962]"
+                    key={to}
+                    to={localePath(to)}
+                    className="group flex items-center gap-4 rounded-xl border border-[#CFA962]/45 bg-[#CFA962]/10 px-5 py-4 transition-colors hover:border-[#CFA962] hover:bg-[#B8924A]"
                   >
-                    <span>
-                      {lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}
+                    <Icon className="h-6 w-6 shrink-0 text-[#CFA962] group-hover:text-[#081428]" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[16px] font-bold text-white group-hover:text-[#081428]">
+                        {pick(title, lang)}
+                      </span>
+                      <span className="block text-[13px] text-white/75 group-hover:text-[#081428]">
+                        {pick(note, lang)}
+                      </span>
                     </span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-5 w-5 shrink-0 text-[#CFA962] group-hover:text-[#081428]" />
                   </Link>
-                  <Link
-                    to={localePath('/services')}
-                    className="inline-flex items-center gap-1.5 rounded-[8px] border border-white/25 px-5 py-3.5 text-[14px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-[#CFA962]"
-                  >
-                    <span>{lang === 'te' ? 'మా సేవలు' : 'Our Services'}</span>
-                  </Link>
-                </div>
+                ))}
               </div>
             </SpotlightCard>
           </ScrollScaleFrame>

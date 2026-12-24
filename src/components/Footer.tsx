@@ -5,7 +5,7 @@ import { RiseLogo } from './RiseLogo';
 import { LanguageToggle } from './LanguageToggle';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon, XSocialIcon, YouTubeIcon } from './BrandIcons';
 import { useLanguage } from '../context/LanguageContext';
-import { SITE_CONFIG, SITE_FLAGS } from '../config/siteFlags';
+import { SITE_CONFIG } from '../config/siteFlags';
 
 export const Footer: React.FC = () => {
   const { lang, t, localePath } = useLanguage();
@@ -39,13 +39,21 @@ export const Footer: React.FC = () => {
                   {lang === 'te' ? 'RISE గురించి & వ్యవస్థాపకులు' : 'About & Founder'}
                 </Link>
               </li>
-              {SITE_FLAGS.showTeam && (
-                <li>
-                  <Link to={localePath('/team')} className="hover:text-[#E5CB92]">
-                    {t.nav.team}
-                  </Link>
-                </li>
-              )}
+              <li>
+                <Link to={localePath('/team')} className="hover:text-[#E5CB92]">
+                  {t.nav.team}
+                </Link>
+              </li>
+              <li>
+                <Link to={localePath('/fellowship')} className="hover:text-[#E5CB92]">
+                  {t.nav.fellowship}
+                </Link>
+              </li>
+              <li>
+                <Link to={localePath('/careers')} className="hover:text-[#E5CB92]">
+                  {t.nav.careers}
+                </Link>
+              </li>
               <li>
                 <Link to={localePath('/media')} className="hover:text-[#E5CB92]">
                   {t.nav.media}
@@ -81,7 +89,7 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to={localePath('/insights')} className="hover:text-[#E5CB92]">
+                <Link to={localePath('/services#insights')} className="hover:text-[#E5CB92]">
                   {t.nav.insights}
                 </Link>
               </li>

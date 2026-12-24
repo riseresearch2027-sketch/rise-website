@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { KEY_METRICS, pick } from '../data/blueprintData';
 import { TeluguStatesMap } from './TeluguStatesMap';
 
 const ASSET = '/RISE_Hero_Asset_Pack';
@@ -13,38 +14,14 @@ const MAP_MODES: Array<{ id: string; mode: 'both' | 'ap' | 'ts'; label: string }
   { id: 'ts', mode: 'ts', label: 'Telangana' },
 ];
 
-const STATS = [
-  {
-    icon: `${ASSET}/08_icon_people.svg`,
-    value: '62+',
-    labelEn: 'MLAs Supported',
-    labelTe: 'మద్దతు ఇచ్చిన ఎమ్మెల్యేలు',
-  },
-  {
-    icon: `${ASSET}/09_icon_landmark.svg`,
-    value: '8+',
-    labelEn: 'MPs Supported',
-    labelTe: 'మద్దతు ఇచ్చిన ఎంపీలు',
-  },
-  {
-    icon: `${ASSET}/10_icon_target.svg`,
-    value: '90%',
-    labelEn: 'AP 2024 Survey Accuracy',
-    labelTe: 'AP 2024 సర్వే ఖచ్చితత్వం',
-  },
-  {
-    icon: `${ASSET}/11_icon_chart.svg`,
-    value: '100%',
-    labelEn: 'TS 2023 Prediction',
-    labelTe: 'TS 2023 అంచనా',
-  },
-  {
-    icon: `${ASSET}/12_icon_trophy.svg`,
-    value: '95,235',
-    labelEn: 'Gajuwaka 2024 – Highest MLA Margin in AP',
-    labelTe: 'గాజువాక 2024 – ఏపీ అత్యధిక మెజారిటీ',
-  },
-];
+const STAT_ICONS: Record<(typeof KEY_METRICS)[number]['id'], string> = {
+  mlas: `${ASSET}/08_icon_people.svg`,
+  mps: `${ASSET}/09_icon_landmark.svg`,
+  states: `${ASSET}/13_icon_pin.svg`,
+  campaigns: `${ASSET}/11_icon_chart.svg`,
+  surveys: `${ASSET}/10_icon_target.svg`,
+  margin: `${ASSET}/12_icon_trophy.svg`,
+};
 
 const PRESENCE_STATES = [
   { en: 'Andhra Pradesh', te: 'ఆంధ్రప్రదేశ్' },
@@ -167,7 +144,7 @@ export const CinematicHero: React.FC = () => {
                 className="pointer-events-none absolute bottom-1 right-0 h-[126px] w-[126px] rounded-full bg-gradient-to-br from-[#F36B13]/85 via-[#C44B07]/60 to-transparent blur-[1px] sm:h-[200px] sm:w-[200px]"
               />
               <img
-                src={`${ASSET}/Person_image.png`}
+                src={`${ASSET}/Person_image.webp`}
                 alt="Dr. Praveen Pullata — Chairman & Managing Director, RISE Group"
                 loading="eager"
                 className="relative z-[2] w-full max-w-[148px] select-none object-contain object-bottom drop-shadow-[0_14px_26px_rgba(0,0,0,0.65)] sm:max-w-[230px]"
@@ -287,7 +264,7 @@ export const CinematicHero: React.FC = () => {
           {/* Right Portrait Column — Razor-Sharp Transparent Cutout (`Person_image.png`) + Full Details */}
           <div className="relative flex flex-row items-end justify-start lg:col-span-6">
             <img
-              src={`${ASSET}/Person_image.png`}
+              src={`${ASSET}/Person_image.webp`}
               alt="Dr. Praveen Pullata — Chairman & Managing Director, RISE Group"
               loading="eager"
               className="relative z-[2] -mb-10 -ml-14 w-[88%] max-w-[480px] select-none object-contain object-bottom drop-shadow-[0_24px_50px_rgba(0,0,0,0.65)] xl:-ml-10 xl:max-w-[515px]"
@@ -319,30 +296,26 @@ export const CinematicHero: React.FC = () => {
           </div>
         </div>
 
-        {/* Glassmorphic 5-Metric Bar with Glowing Orange Outline (Exact Mockup Match) */}
-        <div
-          className="relative z-[5] mt-2 rounded-2xl border border-[#FF6A00]/45 bg-[#121010]/78 p-4 shadow-[0_0_40px_-14px_rgba(255,106,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md sm:p-5 lg:mt-0"
-        >
-          <div className="grid grid-cols-2 gap-y-4 divide-white/12 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x">
-            {STATS.map((st, idx) => (
-              <div
-                key={st.value}
-                className={`flex items-start gap-3 px-2 sm:px-4 ${
-                  idx === STATS.length - 1 ? 'col-span-2 pr-12 sm:col-span-1 sm:pr-4' : ''
-                }`}
-              >
+        {/* Headline numbers */}
+        <div className="relative z-[5] mt-2 rounded-2xl border border-[#FF6A00]/45 bg-[#121010]/78 p-4 shadow-[0_0_40px_-14px_rgba(255,106,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md sm:p-5 lg:mt-0">
+          <div className="grid grid-cols-2 gap-y-5 divide-white/12 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_1fr_1fr_1.5fr] lg:divide-x">
+            {KEY_METRICS.map((st) => (
+              <div key={st.id} className="flex items-start gap-3 px-2 sm:px-4">
                 <img
-                  src={st.icon}
+                  src={STAT_ICONS[st.id]}
                   alt=""
                   aria-hidden="true"
                   className="mt-0.5 h-8 w-8 shrink-0 object-contain opacity-95 sm:h-9 sm:w-9"
                 />
                 <div className="min-w-0">
-                  <p className="text-[22px] font-extrabold leading-none tracking-tight text-white sm:text-[26px]">
+                  <p className="text-[24px] font-extrabold leading-none tracking-tight text-white sm:text-[30px]">
                     {st.value}
                   </p>
-                  <p className="mt-1.5 text-[11.5px] font-medium leading-snug text-white/75 sm:text-[12px]">
-                    {lang === 'te' ? st.labelTe : st.labelEn}
+                  <p className="mt-1.5 text-[12px] font-medium leading-snug text-white/80 sm:text-[13px]">
+                    {pick(st.label, lang)}
+                    {st.sublabel && (
+                      <span className="block text-[#FFA452]">{pick(st.sublabel, lang)}</span>
+                    )}
                   </p>
                 </div>
               </div>

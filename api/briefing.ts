@@ -2,66 +2,37 @@
  * Vercel Serverless Function: POST /api/briefing
  *
  * Accepts Confidential Strategic Briefing requests from /en/contact and /te/contact.
- * Validates required fields + mandatory consent + honeypot field.
+ * Validates required fields + mandatory consent + honeypot field, then delivers
+ * through the services configured in _delivery.ts.
  *
- * Delivery priority (configured via Vercel Environment Variables):
- *  1. Supabase REST table `briefing_requests` (`SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`)
- *  2. Resend email API (`RESEND_API_KEY` + `BRIEFING_TO_EMAIL` + `BRIEFING_FROM_EMAIL`)
- *  3. Formspree relay (`FORMSPREE_ENDPOINT`)
- *
- * If none of the above env vars are configured yet, returns HTTP 503 with
- * `{ ok: false, configured: false }` so the frontend honestly informs the user
- * instead of silently dropping inquiries.
+ * If no service is configured, returns HTTP 503 with `{ ok: false, configured: false }`
+ * so the page can ask the visitor to email or call instead of dropping the enquiry.
  */
 
-const DEFAULT_FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgaynnyl';
+import {
+  cleanText,
+  deliver,
+  isEmail,
+  isPhone,
+  parseBody,
+  singleLine,
+  type VercelReq,
+  type VercelRes,
+} from './_delivery.js';
 
 interface BriefingPayload {
-  fullName?: string;
-  contactInfo?: string;
-  designation?: string;
-  roleType?: string;
-  constituencyState?: string;
-  electionType?: string;
-  engagementMode?: string;
-  scope?: string;
-  requestEvidencePack?: boolean;
-  message?: string;
-  consent?: boolean;
-  website?: string; // honeypot
-  lang?: string;
-}
-
-interface VercelReq {
-  method?: string;
-  body?: unknown;
-  headers?: Record<string, string | string[] | undefined>;
-}
-
-interface VercelRes {
-  status: (code: number) => VercelRes;
-  json: (data: unknown) => void;
-  setHeader: (key: string, value: string) => void;
-}
-
-function parseBody(body: unknown): BriefingPayload {
-  if (!body) return {};
-  if (typeof body === 'string') {
-    try {
-      return JSON.parse(body) as BriefingPayload;
-    } catch {
-      return {};
-    }
-  }
-  if (typeof body === 'object') {
-    return body as BriefingPayload;
-  }
-  return {};
-}
-
-function cleanText(val: unknown, maxLen: number): string {
-  if (typeof val !== 'string') return '';
-  return val.trim().slice(0, maxLen);
+  fullName: string;
+  contactInfo: string;
+  designation: string;
+  roleType: string;
+  constituencyState: string;
+  electionType: string;
+  engagementMode: string;
+  scope: string;
+  message: string;
+  consent: boolean;
+  website: string; // honeypot
+  lang: string;
 }
 
 export default async function handler(req: VercelReq, res: VercelRes) {
@@ -72,7 +43,7 @@ export default async function handler(req: VercelReq, res: VercelRes) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
-  const raw = parseBody(req.body);
+  const raw = parseBody<BriefingPayload>(req.body);
 
   // Silent honeypot success for bots
   if (cleanText(raw.website, 200).length > 0) {
@@ -88,19 +59,29 @@ export default async function handler(req: VercelReq, res: VercelRes) {
   const engagementMode = cleanText(raw.engagementMode, 80);
   const scope = cleanText(raw.scope, 100);
   const message = cleanText(raw.message, 4000);
-  const consent = Boolean(raw.consent);
+  const consent = raw.consent === true;
   const lang = raw.lang === 'te' ? 'te' : 'en';
 
-  if (!fullName || !constituencyState || !scope || !message) {
+  if (!fullName || !contactInfo || !constituencyState || !scope || !message) {
     return res.status(400).json({
       ok: false,
+      code: 'missing_fields',
       error: 'Please complete all required fields.',
+    });
+  }
+
+  if (!isEmail(contactInfo) && !isPhone(contactInfo)) {
+    return res.status(400).json({
+      ok: false,
+      code: 'invalid_contact',
+      error: 'Please enter a valid phone number or email address so RISE can reply.',
     });
   }
 
   if (!consent) {
     return res.status(400).json({
       ok: false,
+      code: 'missing_consent',
       error: 'Please confirm confidentiality and data-handling consent before submitting.',
     });
   }
@@ -108,150 +89,73 @@ export default async function handler(req: VercelReq, res: VercelRes) {
   const referenceId = `RISE-${Date.now().toString(36).toUpperCase()}`;
   const submittedAt = new Date().toISOString();
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const resendKey = process.env.RESEND_API_KEY;
-  const briefingTo = process.env.BRIEFING_TO_EMAIL;
-  const briefingFrom = process.env.BRIEFING_FROM_EMAIL;
-  const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT || DEFAULT_FORMSPREE_ENDPOINT;
+  const { configured, delivered } = await deliver({
+    table: 'briefing_requests',
+    row: {
+      reference_id: referenceId,
+      full_name: fullName,
+      contact_info: contactInfo,
+      designation,
+      role_type: roleType,
+      constituency_state: constituencyState,
+      election_type: electionType,
+      engagement_mode: engagementMode,
+      scope,
+      message,
+      consent_given: consent,
+      language: lang,
+      created_at: submittedAt,
+    },
+    subject: singleLine(`[RISE Inquiry] ${referenceId} — ${constituencyState} (${scope})`),
+    text: [
+      `Reference: ${referenceId}`,
+      `Submitted: ${submittedAt}`,
+      `Language: ${lang}`,
+      `Full Name: ${fullName}`,
+      `Phone / Email: ${contactInfo}`,
+      `Designation / Role: ${designation || roleType || 'Not specified'}`,
+      `Constituency / State: ${constituencyState}`,
+      `Service Needed: ${scope}`,
+      'Consent Confirmed: Yes',
+      '',
+      'Message:',
+      message,
+    ].join('\n'),
+    replyTo: isEmail(contactInfo) ? contactInfo : undefined,
+    relay: {
+      formType: 'enquiry',
+      referenceId,
+      fullName,
+      contactInfo,
+      roleType,
+      designation,
+      constituencyState,
+      electionType,
+      engagementMode,
+      scope,
+      message,
+      consent,
+      lang,
+      submittedAt,
+    },
+  });
 
-  const hasBackend =
-    Boolean(supabaseUrl && supabaseKey) ||
-    Boolean(resendKey && briefingTo && briefingFrom) ||
-    Boolean(formspreeEndpoint);
-
-  if (!hasBackend) {
+  if (!configured) {
     return res.status(503).json({
       ok: false,
       configured: false,
-      error:
-        'Live confidential intake delivery is awaiting official backend credentials from RISE.',
+      error: 'Online enquiries are not connected yet. Please email or call RISE.',
     });
   }
 
-  let storedOrSent = false;
-  const errors: string[] = [];
-
-  // 1) Persist to Supabase if configured
-  if (supabaseUrl && supabaseKey) {
-    try {
-      const sbRes = await fetch(`${supabaseUrl.replace(/\/$/, '')}/rest/v1/briefing_requests`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-          Prefer: 'return=minimal',
-        },
-        body: JSON.stringify({
-          reference_id: referenceId,
-          full_name: fullName,
-          designation,
-          constituency_state: constituencyState,
-          scope,
-          message,
-          consent_given: consent,
-          language: lang,
-          created_at: submittedAt,
-        }),
-      });
-      if (sbRes.ok) {
-        storedOrSent = true;
-      } else {
-        errors.push(`supabase:${sbRes.status}`);
-      }
-    } catch {
-      errors.push('supabase:network');
-    }
-  }
-
-  // 2) Send notification email via Resend if configured
-  if (resendKey && briefingTo && briefingFrom) {
-    try {
-      const emailRes = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${resendKey}`,
-        },
-        body: JSON.stringify({
-          from: briefingFrom,
-          to: [briefingTo],
-          subject: `[RISE Inquiry] ${referenceId} — ${scope}`,
-          text: [
-            `Reference: ${referenceId}`,
-            `Submitted: ${submittedAt}`,
-            `Language: ${lang}`,
-            `Full Name: ${fullName}`,
-            `Phone / Email: ${contactInfo || 'Not provided'}`,
-            `Designation / Role: ${designation || 'Not specified'}`,
-            `Constituency / State: ${constituencyState}`,
-            `Service Needed: ${scope}`,
-            `Consent Confirmed: Yes`,
-            '',
-            'Message:',
-            message,
-          ].join('\n'),
-        }),
-      });
-      if (emailRes.ok) {
-        storedOrSent = true;
-      } else {
-        errors.push(`resend:${emailRes.status}`);
-      }
-    } catch {
-      errors.push('resend:network');
-    }
-  }
-
-  // 3) Relay to Formspree if configured
-  if (!storedOrSent && formspreeEndpoint) {
-    try {
-      const fsRes = await fetch(formspreeEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: `[RISE Inquiry] ${referenceId} — ${constituencyState} (${scope})`,
-          referenceId,
-          fullName,
-          contactInfo,
-          roleType,
-          designation,
-          constituencyState,
-          electionType,
-          engagementMode,
-          scope,
-          message,
-          consent,
-          lang,
-          submittedAt,
-        }),
-      });
-      if (fsRes.ok) {
-        storedOrSent = true;
-      } else {
-        errors.push(`formspree:${fsRes.status}`);
-      }
-    } catch {
-      errors.push('formspree:network');
-    }
-  }
-
-  if (!storedOrSent) {
+  if (!delivered) {
     return res.status(502).json({
       ok: false,
       configured: true,
-      error: 'Unable to dispatch briefing request right now. Please try again shortly.',
-      detail: errors.join(','),
+      code: 'delivery_failed',
+      error: 'Unable to send your enquiry right now. Please try again shortly.',
     });
   }
 
-  return res.status(200).json({
-    ok: true,
-    referenceId,
-    submittedAt,
-  });
+  return res.status(200).json({ ok: true, referenceId, submittedAt });
 }

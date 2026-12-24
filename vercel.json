@@ -13,7 +13,13 @@
       ]
     },
     {
-      "source": "/((?!assets/|images/|videos/|api/).*)",
+      "source": "/(images|videos|RISE_Hero_Asset_Pack)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+      ]
+    },
+    {
+      "source": "/((?!assets/|images/|videos/|RISE_Hero_Asset_Pack/|api/).*)",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
       ]

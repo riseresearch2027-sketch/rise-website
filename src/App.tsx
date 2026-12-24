@@ -11,6 +11,7 @@ import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { GoldScrollRail } from './components/MotionPrimitives';
 import { IntroSplash } from './components/IntroSplash';
+import { PageSeo } from './components/PageSeo';
 
 // Retry wrapper for dynamic imports so stale tabs after a Vercel deploy seamlessly reload once instead of blank-screening
 function lazyWithRetry<T extends React.ComponentType<any>>(
@@ -86,7 +87,7 @@ const AboutPage = lazyWithRetry(() => import('./pages/AboutPage').then((m) => ({
 const ServicesPage = lazyWithRetry(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
 const TrackRecordPage = lazyWithRetry(() => import('./pages/TrackRecordPage').then((m) => ({ default: m.TrackRecordPage })));
 const VerificationPage = lazyWithRetry(() => import('./pages/VerificationPage').then((m) => ({ default: m.VerificationPage })));
-const InsightsPage = lazyWithRetry(() => import('./pages/InsightsPage').then((m) => ({ default: m.InsightsPage })));
+const ApplyPage = lazyWithRetry(() => import('./pages/ApplyPage').then((m) => ({ default: m.ApplyPage })));
 const MediaPage = lazyWithRetry(() => import('./pages/MediaPage').then((m) => ({ default: m.MediaPage })));
 const TeamPage = lazyWithRetry(() => import('./pages/TeamPage').then((m) => ({ default: m.TeamPage })));
 const ContactPage = lazyWithRetry(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
@@ -127,7 +128,7 @@ const MobileBriefingBar: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, [pathname]);
 
-  if (pathname.endsWith('/contact')) return null;
+  if (/\/(contact|fellowship|careers)$/.test(pathname)) return null;
 
   return (
     <div
@@ -160,10 +161,12 @@ const LocaleRouteTree: React.FC = () => (
     <Route path="track-record" element={<TrackRecordPage />} />
     <Route path="case-studies" element={<Navigate to="../track-record#case-studies" replace />} />
     <Route path="verification" element={<VerificationPage />} />
-    <Route path="insights" element={<InsightsPage />} />
+    <Route path="insights" element={<Navigate to="../services#insights" replace />} />
     <Route path="why-rise" element={<Navigate to="../about" replace />} />
     <Route path="media" element={<MediaPage />} />
     <Route path="team" element={<TeamPage />} />
+    <Route path="fellowship" element={<ApplyPage key="fellowship" kind="fellowship" />} />
+    <Route path="careers" element={<ApplyPage key="careers" kind="careers" />} />
     <Route path="contact" element={<ContactPage />} />
     <Route path="faq" element={<FaqPage />} />
     <Route path="privacy" element={<LegalPage kind="privacy" />} />
@@ -191,8 +194,8 @@ const AppShell: React.FC = () => (
           <Route path="/work" element={<Navigate to="/en/services" replace />} />
           <Route path="/services" element={<Navigate to="/en/services" replace />} />
           <Route path="/process" element={<Navigate to="/en/services" replace />} />
-          <Route path="/research" element={<Navigate to="/en/insights" replace />} />
-          <Route path="/insights" element={<Navigate to="/en/insights" replace />} />
+          <Route path="/research" element={<Navigate to="/en/services#insights" replace />} />
+          <Route path="/insights" element={<Navigate to="/en/services#insights" replace />} />
           <Route path="/track-record" element={<Navigate to="/en/track-record" replace />} />
           <Route path="/case-studies" element={<Navigate to="/en/track-record#case-studies" replace />} />
           <Route path="/verification" element={<Navigate to="/en/verification" replace />} />
@@ -202,6 +205,9 @@ const AppShell: React.FC = () => (
           <Route path="/regions" element={<Navigate to="/en/track-record" replace />} />
           <Route path="/get-involved" element={<Navigate to="/en/contact" replace />} />
           <Route path="/contact" element={<Navigate to="/en/contact" replace />} />
+          <Route path="/team" element={<Navigate to="/en/team" replace />} />
+          <Route path="/fellowship" element={<Navigate to="/en/fellowship" replace />} />
+          <Route path="/careers" element={<Navigate to="/en/careers" replace />} />
           <Route path="/faq" element={<Navigate to="/en/faq" replace />} />
           <Route path="/privacy" element={<Navigate to="/en/privacy" replace />} />
           <Route path="/disclaimer" element={<Navigate to="/en/disclaimer" replace />} />
@@ -226,6 +232,7 @@ export function App() {
         <SmoothScrollProvider>
           <BrowserRouter>
             <LanguageProvider>
+              <PageSeo />
               <RouteScrollManager />
               <IntroSplash />
               <AppShell />

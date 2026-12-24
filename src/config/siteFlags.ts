@@ -4,8 +4,6 @@
  * written claim clearances arrive from the client.
  */
 export const SITE_FLAGS = {
-  /** Hidden from menu/UI until client provides team member names, roles & bios */
-  showTeam: false,
   /** Hidden until client supplies cleared testimonial quotes & endorsements */
   showTestimonials: false,
   /** Floating vertical highlight reel kept off Home per B2B executive brief */
@@ -85,12 +83,4 @@ export const ELECTION_TYPES = [
   { id: 'local-body', labelEn: 'Local Body / Municipal / Panchayat Election', labelTe: 'స్థానిక సంస్థల / మున్సిపల్ / పంచాయతీ ఎన్నికలు' },
   { id: 'by-election', labelEn: 'By-Election / Rapid Assessment', labelTe: 'ఉప ఎన్నిక / తక్షణ మూల్యాంకనం' },
   { id: 'baseline', labelEn: 'Non-Election Baseline & Performance Audit', labelTe: 'ఎన్నికేతర బేస్‌లైన్ & పనితీరు ఆడిట్' },
-] as const;
-
-export const ENGAGEMENT_MODES = [
-  { id: 'diagnostic', labelEn: '01 · Diagnostic (Rapid Single-Mandate Snapshot)', labelTe: '01 · డయాగ్నస్టిక్ (త్వరిత నియోజకవర్గ నివేదిక)' },
-  { id: 'continuous', labelEn: '02 · Continuous (Recurring Tracking Cadence)', labelTe: '02 · కంటిన్యూయస్ (నిరంతర ట్రాకింగ్)' },
-  { id: 'election-cycle', labelEn: '03 · Election Cycle (Baseline to Polling Day)', labelTe: '03 · ఎన్నికల చక్రం (బేస్‌లైన్ నుండి పోలింగ్ వరకు)' },
-  { id: 'command-centre', labelEn: '04 · Command Centre (Daily War-Room Support)', labelTe: '04 · కమాండ్ సెంటర్ (రోజువారీ వార్-రూమ్ మద్దతు)' },
-  { id: 'unsure', labelEn: 'Not sure yet — help us choose on the briefing call', labelTe: 'ఇంకా నిర్ధారించలేదు — బ్రీఫింగ్‌లో చర్చిద్దాం' },
 ] as const;

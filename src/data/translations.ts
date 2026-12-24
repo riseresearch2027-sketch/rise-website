@@ -17,6 +17,8 @@ export interface Translations {
     insights: string;
     media: string;
     team: string;
+    fellowship: string;
+    careers: string;
     contact: string;
     requestBriefing: string;
     requestBriefingFull: string;
@@ -47,7 +49,7 @@ export const translations: Record<Lang, Translations> = {
     topBarTagline: 'RISE – Indian Political Research & Analysis · Research. Intelligence. Strategy. Execution.',
     nav: {
       home: 'Home',
-      about: 'About',
+      about: 'About Us',
       aboutUs: 'About RISE',
       founder: 'Founder',
       whyRise: 'Why Choose RISE',
@@ -59,7 +61,9 @@ export const translations: Record<Lang, Translations> = {
       verification: 'Public Record',
       insights: 'Insights',
       media: 'Media & Awards',
-      team: 'Team',
+      team: 'Our Team',
+      fellowship: 'Fellowship',
+      careers: 'Careers',
       contact: 'Contact',
       requestBriefing: 'Contact Us',
       requestBriefingFull: 'Contact Us',
@@ -100,7 +104,9 @@ export const translations: Record<Lang, Translations> = {
       verification: 'ప్రజా రికార్డు',
       insights: 'పరిశోధనలు',
       media: 'మీడియా & పురస్కారాలు',
-      team: 'బృందం',
+      team: 'మా బృందం',
+      fellowship: 'ఫెలోషిప్',
+      careers: 'ఉద్యోగాలు',
       contact: 'సంప్రదించండి',
       requestBriefing: 'సంప్రదించండి',
       requestBriefingFull: 'సంప్రదించండి',

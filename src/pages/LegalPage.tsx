@@ -22,8 +22,8 @@ export const LegalPage: React.FC<{ kind: LegalKind }> = ({ kind }) => {
           h: lang === 'te' ? '1. సేకరించే సమాచారం' : '1. Information Collected',
           p:
             lang === 'te'
-              ? 'గోప్యమైన బ్రీఫింగ్ ఫారమ్ ద్వారా మీరు స్వచ్ఛందంగా అందించిన పేరు, హోదా, నియోజకవర్గం/రాష్ట్రం, సేవా పరిధి మరియు సందేశం మాత్రమే సేకరించబడతాయి.'
-              : 'We collect only the information you explicitly provide via our Confidential Briefing Request form: full name, designation/role, constituency/state, scope of interest, and briefing message, alongside your explicit consent confirmation.',
+              ? 'గోప్యమైన బ్రీఫింగ్ ఫారమ్ ద్వారా మీరు స్వచ్ఛందంగా అందించిన పేరు, హోదా, నియోజకవర్గం/రాష్ట్రం, సేవా పరిధి మరియు సందేశం మాత్రమే సేకరించబడతాయి. ఫెలోషిప్, ఉద్యోగాల ఫారమ్‌ల ద్వారా మీ పేరు, ఫోన్, ఇమెయిల్, ప్రాంతం, నేపథ్యం, మీరు ఇచ్చిన ప్రొఫైల్ లేదా రెజ్యూమె లింక్ మరియు సందేశం మీ దరఖాస్తును పరిశీలించడానికి సేకరించబడతాయి.'
+              : 'We collect only the information you explicitly provide via our Confidential Briefing Request form: full name, designation/role, constituency/state, scope of interest, and briefing message, alongside your explicit consent confirmation. The Fellowship and Careers forms collect your name, phone number, email, location, background, any profile or résumé link you add, and your message, so that RISE can consider your application.',
         },
         {
           h: lang === 'te' ? '2. వినియోగం & గోప్యత' : '2. Use & Confidentiality',

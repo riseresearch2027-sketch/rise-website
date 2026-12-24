@@ -9,49 +9,24 @@ export function pick(text: BiText, lang: Lang): string {
   return lang === 'te' ? text.te : text.en;
 }
 
-/** Section 5.3 — Five homepage number cards */
+/** Headline numbers supplied by RISE (24 Dec 2026). Shown in the hero, on Home and on Track Record. */
 export const KEY_METRICS: {
-  id: string;
+  id: 'mlas' | 'mps' | 'states' | 'campaigns' | 'surveys' | 'margin';
   value: string;
   label: BiText;
-  sublabel: BiText;
+  sublabel?: BiText;
   needsVerification?: boolean;
 }[] = [
-  {
-    id: 'mlas',
-    value: '62+',
-    label: { en: 'Contested MLA Strategies', te: 'ఎమ్మెల్యే వ్యూహాత్మక పోరాటాలు' },
-    sublabel: { en: '100% strategy success rate', te: '100% వ్యూహాత్మక విజయ రేటు' },
-    needsVerification: true,
-  },
+  { id: 'mlas', value: '200+', label: { en: 'MLAs', te: 'ఎమ్మెల్యేలు' }, needsVerification: true },
+  { id: 'mps', value: '20+', label: { en: 'MPs', te: 'ఎంపీలు' }, needsVerification: true },
+  { id: 'states', value: '6', label: { en: 'States', te: 'రాష్ట్రాలు' } },
+  { id: 'campaigns', value: '100+', label: { en: 'Campaigns', te: 'ప్రచారాలు' }, needsVerification: true },
+  { id: 'surveys', value: '100%', label: { en: 'Survey Success', te: 'సర్వే విజయం' }, needsVerification: true },
   {
     id: 'margin',
     value: '95,235',
-    label: { en: 'Highest 2024 AP Margin', te: '2024 ఏపీ అత్యధిక మెజారిటీ' },
-    sublabel: { en: 'Gajuwaka Assembly Constituency', te: 'గాజువాక అసెంబ్లీ నియోజకవర్గం' },
-    needsVerification: true,
-  },
-  {
-    id: 'accuracy',
-    value: '90%',
-    label: { en: 'Survey Projection Accuracy', te: 'సర్వే అంచనాల ఖచ్చితత్వం' },
-    sublabel: { en: '2024 AP Assembly projections', te: '2024 ఏపీ అసెంబ్లీ అంచనాలు' },
-    needsVerification: true,
-  },
-  {
-    id: 'states',
-    value: '6',
-    label: { en: 'States Covered', te: 'రాష్ట్రాలలో సేవలు' },
-    sublabel: {
-      en: 'AP · TS · TN · KA · Delhi · Maharashtra',
-      te: 'AP · TS · TN · KA · ఢిల్లీ · మహారాష్ట్ర',
-    },
-  },
-  {
-    id: 'tiers',
-    value: '5',
-    label: { en: 'Intelligence Tiers', te: 'నిఘా విశ్లేషణ స్థాయిలు' },
-    sublabel: { en: 'State · PC · AC · Booth · Sentiment', te: 'రాష్ట్రం · ఎంపీ · ఎమ్మెల్యే · బూత్ · అభిప్రాయం' },
+    label: { en: 'Highest Majority in AP 2024', te: 'ఏపీ 2024లో అత్యధిక మెజారిటీ' },
+    sublabel: { en: 'Gajuwaka AC', te: 'గాజువాక అసెంబ్లీ నియోజకవర్గం' },
   },
 ];
 
@@ -176,7 +151,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
   {
     id: 'constituency-intelligence',
     code: '01',
-    image: '/images/services/constituency-gis.jpg',
+    image: '/images/services/constituency-gis.webp',
     title: {
       en: 'Constituency Profiling & Analysis',
       te: 'నియోజకవర్గ ప్రొఫైలింగ్ & విశ్లేషణ',
@@ -203,7 +178,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
   {
     id: 'public-opinion',
     code: '02',
-    image: '/images/services/public-opinion.jpg',
+    image: '/images/services/public-opinion.webp',
     title: {
       en: 'Surveys & Public Opinion Research',
       te: 'సర్వేలు & ప్రజాభిప్రాయ పరిశోధన',
@@ -230,7 +205,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
   {
     id: 'leadership-audits',
     code: '03',
-    image: '/images/services/leadership-audit.jpg',
+    image: '/images/services/leadership-audit.webp',
     title: {
       en: 'Candidate & Leadership Assessment',
       te: 'అభ్యర్థి & నాయకత్వ మూల్యాంకనం',
@@ -256,7 +231,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
   {
     id: 'opposition-intelligence',
     code: '04',
-    image: '/images/services/opposition-intel.jpg',
+    image: '/images/services/opposition-intel.webp',
     title: {
       en: 'Opposition Analysis & Political Research',
       te: 'ప్రతిపక్ష విశ్లేషణ & రాజకీయ పరిశోధన',
@@ -283,7 +258,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
   {
     id: 'strategic-comms',
     code: '05',
-    image: '/images/services/strategic-comms.jpg',
+    image: '/images/services/strategic-comms.webp',
     title: {
       en: 'Public Issues & Messaging Strategy',
       te: 'ప్రజా సమస్యలు & సందేశ వ్యూహం',
@@ -310,7 +285,7 @@ export const SERVICE_MODULES: ServiceModule[] = [
   {
     id: 'war-room',
     code: '06',
-    image: '/images/services/war-room.jpg',
+    image: '/images/services/war-room.webp',
     title: {
       en: 'Campaign Management & Election War Room',
       te: 'ప్రచార నిర్వహణ & ఎన్నికల వార్ రూమ్',
@@ -1008,8 +983,8 @@ export const OFFICIAL_FAQS: { q: BiText; a: BiText }[] = [
   {
     q: { en: 'What levels do you study?', te: 'మీరు ఏ స్థాయిలలో విశ్లేషణ చేస్తారు?' },
     a: {
-      en: 'Five levels: State, Parliamentary Constituency, Assembly Constituency, Booth, and Voter Sentiment.',
-      te: 'ఐదు స్థాయిలు: రాష్ట్రం, పార్లమెంట్ నియోజకవర్గం, అసెంబ్లీ నియోజకవర్గం, బూత్ మరియు ఓటర్ల అభిప్రాయం.',
+      en: 'Five levels: State, Parliamentary Constituency (PC), Assembly Constituency (AC), Mandal, and Village & Booth.',
+      te: 'ఐదు స్థాయిలు: రాష్ట్రం, పార్లమెంట్ నియోజకవర్గం, అసెంబ్లీ నియోజకవర్గం, మండలం మరియు గ్రామం & బూత్.',
     },
   },
   {
@@ -1035,7 +1010,7 @@ export const FOUNDER_DATA = {
     en: 'Chairman & Managing Director, RISE Group · Founder, RISE Political Research & Analysis',
     te: 'చైర్మన్ & మేనేజింగ్ డైరెక్టర్, RISE గ్రూప్ · వ్యవస్థాపకులు, RISE పొలిటికల్ రీసెర్చ్ & అనాలిసిస్',
   },
-  portraitCutout: '/images/client/praveen-pullata-cutout.png',
+  portraitCutout: '/images/client/praveen-pullata-cutout.webp',
   portraitSquare: '/images/client/praveen-pullata.jpg',
   quote: {
     en: 'People first. Data before assumptions. Ground reality before perception. Performance before publicity.',
@@ -1095,6 +1070,17 @@ export const FOUNDER_DATA = {
     },
   ],
 };
+
+/** Our Team page. The founder comes from FOUNDER_DATA. */
+export const TEAM_MEMBERS: { id: string; name: BiText; role: BiText; credential: BiText; image: string }[] = [
+  {
+    id: 'santhosh-kumar-velamala',
+    name: { en: 'Santhosh Kumar Velamala', te: 'సంతోష్ కుమార్ వెలమల' },
+    role: { en: 'Senior Political Consultant', te: 'సీనియర్ పొలిటికల్ కన్సల్టెంట్' },
+    credential: { en: 'NIT Warangal', te: 'NIT వరంగల్' },
+    image: '/images/team/santhosh-kumar-velamala.webp',
+  },
+];
 
 /** Authentic Client Award Photos already verified & stored locally */
 export const AWARDS_GALLERY = [
@@ -1160,7 +1146,7 @@ export const AWARDS_GALLERY = [
   },
   {
     id: 'award-bharat-vibhushan',
-    image: '/images/awards/bharat-vibhushan-puraskar.jpg',
+    image: '/images/awards/bharat-vibhushan-puraskar.webp',
     caption: {
       en: 'Bharat Vibhushan Puraskar honour presented at ICSRR ceremony',
       te: 'ICSRR వేడుకలో భారత్ విభూషణ్ పురస్కార సత్కారం',
@@ -1175,7 +1161,7 @@ export const AWARDS_GALLERY = [
   },
   {
     id: 'award-et-now',
-    image: '/images/awards/et-now-award-ceremony.jpg',
+    image: '/images/awards/et-now-award-ceremony.webp',
     caption: {
       en: 'Citation & medal honour featured on ET NOW',
       te: 'ET NOW వేదికపై పతకం & ప్రశంసా పత్రం సత్కారం',
@@ -1225,7 +1211,7 @@ export const VERIFIED_PRESS = [
       en: 'Statewide constituency evaluation ranking Vijayawada East MLA Gadde Rama Mohan first on leadership and public service.',
       te: 'విజయవాడ తూర్పు ఎమ్మెల్యే గద్దె రామ్మోహన్‌కు ప్రథమ స్థానం లభించిన రాష్ట్రస్థాయి సర్వే.',
     },
-    image: '/images/media/oneindia_mla.jpg',
+    image: '/images/media/oneindia_mla.webp',
     url: 'https://telugu.oneindia.com/news/andhra-pradesh/rise-survey-2026-top-10-performing-mlas-of-andhra-pradesh-announced-gadde-rama-mohan-ranks-first-492141.html',
   },
   {
@@ -1241,7 +1227,7 @@ export const VERIFIED_PRESS = [
       en: 'Profile chronicling RISE’s transition from journalism roots into structured political strategy and campaign analytics.',
       te: 'జర్నలిజం నుండి వ్యూహాత్మక రాజకీయ పరిశోధనా సంస్థగా RISE ప్రయాణం.',
     },
-    image: '/images/media/foundermag.jpg',
+    image: '/images/media/foundermag.webp',
     url: 'https://foundermagazine.in/crafting-political-success-the-rise-of-praveen-pullata/',
   },
   {
@@ -1257,7 +1243,7 @@ export const VERIFIED_PRESS = [
       en: 'Executive feature highlighting data-driven campaign consultancy and 2022–2024 industry recognition.',
       te: 'డేటా ఆధారిత కన్సల్టింగ్ మరియు 2022–2024 మధ్య లభించిన పురస్కారాలు.',
     },
-    image: '/images/media/asiaconnect.jpg',
+    image: '/images/media/asiaconnect.webp',
     url: 'https://asiaconnectmagazine.com/mastering-political-landscapes-the-success-story-of-praveen-pullata/',
   },
   {
@@ -1273,7 +1259,7 @@ export const VERIFIED_PRESS = [
       en: 'Joint healthcare outreach by RISE and Mahatma Gandhi Cancer Hospital deploying a 15-member medical team at Sompeta Government Hospital.',
       te: 'మహాత్మా గాంధీ క్యాన్సర్ ఆసుపత్రి సహకారంతో 15 మంది ప్రత్యేక వైద్య బృందం సేవలందించిన ఉచిత వైద్య శిబిరం.',
     },
-    image: '/images/media/hmtv_sompeta.jpg',
+    image: '/images/media/hmtv_sompeta.webp',
     url: 'https://assets.hmtvlive.com/telugu-news/srikakulam/free-mega-cancer-screening-camp-for-women-and-men-219430',
   },
   {
@@ -1289,7 +1275,7 @@ export const VERIFIED_PRESS = [
       en: 'Public statement urging non-political administrative action on women’s safety and law & order — demonstrating RISE’s independent civic stance.',
       te: 'రాజకీయాలకు అతీతంగా మహిళల భద్రత మరియు శాంతిభద్రతలపై తక్షణ చర్యలు కోరుతూ చేసిన బహిరంగ విజ్ఞప్తి.',
     },
-    image: '/images/media/oneindia_tuni.jpg',
+    image: '/images/media/oneindia_tuni.webp',
     url: 'https://telugu.oneindia.com/news/andhra-pradesh/survey-expert-praveen-pullata-key-suggestion-to-cm-chandrababu-on-tuni-kandukuru-incidents-457153.html',
   },
   {
@@ -1305,7 +1291,7 @@ export const VERIFIED_PRESS = [
       en: 'Constituency-by-constituency risk, safe, and mixed-zone assessment across Konaseema, East Godavari, and Kakinada ahead of local body polls.',
       te: 'కోనసీమ, తూర్పు గోదావరి & కాకినాడ జిల్లాల్లో రిస్క్, సేఫ్ మరియు మిక్స్‌డ్ జోన్ల వారీగా RISE సర్వే విశ్లేషణ.',
     },
-    image: '/images/media/oktelugu_eg.jpg',
+    image: '/images/media/oktelugu_eg.webp',
     url: 'https://oktelugu.com/andhra-pradesh/ap-local-body-elections-rise-praveen-pullata-east-godavari-survey-644176.html',
   },
 ];
@@ -1357,7 +1343,7 @@ export const PRESS_STATEMENTS: {
       en: '“Non-Political and a Responsible Post — please examine this beyond party lines. As a citizen of Andhra Pradesh, this is the moment to act.”',
       te: '“రాజకీయాలకు అతీతంగా పరిశీలించండి. ఆంధ్రప్రదేశ్ పౌరునిగా స్పందించాల్సిన సమయం ఇదే.”',
     },
-    image: '/images/media/oneindia_tuni.jpg',
+    image: '/images/media/oneindia_tuni.webp',
     url: 'https://telugu.oneindia.com/news/andhra-pradesh/survey-expert-praveen-pullata-key-suggestion-to-cm-chandrababu-on-tuni-kandukuru-incidents-457153.html',
     tier: 'press',
   },
@@ -1374,7 +1360,7 @@ export const PRESS_STATEMENTS: {
       en: 'Mapped Konaseema, East Godavari, and Kakinada into Risk, Safe, and Mixed zones ahead of local body elections — flagging Razole, P. Gannavaram, and Ramachandrapuram as high-competition seats.',
       te: 'కోనసీమ, తూర్పు గోదావరి & కాకినాడ జిల్లాలలో రాజోలు, పి. గన్నవరం, రామచంద్రాపురం సహా నియోజకవర్గాలను రిస్క్, సేఫ్ మరియు మిక్స్‌డ్ జోన్లుగా వర్గీకరించిన RISE సర్వే.',
     },
-    image: '/images/media/oktelugu_eg.jpg',
+    image: '/images/media/oktelugu_eg.webp',
     url: 'https://oktelugu.com/andhra-pradesh/ap-local-body-elections-rise-praveen-pullata-east-godavari-survey-644176.html',
     tier: 'press',
   },
@@ -1458,7 +1444,7 @@ export const SRIKAKULAM_INITIATIVES: {
       en: '15-member specialized medical team delivering free breast, cervical, Pap smear, and oral cancer screenings at Sompeta Government Hospital; Dr. Bendalam Ashok attended as chief guest.',
       te: '15 మంది వైద్య నిపుణుల బృందంతో మహిళలు & పురుషులకు ఉచిత క్యాన్సర్ స్క్రీనింగ్ సేవలు; ముఖ్య అతిథిగా డా. బెందాళం అశోక్.',
     },
-    image: '/images/media/hmtv_sompeta.jpg',
+    image: '/images/media/hmtv_sompeta.webp',
     sourceLabel: 'HMTV Live',
     sourceUrl:
       'https://assets.hmtvlive.com/telugu-news/srikakulam/free-mega-cancer-screening-camp-for-women-and-men-219430',
@@ -1739,69 +1725,64 @@ export const VERIFICATION_LEDGER: LedgerRecord[] = [
 /** Placeholder Testimonials (hidden by SITE_FLAGS.showTestimonials = false) */
 export const TESTIMONIALS_LIST: { quote: BiText; author: BiText; role: BiText }[] = [];
 
-/** Phase 1 — Who We Serve (clear B2B entry points for parties & MP/MLA aspirants) */
+/** Home, second screen: "The Leadership Landscape" */
 export interface AudienceCard {
   id: string;
-  roleParam: string;
-  scopeParam: string;
-  tag: BiText;
+  code: string;
   title: BiText;
+  subtitle: BiText;
   summary: BiText;
   points: BiText[];
-  cta: BiText;
 }
 
 export const WHO_WE_SERVE: AudienceCard[] = [
   {
     id: 'parties',
-    roleParam: 'party-leadership',
-    scopeParam: 'public-opinion',
-    tag: { en: 'Party Support', te: 'పార్టీ స్థాయి' },
+    code: '01',
     title: { en: 'Political Parties', te: 'రాజకీయ పార్టీలు' },
+    subtitle: { en: 'Institutional Research & Organisational Intelligence', te: 'సంస్థాగత పరిశోధన & విశ్లేషణ' },
     summary: {
-      en: 'Practical ground research, surveys, and campaign planning based on real voter feedback.',
-      te: 'వాస్తవ ఓటర్ల అభిప్రాయం ఆధారంగా క్షేత్రస్థాయి పరిశోధన, సర్వేలు మరియు ప్రచార ప్రణాళిక.',
+      en: 'Comprehensive research and analytical support to understand regional dynamics, organisational performance and public issues.',
+      te: 'ప్రాంతీయ పరిస్థితులు, సంస్థాగత పనితీరు మరియు ప్రజా సమస్యలను అర్థం చేసుకునేందుకు సమగ్ర పరిశోధన, విశ్లేషణ మద్దతు.',
     },
     points: [
-      { en: 'Opinion & ground surveys', te: 'ఒపీనియన్ & క్షేత్రస్థాయి సర్వేలు' },
-      { en: 'Public-issue mapping & opposition analysis', te: 'ప్రజా సమస్యల గుర్తింపు & ప్రతిపక్ష విశ్లేషణ' },
-      { en: 'Election war-room design & monitoring', te: 'ఎన్నికల వార్-రూమ్ రూపకల్పన & పర్యవేక్షణ' },
+      { en: 'State and regional political trend analysis', te: 'రాష్ట్ర, ప్రాంతీయ రాజకీయ ధోరణుల విశ్లేషణ' },
+      { en: 'Public opinion and ground-level surveys', te: 'ప్రజాభిప్రాయ & క్షేత్రస్థాయి సర్వేలు' },
+      { en: 'Government performance assessment', te: 'ప్రభుత్వ పనితీరు అంచనా' },
+      { en: 'Organisational and constituency mapping', te: 'సంస్థాగత & నియోజకవర్గ మ్యాపింగ్' },
     ],
-    cta: { en: 'Contact Us', te: 'సంప్రదించండి' },
   },
   {
     id: 'representatives',
-    roleParam: 'sitting-representative',
-    scopeParam: 'leadership-audits',
-    tag: { en: 'Performance Reports', te: 'పనితీరు నివేదికలు' },
-    title: { en: 'Sitting MLAs & MPs', te: 'సిట్టింగ్ ఎమ్మెల్యేలు & ఎంపీలు' },
+    code: '02',
+    title: { en: 'Sitting MPs & MLAs', te: 'సిట్టింగ్ ఎంపీలు & ఎమ్మెల్యేలు' },
+    subtitle: { en: 'Performance Assessment & Constituency Intelligence', te: 'పనితీరు అంచనా & నియోజకవర్గ విశ్లేషణ' },
     summary: {
-      en: 'Honest feedback on public perception, constituency development, and local issues.',
-      te: 'ప్రజాభిప్రాయం, నియోజకవర్గ అభివృద్ధి మరియు స్థానిక సమస్యలపై నిష్పాక్షిక నివేదికలు.',
+      en: 'Research-based assessments of constituency development, public priorities and leadership perception.',
+      te: 'నియోజకవర్గ అభివృద్ధి, ప్రజా ప్రాధాన్యతలు మరియు నాయకత్వంపై అభిప్రాయాల పరిశోధన ఆధారిత అంచనా.',
     },
     points: [
-      { en: 'MLA & MP performance reports', te: 'ఎమ్మెల్యే & ఎంపీ పనితీరు నివేదికలు' },
-      { en: 'Mandal-wise & booth-level analysis', te: 'మండలం & బూత్ స్థాయి విశ్లేషణ' },
-      { en: 'Leadership perception studies', te: 'నాయకత్వ అభిప్రాయ అధ్యయనాలు' },
+      { en: 'MLA and MP performance assessments', te: 'ఎమ్మెల్యే, ఎంపీ పనితీరు అంచనాలు' },
+      { en: 'Constituency development analysis', te: 'నియోజకవర్గ అభివృద్ధి విశ్లేషణ' },
+      { en: 'Mandal-wise and booth-level research', te: 'మండల & బూత్ స్థాయి పరిశోధన' },
+      { en: 'Public issue and sentiment studies', te: 'ప్రజా సమస్యలు & మనోభావాల అధ్యయనాలు' },
     ],
-    cta: { en: 'Contact Us', te: 'సంప్రదించండి' },
   },
   {
     id: 'aspirants',
-    roleParam: 'contesting-aspirant',
-    scopeParam: 'constituency-intelligence',
-    tag: { en: 'Campaign Planning', te: 'ప్రచార ప్రణాళిక' },
-    title: { en: 'MP / MLA Candidates', te: 'ఎంపీ / ఎమ్మెల్యే అభ్యర్థులు' },
+    code: '03',
+    title: { en: 'MP & MLA Aspirants', te: 'ఎంపీ & ఎమ్మెల్యే ఆశావహులు' },
+    subtitle: { en: 'Constituency Assessment & Leadership Readiness', te: 'నియోజకవర్గ అంచనా & నాయకత్వ సంసిద్ధత' },
     summary: {
-      en: 'Clear constituency study, candidate assessment, and field campaign support.',
-      te: 'స్పష్టమైన నియోజకవర్గ అధ్యయనం, అభ్యర్థి మూల్యాంకనం మరియు క్షేత్ర ప్రచార మద్దతు.',
+      en: 'Comprehensive constituency studies and candidate assessments to provide a clear understanding of the local environment.',
+      te: 'స్థానిక పరిస్థితులపై స్పష్టమైన అవగాహన కోసం సమగ్ర నియోజకవర్గ అధ్యయనాలు మరియు అభ్యర్థి అంచనాలు.',
     },
     points: [
-      { en: 'Constituency profiling & margin analysis', te: 'నియోజకవర్గ ప్రొఫైలింగ్ & మెజారిటీ విశ్లేషణ' },
-      { en: 'Candidate assessment & local messaging', te: 'అభ్యర్థి మూల్యాంకనం & స్థానిక సందేశాలు' },
-      { en: 'Field-team & volunteer network planning', te: 'క్షేత్ర బృందం & వాలంటీర్ నెట్‌వర్క్ ప్రణాళిక' },
+      { en: 'Constituency profiling and historical analysis', te: 'నియోజకవర్గ ప్రొఫైలింగ్ & గత ఎన్నికల విశ్లేషణ' },
+      { en: 'Candidate and local leadership assessment', te: 'అభ్యర్థి & స్థానిక నాయకత్వ అంచనా' },
+      { en: 'Assembly-wise and mandal-level studies', te: 'అసెంబ్లీ వారీ & మండల స్థాయి అధ్యయనాలు' },
+      { en: 'Public issue identification', te: 'ప్రజా సమస్యల గుర్తింపు' },
     ],
-    cta: { en: 'Contact Us', te: 'సంప్రదించండి' },
   },
 ];
 
@@ -1820,80 +1801,6 @@ export const INTEGRATED_STRATEGY_EQUATION: {
   ],
   result: { en: 'Winning Election Strategy', te: 'విజయవంతమైన ఎన్నికల వ్యూహం' },
 };
-
-/** Phase 1 — 4 Clear Engagement Modes (from RISE Group Client-Ready Brochure p.7) */
-export interface EngagementModeItem {
-  id: 'diagnostic' | 'continuous' | 'election-cycle' | 'command-centre';
-  code: string;
-  title: BiText;
-  cadence: BiText;
-  summary: BiText;
-  bestFor: BiText;
-  scopeParam: string;
-}
-
-export const ENGAGEMENT_MODES_DATA: EngagementModeItem[] = [
-  {
-    id: 'diagnostic',
-    code: '01',
-    title: { en: 'Diagnostic', te: 'డయాగ్నస్టిక్' },
-    cadence: { en: 'Rapid 1-Time Sprint', te: 'త్వరిత ఒకసారి సమీక్ష' },
-    summary: {
-      en: 'Focused baseline study answering one critical question: where do you stand right now, and what must change first?',
-      te: 'మీ ప్రస్తుత స్థితి ఏమిటి మరియు మొదట ఏమి మార్చాలి అనే కీలక ప్రశ్నకు సమాధానమిచ్చే త్వరిత బేస్‌లైన్ అధ్యయనం.',
-    },
-    bestFor: {
-      en: 'First-time aspirants, ticket evaluation, or single-seat reality checks.',
-      te: 'కొత్త ఆశావహులు, టికెట్ మూల్యాంకనం లేదా ఒక నియోజకవర్గ వాస్తవ పరిస్థితి అంచనా.',
-    },
-    scopeParam: 'constituency-intelligence',
-  },
-  {
-    id: 'continuous',
-    code: '02',
-    title: { en: 'Continuous', te: 'కంటిన్యూయస్' },
-    cadence: { en: 'Monthly / Quarterly Cadence', te: 'నెలవారీ / త్రైమాసిక విశ్లేషణ' },
-    summary: {
-      en: 'Recurring voter sentiment waves, issue heat trackers, and leadership feedback so trends are spotted months early.',
-      te: 'ఓటర్ల మనోభావ మార్పులను నెలల ముందే గుర్తించేందుకు నిరంతర సర్వేలు, సమస్యల ట్రాకర్లు మరియు నాయకత్వ ఫీడ్‌బ్యాక్.',
-    },
-    bestFor: {
-      en: 'Sitting MLAs, MPs, and party units building steady long-term momentum.',
-      te: 'సిట్టింగ్ ఎమ్మెల్యేలు, ఎంపీలు మరియు దీర్ఘకాలిక బలాన్ని పెంచుకునే పార్టీ విభాగాలు.',
-    },
-    scopeParam: 'public-opinion',
-  },
-  {
-    id: 'election-cycle',
-    code: '03',
-    title: { en: 'Election Cycle', te: 'ఎన్నికల చక్రం' },
-    cadence: { en: 'Baseline to Polling Day', te: 'బేస్‌లైన్ నుండి పోలింగ్ వరకు' },
-    summary: {
-      en: 'Full-cycle partnership linking research, GIS targeting, narrative planning, candidate positioning, and booth execution.',
-      te: 'పరిశోధన, GIS టార్గెటింగ్, కథన ప్రణాళిక, అభ్యర్థి పొజిషనింగ్ మరియు బూత్ అమలును అనుసంధానించే పూర్తి-చక్ర భాగస్వామ్యం.',
-    },
-    bestFor: {
-      en: 'Assembly, Lok Sabha, and local body campaigns seeking end-to-end discipline.',
-      te: 'అసెంబ్లీ, లోక్‌సభ మరియు స్థానిక సంస్థల ఎన్నికల పూర్తి స్థాయి క్రమశిక్షణ కోసం.',
-    },
-    scopeParam: 'war-room',
-  },
-  {
-    id: 'command-centre',
-    code: '04',
-    title: { en: 'Command Centre', te: 'కమాండ్ సెంటర్' },
-    cadence: { en: 'Daily War-Room Support', te: 'రోజువారీ వార్-రూమ్ మద్దతు' },
-    summary: {
-      en: 'High-cadence election war room combining daily briefs, live field feedback, escalation alerts, and rapid course correction.',
-      te: 'రోజువారీ బ్రీఫ్స్, లైవ్ ఫీల్డ్ ఫీడ్‌బ్యాక్, తక్షణ అలర్ట్‌లు మరియు సత్వర సవరణలతో కూడిన అత్యుత్తమ ఎన్నికల వార్ రూమ్.',
-    },
-    bestFor: {
-      en: 'Peak campaign windows, multi-seat clusters, and high-stakes battlegrounds.',
-      te: 'ప్రధాన ప్రచార సమయం, బహుళ నియోజకవర్గాలు మరియు కీలక పోటీ స్థానాల కోసం.',
-    },
-    scopeParam: 'war-room',
-  },
-];
 
 /** Phase 1 — Survey Types (from aaraa.org benchmark + RISE research scope) */
 export const SURVEY_TYPES_DATA: {
@@ -2446,11 +2353,12 @@ export const PUBLISHED_SURVEYS_ARCHIVE: SurveyArchiveItem[] = [
   },
 ];
 
-/** Official Client Message (22 Dec 2026) — 5-Level Strategist Service Breakdown */
+/** Client copy (24 Dec 2026) — Integrated Campaign Intelligence at Every Level */
 export interface StrategistLevelItem {
   id: string;
   code: string;
   level: BiText;
+  motto: BiText;
   items: BiText[];
 }
 
@@ -2459,58 +2367,60 @@ export const STRATEGIST_LEVELS: StrategistLevelItem[] = [
     id: 'state-level',
     code: '01',
     level: { en: 'State Level', te: 'రాష్ట్ర స్థాయి' },
+    motto: { en: 'Read the Mandate', te: 'ప్రజాతీర్పును చదవండి' },
     items: [
-      { en: 'Political trend analysis', te: 'రాజకీయ ధోరణుల విశ్లేషణ' },
-      { en: 'Regional political mapping', te: 'ప్రాంతీయ రాజకీయ మ్యాపింగ్' },
-      { en: 'Public-issue identification', te: 'ప్రజా సమస్యల గుర్తింపు' },
-      { en: 'Government performance assessment', te: 'ప్రభుత్వ పనితీరు అంచనా' },
+      { en: 'Statewide political trend intelligence', te: 'రాష్ట్రవ్యాప్త రాజకీయ ధోరణుల విశ్లేషణ' },
+      { en: 'Region-wise political mapping', te: 'ప్రాంతాల వారీ రాజకీయ మ్యాపింగ్' },
+      { en: 'Early identification of public issues', te: 'ప్రజా సమస్యల ముందస్తు గుర్తింపు' },
+      { en: 'Government performance scorecard', te: 'ప్రభుత్వ పనితీరు స్కోర్‌కార్డ్' },
     ],
   },
   {
     id: 'parliamentary-level',
     code: '02',
-    level: { en: 'Parliamentary Level', te: 'పార్లమెంట్ స్థాయి' },
+    level: { en: 'PC Level', te: 'పార్లమెంట్ స్థాయి' },
+    motto: { en: 'Map the Battleground', te: 'పోటీ క్షేత్రాన్ని మ్యాప్ చేయండి' },
     items: [
-      { en: 'Constituency intelligence', te: 'నియోజకవర్గ నిఘా విశ్లేషణ' },
-      { en: 'Candidate assessment', te: 'అభ్యర్థి అంచనా' },
-      { en: 'Assembly-wise strategy', te: 'అసెంబ్లీ వారీ వ్యూహం' },
-      { en: 'Political opportunity mapping', te: 'రాజకీయ అవకాశాల మ్యాపింగ్' },
+      { en: '360° parliamentary constituency intelligence', te: '360° పార్లమెంట్ నియోజకవర్గ విశ్లేషణ' },
+      { en: 'Winnability-focused candidate assessment', te: 'గెలుపు అవకాశాల ఆధారిత అభ్యర్థి అంచనా' },
+      { en: 'Assembly segment-wise roadmap', te: 'అసెంబ్లీ సెగ్మెంట్ వారీ రోడ్‌మ్యాప్' },
+      { en: 'Opportunity and vulnerability mapping', te: 'అవకాశాలు & బలహీనతల మ్యాపింగ్' },
     ],
   },
   {
     id: 'assembly-level',
     code: '03',
-    level: { en: 'Assembly Level', te: 'అసెంబ్లీ స్థాయి' },
+    level: { en: 'AC Level', te: 'అసెంబ్లీ స్థాయి' },
+    motto: { en: 'Win the Narrative', te: 'ప్రజల్లో మీ కథనాన్ని గెలిపించండి' },
     items: [
-      { en: 'Mandal strategy', te: 'మండల స్థాయి వ్యూహం' },
-      { en: 'Local leadership assessment', te: 'స్థానిక నాయకత్వ అంచనా' },
-      { en: 'Issue-based campaign planning', te: 'సమస్యల ఆధారిత ప్రచార ప్రణాళిక' },
-      { en: 'Voter sentiment analysis', te: 'ఓటర్ల మనోభావాల విశ్లేషణ' },
+      { en: 'Voter sentiment tracking', te: 'ఓటర్ల మనోభావాల ట్రాకింగ్' },
+      { en: 'Local leadership and influence assessment', te: 'స్థానిక నాయకత్వం & ప్రభావం అంచనా' },
+      { en: 'Issue-led campaign planning', te: 'సమస్యల ఆధారిత ప్రచార ప్రణాళిక' },
+      { en: 'Constituency-specific messaging', te: 'నియోజకవర్గానికి తగిన సందేశాలు' },
+    ],
+  },
+  {
+    id: 'mandal-level',
+    code: '04',
+    level: { en: 'Mandal Level', te: 'మండల స్థాయి' },
+    motto: { en: 'Strengthen the Ground', te: 'క్షేత్ర బలాన్ని పెంచండి' },
+    items: [
+      { en: 'Mandal-wise action plans', te: 'మండలాల వారీ కార్యాచరణ ప్రణాళికలు' },
+      { en: 'Priority issue mapping', te: 'ప్రాధాన్య సమస్యల మ్యాపింగ్' },
+      { en: 'Cadre and local leader coordination', te: 'కార్యకర్తలు & స్థానిక నాయకుల సమన్వయం' },
+      { en: 'Continuous field monitoring', te: 'నిరంతర క్షేత్రస్థాయి పర్యవేక్షణ' },
     ],
   },
   {
     id: 'booth-level',
-    code: '04',
-    level: { en: 'Booth Level', te: 'బూత్ స్థాయి' },
-    items: [
-      { en: 'Booth classification', te: 'బూత్ వర్గీకరణ' },
-      { en: 'Historical performance analysis', te: 'గత ఎన్నికల పనితీరు విశ్లేషణ' },
-      { en: 'Organizational-strength assessment', te: 'సంస్థాగత బలం అంచనా' },
-      { en: 'Turnout analysis', te: 'పోలింగ్ శాతం విశ్లేషణ' },
-      { en: 'Ground feedback', te: 'క్షేత్రస్థాయి ఫీడ్‌బ్యాక్' },
-    ],
-  },
-  {
-    id: 'campaign-level',
     code: '05',
-    level: { en: 'Campaign Level', te: 'ప్రచార స్థాయి' },
+    level: { en: 'Village & Booth', te: 'గ్రామం & బూత్' },
+    motto: { en: 'Every Vote Counts', te: 'ప్రతి ఓటూ విలువైనదే' },
     items: [
-      { en: 'Campaign architecture', te: 'ప్రచార నిర్మాణ ప్రణాళిక' },
-      { en: 'Messaging strategy', te: 'సందేశ వ్యూహం' },
-      { en: 'War-room structure', te: 'వార్-రూమ్ నిర్మాణం' },
-      { en: 'Digital strategy', te: 'డిజిటల్ వ్యూహం' },
-      { en: 'Field monitoring', te: 'క్షేత్రస్థాయి పర్యవేక్షణ' },
-      { en: 'Rapid-response strategy', te: 'తక్షణ స్పందన వ్యూహం' },
+      { en: 'Data-driven booth classification', te: 'డేటా ఆధారిత బూత్ వర్గీకరణ' },
+      { en: 'Past performance and turnout analysis', te: 'గత ఫలితాలు & పోలింగ్ శాతం విశ్లేషణ' },
+      { en: 'Booth team strength assessment', te: 'బూత్ బృందాల బలం అంచనా' },
+      { en: 'Village-level voter feedback', te: 'గ్రామ స్థాయి ఓటర్ల అభిప్రాయం' },
     ],
   },
 ];
@@ -2528,6 +2438,10 @@ export const RISE_OFFICIAL_IDENTITY = {
   signatureQuote: {
     en: 'Leadership Needs Vision. Winning Needs Strategy.',
     te: 'నాయకత్వానికి దృష్టి అవసరం. విజయానికి వ్యూహం అవసరం.',
+  },
+  pulseQuote: {
+    en: 'Read the Pulse. Understand the Vote.',
+    te: 'ప్రజల నాడిని చదవండి. ఓటును అర్థం చేసుకోండి.',
   },
   secondaryQuote: {
     en: 'Research That Reveals. Strategy That Delivers.',

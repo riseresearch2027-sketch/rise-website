@@ -7,7 +7,7 @@ import { FacebookIcon, InstagramIcon, XSocialIcon, YouTubeIcon } from './BrandIc
 import { ScrollProgressBar } from './MotionPrimitives';
 import { useLanguage } from '../context/LanguageContext';
 import { useAccessibility } from '../context/AccessibilityContext';
-import { SITE_CONFIG, SITE_FLAGS } from '../config/siteFlags';
+import { SITE_CONFIG } from '../config/siteFlags';
 
 export const Header: React.FC = () => {
   const { t, localePath } = useLanguage();
@@ -48,6 +48,16 @@ export const Header: React.FC = () => {
     route === '/'
       ? normalizedPath === '/'
       : normalizedPath === route || normalizedPath.startsWith(`${route}/`);
+
+  const navItems = [
+    { to: '/', label: t.nav.home },
+    { to: '/about', label: t.nav.about },
+    { to: '/services', label: t.nav.services },
+    { to: '/track-record', label: t.nav.trackRecord },
+    { to: '/team', label: t.nav.team },
+    { to: '/fellowship', label: t.nav.fellowship },
+    { to: '/careers', label: t.nav.careers },
+  ];
 
   const navLinkCls = (active: boolean) =>
     `relative inline-flex items-center gap-1 py-2 text-[13.5px] font-semibold transition-colors whitespace-nowrap ${
@@ -182,54 +192,14 @@ export const Header: React.FC = () => {
 
           {/* Desktop Navigation — Clean Single Row (No Dropdowns) */}
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary navigation">
-            <Link to={localePath('/')} className={navLinkCls(isActive('/'))}>
-              {t.nav.home}
-              {isActive('/') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
-              )}
-            </Link>
-
-            <Link to={localePath('/about')} className={navLinkCls(isActive('/about'))}>
-              {t.nav.about}
-              {isActive('/about') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
-              )}
-            </Link>
-
-            <Link to={localePath('/services')} className={navLinkCls(isActive('/services'))}>
-              {t.nav.services}
-              {isActive('/services') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
-              )}
-            </Link>
-
-            <Link to={localePath('/track-record')} className={navLinkCls(isActive('/track-record'))}>
-              {t.nav.trackRecord}
-              {isActive('/track-record') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
-              )}
-            </Link>
-
-            <Link to={localePath('/verification')} className={navLinkCls(isActive('/verification'))}>
-              {t.nav.verification}
-              {isActive('/verification') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
-              )}
-            </Link>
-
-            <Link to={localePath('/insights')} className={navLinkCls(isActive('/insights'))}>
-              {t.nav.insights}
-              {isActive('/insights') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
-              )}
-            </Link>
-
-            <Link to={localePath('/contact')} className={navLinkCls(isActive('/contact'))}>
-              {t.nav.contact}
-              {isActive('/contact') && (
-                <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
-              )}
-            </Link>
+            {navItems.map((item) => (
+              <Link key={item.to} to={localePath(item.to)} className={navLinkCls(isActive(item.to))}>
+                {item.label}
+                {isActive(item.to) && (
+                  <span className="absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full bg-[#FF6A00]" />
+                )}
+              </Link>
+            ))}
           </nav>
 
           {/* Right Actions: Persistent Orange CTA + Mobile Menu Toggle */}
@@ -275,15 +245,6 @@ export const Header: React.FC = () => {
                 {t.nav.about}
               </Link>
 
-              {SITE_FLAGS.showTeam && (
-                <Link
-                  to={localePath('/team')}
-                  className="block rounded-lg px-3 py-2 text-[14px] font-medium text-white/75 hover:bg-white/10 hover:text-white"
-                >
-                  {t.nav.team}
-                </Link>
-              )}
-
               <Link
                 to={localePath('/services')}
                 className="my-1 flex items-center justify-between rounded-xl border border-[#FF6A00]/35 bg-[#FF6A00]/10 px-3.5 py-3 text-[14.5px] font-bold text-white hover:border-[#FF6A00]"
@@ -313,17 +274,24 @@ export const Header: React.FC = () => {
               </Link>
 
               <Link
-                to={localePath('/verification')}
+                to={localePath('/team')}
                 className="block rounded-lg px-3 py-2 text-[14px] font-medium text-white/80 hover:bg-white/10 hover:text-white"
               >
-                {t.nav.verification}
+                {t.nav.team}
               </Link>
 
               <Link
-                to={localePath('/insights')}
+                to={localePath('/fellowship')}
                 className="block rounded-lg px-3 py-2 text-[14px] font-medium text-white/80 hover:bg-white/10 hover:text-white"
               >
-                {t.nav.insights}
+                {t.nav.fellowship}
+              </Link>
+
+              <Link
+                to={localePath('/careers')}
+                className="block rounded-lg px-3 py-2 text-[14px] font-medium text-white/80 hover:bg-white/10 hover:text-white"
+              >
+                {t.nav.careers}
               </Link>
 
               <Link

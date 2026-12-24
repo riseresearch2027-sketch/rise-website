@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   ArrowUpRight,
   BarChart3,
   CheckCircle2,
@@ -13,15 +12,15 @@ import {
   Target,
   UserCheck,
 } from 'lucide-react';
+import { CampaignLevels } from '../components/CampaignLevels';
+import { InsightsSections } from '../components/InsightsSections';
 import { PageHeader } from '../components/PageHeader';
 import { ScrollScaleFrame, SpotlightCard } from '../components/MotionPrimitives';
 import {
   CAMPAIGN_DESIGN_PILLARS,
   COMMAND_DIVISIONS,
-  ENGAGEMENT_MODES_DATA,
   INTEGRATED_STRATEGY_EQUATION,
   SERVICE_MODULES,
-  STRATEGIST_LEVELS,
   SURVEY_DIMENSIONS_DATA,
   SURVEY_TYPES_DATA,
   WAR_ROOM_CADENCE,
@@ -33,24 +32,6 @@ const ICONS = [MapIcon, BarChart3, UserCheck, Compass, MessageSquareText, Radio]
 
 export const ServicesPage: React.FC = () => {
   const { lang, localePath } = useLanguage();
-  const location = useLocation();
-  const [selectedId, setSelectedId] = useState<string>('all');
-
-  useEffect(() => {
-    if (location.hash) {
-      const targetId = location.hash.replace('#', '');
-      const el = document.getElementById(targetId);
-      if (el) {
-        setSelectedId('all');
-        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
-      }
-    }
-  }, [location.hash]);
-
-  const visibleModules =
-    selectedId === 'all'
-      ? SERVICE_MODULES
-      : SERVICE_MODULES.filter((m) => m.id === selectedId);
 
   return (
     <div className="bg-white">
@@ -96,120 +77,31 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Client-Specified 5-Level Election Strategist Breakdown */}
-      <section
+      <CampaignLevels
         id="strategist-levels"
-        className="scroll-mt-32 border-b border-[#E2E5EC] bg-white py-14 lg:py-18"
-      >
-        <div className="rise-container">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-3xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B8924A]">
-                {lang === 'te' ? 'ఎన్నికల వ్యూహకర్తగా మా సేవలు' : 'What We Offer Across 5 Levels'}
-              </p>
-              <h2 className="mt-2.5 text-[28px] font-bold tracking-[-0.02em] text-[#0B1D3A] sm:text-[34px]">
-                {lang === 'te'
-                  ? 'డా. ప్రవీణ్ పుల్లట వ్యూహాత్మక సేవల విభజన'
-                  : 'Complete 5-Level Election Strategy Breakdown'}
-              </h2>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-[#5D6675]">
-                {lang === 'te'
-                  ? 'రాష్ట్ర స్థాయి నుండి బూత్ స్థాయి మరియు పూర్తి ప్రచార నిర్వహణ వరకు ప్రతి దశలో స్పష్టమైన వ్యూహాత్మక మద్దతు.'
-                  : 'From state-wide political trends down to booth classification and full campaign architecture.'}
-              </p>
-            </div>
-            <Link
-              to={localePath('/contact?scope=founder-briefing')}
-              className="inline-flex shrink-0 items-center gap-2 rounded-[8px] bg-[#0B1D3A] px-5 py-2.5 text-[13.5px] font-bold text-white transition-colors hover:bg-[#142C52]"
-            >
-              <span>{lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}</span>
-              <ArrowUpRight className="h-4 w-4 text-[#F78F20]" />
-            </Link>
-          </div>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {STRATEGIST_LEVELS.map((lvl) => (
-              <div
-                key={lvl.id}
-                className="flex h-full flex-col rounded-2xl border border-[#DCE1EA] bg-[#FAF9F7] p-5 transition-colors hover:border-[#F78F20]/70 hover:bg-white"
-              >
-                <div className="flex items-center justify-between border-b border-[#E6E9F0] pb-3">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B1D3A] font-mono text-[11.5px] font-bold text-[#F78F20]">
-                    {lvl.code}
-                  </span>
-                  <span className="h-2 w-2 rounded-full bg-gradient-to-tr from-[#EE3A21] to-[#F78F20]" />
-                </div>
-                <h3 className="mt-3.5 text-[16px] font-bold leading-snug text-[#0B1D3A]">
-                  {pick(lvl.level, lang)}
-                </h3>
-                <ul className="mt-3 space-y-2">
-                  {lvl.items.map((it) => (
-                    <li
-                      key={it.en}
-                      className="flex items-start gap-2 text-[13px] leading-snug text-[#3C434F]"
-                    >
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#EE3A21]" />
-                      <span>{pick(it, lang)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Filter Bar */}
-      <section className="sticky top-[104px] z-20 border-b border-[#E2E5EC] bg-white/95 py-4 backdrop-blur-md">
-        <div className="rise-container">
-          <div className="flex flex-wrap items-center gap-2" role="tablist">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selectedId === 'all'}
-              onClick={() => setSelectedId('all')}
-              className={`cursor-pointer rounded-full border px-4 py-1.5 text-[12.5px] font-semibold transition-colors ${
-                selectedId === 'all'
-                  ? 'border-[#0B1D3A] bg-[#0B1D3A] text-white'
-                  : 'border-[#DCE1EA] bg-[#F7F6F3] text-[#3C434F] hover:border-[#B8924A]'
-              }`}
-            >
-              {lang === 'te' ? 'అన్ని సేవలు (06)' : 'All Modules (06)'}
-            </button>
-            {SERVICE_MODULES.map((mod) => (
-              <button
-                key={mod.id}
-                type="button"
-                role="tab"
-                aria-selected={selectedId === mod.id}
-                onClick={() => setSelectedId(mod.id)}
-                className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
-                  selectedId === mod.id
-                    ? 'border-[#0B1D3A] bg-[#0B1D3A] text-white'
-                    : 'border-[#DCE1EA] bg-white text-[#3C434F] hover:border-[#B8924A]'
-                }`}
-              >
-                <span className="mr-1.5 font-mono text-[11px] text-[#B8924A]">{mod.code}</span>
-                {pick(mod.title, lang).split('&')[0].trim()}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
+        action={
+          <Link
+            to={localePath('/contact?scope=founder-briefing')}
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-[8px] bg-[#0B1D3A] px-5 py-2.5 sm:self-auto text-[13.5px] font-bold text-white transition-colors hover:bg-[#142C52]"
+          >
+            <span>{lang === 'te' ? 'సంప్రదించండి' : 'Contact Us'}</span>
+            <ArrowUpRight className="h-4 w-4 text-[#CFA962]" />
+          </Link>
+        }
+      />
 
       {/* Stacked Module Details */}
       <section className="py-14 lg:py-20">
         <div className="rise-container space-y-8">
-          {visibleModules.map((mod) => {
-            const origIdx = SERVICE_MODULES.findIndex((x) => x.id === mod.id);
-            const Icon = ICONS[origIdx] ?? MapIcon;
+          {SERVICE_MODULES.map((mod, idx) => {
+            const Icon = ICONS[idx] ?? MapIcon;
 
             return (
               <ScrollScaleFrame key={mod.id}>
                 <SpotlightCard className="rounded-2xl border border-[#DCE1EA] bg-white rise-card-shadow">
                   <article
                     id={mod.id}
-                    className="scroll-mt-44 overflow-hidden"
+                    className="scroll-mt-32 overflow-hidden"
                   >
                   <div className="grid lg:grid-cols-12">
                     {/* Navy Photo + Title Column */}
@@ -445,69 +337,7 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4 Engagement Modes Section */}
-      <section
-        id="engagement-modes"
-        className="scroll-mt-32 border-t border-[#1F3B68] bg-[#0B1D3A] py-16 text-white lg:py-20"
-      >
-        <div className="rise-container">
-          <div className="max-w-2xl">
-            <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#CFA962]">
-              {lang === 'te' ? 'ప్రారంభించడం సులభం' : 'Engagement Models'}
-            </span>
-            <h2 className="mt-2.5 text-[28px] font-bold tracking-[-0.02em] text-white sm:text-[34px]">
-              {lang === 'te'
-                ? 'మీ ఎన్నికల దశకు తగ్గ నాలుగు సేవా నమూనాలు'
-                : 'Choose the right level of support'}
-            </h2>
-            <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/78">
-              {lang === 'te'
-                ? 'ఒకే నియోజకవర్గ త్వరిత సమీక్షతో ప్రారంభించండి లేదా పూర్తి-చక్ర ఎన్నికల వార్ రూమ్‌ను ఏర్పాటు చేసుకోండి.'
-                : 'Start small with a single-seat Diagnostic or scale seamlessly into full Election Cycle and daily Command Centre support.'}
-            </p>
-          </div>
-
-          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {ENGAGEMENT_MODES_DATA.map((mode) => (
-              <div
-                key={mode.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#CFA962]/30 bg-[#071326]/90 p-6"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[13px] font-bold text-[#CFA962]">
-                      {mode.code}
-                    </span>
-                    <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#E3CFA4]">
-                      {pick(mode.cadence, lang)}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-[19px] font-bold text-white">
-                    {pick(mode.title, lang)}
-                  </h3>
-                  <p className="mt-2 text-[13.5px] leading-[1.65] text-white/78">
-                    {pick(mode.summary, lang)}
-                  </p>
-                  <p className="mt-4 border-t border-white/12 pt-3 text-[12px] text-[#E3CFA4]">
-                    <span className="font-bold text-[#CFA962]">
-                      {lang === 'te' ? 'సరైనది: ' : 'Best for: '}
-                    </span>
-                    {pick(mode.bestFor, lang)}
-                  </p>
-                </div>
-
-                <Link
-                  to={localePath(`/contact?mode=${mode.id}&scope=${mode.scopeParam}`)}
-                  className="group mt-5 inline-flex items-center gap-1.5 text-[13px] font-bold text-[#CFA962] hover:text-white"
-                >
-                  <span>{lang === 'te' ? 'బ్రీఫింగ్ కోరండి' : 'Request briefing'}</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <InsightsSections />
     </div>
   );
 };

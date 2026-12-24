@@ -136,7 +136,7 @@ export const FounderPage: React.FC = () => {
               {/* Verified Non-Partisan Civic Statement (OneIndia Telugu, 23 Oct 2025) */}
               <div className="mt-8 flex flex-col gap-4 overflow-hidden rounded-2xl border border-[#DFD0B2] bg-[#FAF7F0] p-5 sm:flex-row sm:items-center">
                 <img
-                  src="/images/media/oneindia_tuni.jpg"
+                  src="/images/media/oneindia_tuni.webp"
                   alt="OneIndia Telugu civic safety report featuring Dr. Praveen Pullata"
                   className="h-24 w-full shrink-0 rounded-xl object-cover object-top sm:h-24 sm:w-36"
                   loading="lazy"

@@ -53,10 +53,10 @@ export const TrackRecordPage: React.FC = () => {
         ctaTo="/contact"
       />
 
-      {/* Five Headline Cards */}
+      {/* Headline Cards */}
       <section className="border-b border-[#E2E5EC] bg-[#F7F6F3] py-14">
         <div className="rise-container">
-          <StaggerGroup className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5" stagger={0.07}>
+          <StaggerGroup className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6" stagger={0.07}>
             {KEY_METRICS.map((m) => (
               <StaggerItem key={m.id}>
                 <SpotlightCard className="flex h-full flex-col justify-between rounded-xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow rise-card-shadow-hover">
@@ -67,7 +67,9 @@ export const TrackRecordPage: React.FC = () => {
                   </p>
                   <div className="mt-4">
                     <p className="text-[13.5px] font-bold text-[#1C1F24]">{pick(m.label, lang)}</p>
-                    <p className="mt-1 text-[12px] text-[#5D6675]">{pick(m.sublabel, lang)}</p>
+                    {m.sublabel && (
+                      <p className="mt-1 text-[12px] text-[#5D6675]">{pick(m.sublabel, lang)}</p>
+                    )}
                   </div>
                 </SpotlightCard>
               </StaggerItem>
