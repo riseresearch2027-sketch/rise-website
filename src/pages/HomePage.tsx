@@ -18,14 +18,12 @@ import {
   Target,
   UserCheck,
 } from 'lucide-react';
-import { VerificationFootnote, VerificationMark } from '../components/ExecutiveBadge';
 import { VerificationPill } from '../components/VerificationPill';
 import { RiseWatermark } from '../components/RiseLogo';
 import { CampaignLevels } from '../components/CampaignLevels';
 import { CinematicHero } from '../components/CinematicHero';
 import { LeadershipLandscape } from '../components/LeadershipLandscape';
 import {
-  AnimatedMetric,
   ClipReveal,
   MaskReveal,
   ParallaxDepth,
@@ -42,7 +40,6 @@ import {
 import {
   AWARDS_GALLERY,
   FOUNDER_DATA,
-  KEY_METRICS,
   REGIONAL_FOOTPRINT,
   RISE_OFFICIAL_IDENTITY,
   SERVICE_MODULES,
@@ -219,7 +216,7 @@ export const HomePage: React.FC = () => {
         }
       />
 
-      {/* 3. KEY NUMBERS STRIP — Odometer Counting Metrics + Spotlight Cards */}
+      {/* 3. REGIONAL PRESENCE (Headline numbers already appear in Hero — avoid repeating KEY_METRICS twice on Home) */}
       <section className="border-b border-[#DFD0B2] bg-[#F7F6F3] py-14 lg:py-16">
         <div className="rise-container">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -227,7 +224,7 @@ export const HomePage: React.FC = () => {
               <SectionRule />
               <h2 className="text-[22px] font-bold tracking-tight text-[#0B1D3A] sm:text-[26px]">
                 <MaskReveal>
-                  {lang === 'te' ? 'ప్రభావవంతమైన గణాంకాలు' : 'Track Record at a Glance'}
+                  {lang === 'te' ? 'రాష్ట్రాల వారీ సేవలు' : 'Regional Presence'}
                 </MaskReveal>
               </h2>
             </div>
@@ -235,44 +232,18 @@ export const HomePage: React.FC = () => {
               to={localePath('/track-record')}
               className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0B1D3A] hover:text-[#B8924A]"
             >
-              <span>{lang === 'te' ? 'పూర్తి ట్రాక్ రికార్డ్ చూడండి' : 'View full Track Record'}</span>
+              <span>{lang === 'te' ? 'పూర్తి విజయాలు చూడండి' : 'View full Achievements'}</span>
               <ArrowRight className="h-4 w-4 text-[#B8924A] transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
 
-          <StaggerGroup className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6" stagger={0.07}>
-            {KEY_METRICS.map((item) => (
-              <StaggerItem key={item.id}>
-                <SpotlightCard className="flex h-full flex-col justify-between rounded-xl border border-[#DCE1EA] bg-white p-5 rise-card-shadow rise-card-shadow-hover">
-                  <div className="h-[2px] w-10 rounded-full bg-gradient-to-r from-[#B8924A] to-[#E5CB92]" />
-                  <p className="mt-4 text-[32px] font-bold leading-none tracking-[-0.03em] text-[#0B1D3A] sm:text-[36px]">
-                    <AnimatedMetric value={item.value} />
-                    <VerificationMark active={item.needsVerification} />
-                  </p>
-                  <div className="mt-4">
-                    <p className="text-[13.5px] font-bold text-[#1C1F24]">
-                      {pick(item.label, lang)}
-                    </p>
-                    {item.sublabel && (
-                      <p className="mt-1 text-[12px] leading-snug text-[#5D6675]">
-                        {pick(item.sublabel, lang)}
-                      </p>
-                    )}
-                  </div>
-                </SpotlightCard>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-
-          <VerificationFootnote className="mt-5" />
-
           {/* 6-State Regional Footprint (AP, TS, KA core + TN, Delhi & Maharashtra advisory) */}
-          <div className="mt-8">
+          <div>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <p className="text-[11.5px] font-bold uppercase tracking-[0.15em] text-[#B8924A]">
                 {lang === 'te'
-                  ? 'రాష్ట్రాల వారీ సేవలు (AP · TS · KA · TN · ఢిల్లీ · మహారాష్ట్ర)'
-                  : 'Regional Footprint (AP · TS · KA · TN · Delhi · Maharashtra)'}
+                  ? 'AP · TS · KA · TN · ఢిల్లీ · మహారాష్ట్ర'
+                  : 'AP · TS · KA · TN · Delhi · Maharashtra'}
               </p>
               <span className="text-[12px] text-[#5D6675]">
                 {lang === 'te'
