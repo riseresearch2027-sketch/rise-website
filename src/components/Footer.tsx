@@ -242,6 +242,21 @@ export const Footer: React.FC = () => {
             </Link>
           </div>
         </div>
+
+        {/* Attribution Strip */}
+        <div className="border-t border-white/[0.07] bg-[#050E1D]">
+          <div className="rise-container flex items-center justify-center py-3">
+            <p className="inline-flex items-center gap-2 text-[11.5px] text-white/50">
+              <span className="uppercase tracking-[0.14em]">
+                {lang === 'te' ? 'సాంకేతిక సహకారం' : 'Powered by'}
+              </span>
+              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#CFA962]/80" />
+              <span className="font-semibold tracking-[0.04em] text-[#E5CB92]">
+                Shlokh Entertainments
+              </span>
+            </p>
+          </div>
+        </div>
       </div>
     </footer>
   );
