@@ -233,7 +233,7 @@ export const Footer: React.FC = () => {
 
           <p className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-[11.5px] text-white/55">
             <span className="uppercase tracking-[0.14em]">
-              {lang === 'te' ? 'సాంకేతిక సహకారం' : 'Powered by'}
+              {lang === 'te' ? 'రూపొందించినది' : 'Designed by'}
             </span>
             <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#CFA962]" />
             <span className="font-semibold tracking-[0.04em] text-[#E5CB92]">
