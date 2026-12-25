@@ -319,7 +319,7 @@ export const Header: React.FC = () => {
   };
 
   const navLinkCls = (active: boolean) =>
-    `relative inline-flex items-center gap-1 py-2 text-[13.5px] font-semibold transition-colors whitespace-nowrap ${
+    `relative inline-flex items-center gap-1 py-2 text-[12.5px] xl:text-[13.5px] font-semibold transition-colors whitespace-nowrap ${
       active ? 'text-white' : 'text-white/75 hover:text-white'
     }`;
 
@@ -453,7 +453,7 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation with Clean Hover Dropdowns */}
-          <nav className="hidden items-center gap-5 lg:flex xl:gap-6" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-3 lg:flex xl:gap-6" aria-label="Primary navigation">
             {navGroups.map((group) => {
               const active = isActive(group.to, group.matchRoutes);
               const hasMenu = Boolean(group.items && group.items.length > 0);
@@ -702,13 +702,12 @@ export const Header: React.FC = () => {
               </Link>
 
               {/* Expandable Services Sub-menu on Mobile */}
-              <div className="my-1 overflow-hidden rounded-xl border border-[#FF6A00]/35 bg-[#FF6A00]/10">
-                <div className="flex items-center justify-between px-3.5 py-2.5">
+              <div>
+                <div className="flex items-center rounded-lg text-white/80 hover:bg-white/10 hover:text-white">
                   <Link
                     to={localePath('/services')}
-                    className="flex flex-1 items-center gap-2 text-[14.5px] font-bold text-white"
+                    className="block flex-1 px-3 py-2 text-[14px] font-medium"
                   >
-                    <span className="h-2 w-2 rounded-full bg-[#FF6A00]" />
                     {t.nav.services}
                   </Link>
                   <button
@@ -716,7 +715,7 @@ export const Header: React.FC = () => {
                     onClick={() => setMobileServicesOpen((v) => !v)}
                     aria-label="Toggle services list"
                     aria-expanded={mobileServicesOpen}
-                    className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-white/10 text-white"
+                    className="inline-flex w-11 cursor-pointer items-center justify-center self-stretch"
                   >
                     <ChevronDown
                       className={`h-4 w-4 transition-transform duration-200 ${
@@ -726,7 +725,7 @@ export const Header: React.FC = () => {
                   </button>
                 </div>
                 {mobileServicesOpen && (
-                  <div className="space-y-0.5 border-t border-[#FF6A00]/20 bg-[#0A0D12]/80 px-2.5 py-2">
+                  <div className="space-y-0.5 py-1 pl-3">
                     {serviceLinks.map((item) => (
                       <Link
                         key={item.to}
@@ -745,16 +744,9 @@ export const Header: React.FC = () => {
 
               <Link
                 to={localePath('/track-record')}
-                className="my-1 flex items-center justify-between rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-3 text-[14.5px] font-bold text-white hover:border-[#FF6A00]/60"
+                className="block rounded-lg px-3 py-2 text-[14px] font-medium text-white/80 hover:bg-white/10 hover:text-white"
               >
-                <span className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#F78F20]" />
-                  {t.nav.trackRecord}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#F78F20]">
-                  2023–24
-                  <ArrowRight className="h-3 w-3" />
-                </span>
+                {t.nav.trackRecord}
               </Link>
 
               <Link
