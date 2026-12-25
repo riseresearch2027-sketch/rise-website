@@ -231,13 +231,13 @@ export const Footer: React.FC = () => {
         <div className="rise-container grid grid-cols-1 items-center gap-3 py-5 text-[12px] text-white/65 md:grid-cols-[1fr_auto_1fr] md:gap-6">
           <p className="text-center md:text-left">{SITE_CONFIG.copyright[lang]}</p>
 
-          <p className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-[11.5px] text-white/55">
+          <p className="inline-flex flex-wrap items-center justify-center gap-2 text-center text-[11.5px] text-white/55">
             <span className="uppercase tracking-[0.14em]">
-              {lang === 'te' ? 'రూపొందించినది' : 'Designed by'}
+              {lang === 'te' ? 'రూపకల్పన మరియు అభివృద్ధి' : 'Designed and developed by'}
             </span>
             <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#CFA962]" />
             <span className="font-semibold tracking-[0.04em] text-[#E5CB92]">
-              Shlokh Entertainments
+              Shlokh Advertising
             </span>
           </p>
 
