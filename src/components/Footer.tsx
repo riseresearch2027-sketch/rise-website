@@ -228,9 +228,20 @@ export const Footer: React.FC = () => {
 
       {/* Bottom Legal Bar */}
       <div className="border-t border-white/10 bg-[#071326]">
-        <div className="rise-container flex flex-col items-center justify-between gap-3 py-4 text-[12px] text-white/65 sm:flex-row">
-          <p>{SITE_CONFIG.copyright[lang]}</p>
-          <div className="flex flex-wrap items-center gap-5">
+        <div className="rise-container grid grid-cols-1 items-center gap-3 py-5 text-[12px] text-white/65 md:grid-cols-[1fr_auto_1fr] md:gap-6">
+          <p className="text-center md:text-left">{SITE_CONFIG.copyright[lang]}</p>
+
+          <p className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-[11.5px] text-white/55">
+            <span className="uppercase tracking-[0.14em]">
+              {lang === 'te' ? 'సాంకేతిక సహకారం' : 'Powered by'}
+            </span>
+            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#CFA962]" />
+            <span className="font-semibold tracking-[0.04em] text-[#E5CB92]">
+              Shlokh Entertainments
+            </span>
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-5 md:justify-end md:pr-10 lg:pr-12">
             <Link to={localePath('/privacy')} className="hover:text-[#E5CB92]">
               {t.footer.privacy}
             </Link>
@@ -240,21 +251,6 @@ export const Footer: React.FC = () => {
             <Link to={localePath('/accessibility')} className="hover:text-[#E5CB92]">
               {t.footer.accessibility}
             </Link>
-          </div>
-        </div>
-
-        {/* Attribution Strip */}
-        <div className="border-t border-white/[0.07] bg-[#050E1D]">
-          <div className="rise-container flex items-center justify-center py-3">
-            <p className="inline-flex items-center gap-2 text-[11.5px] text-white/50">
-              <span className="uppercase tracking-[0.14em]">
-                {lang === 'te' ? 'సాంకేతిక సహకారం' : 'Powered by'}
-              </span>
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#CFA962]/80" />
-              <span className="font-semibold tracking-[0.04em] text-[#E5CB92]">
-                Shlokh Entertainments
-              </span>
-            </p>
           </div>
         </div>
       </div>
